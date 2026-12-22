@@ -15,6 +15,7 @@
   <a href="#safety--zero-overwrite-guarantees">Safety</a> ·
   <a href="https://specflow.alfifauzan897.workers.dev">Live Showcase</a> ·
   <a href="https://github.com/alfifauzan14/specflow/tree/main/docs/specflow">Docs</a> ·
+  <a href="https://github.com/alfifauzan14/specflow/blob/main/docs/i18n/id.md">Bahasa Indonesia</a> ·
   <a href="https://github.com/alfifauzan14/specflow/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -57,6 +58,8 @@ Verify skill frontmatter, sandboxes, `@AGENTS.md` imports, and zero placeholders
 npx @alfifauzan/specflow doctor --strict
 ```
 
+For a pull-request workflow, see the [GitHub Actions guide](https://github.com/alfifauzan14/specflow/blob/main/docs/ci-integration.md).
+
 Start Stage 01 discovery using your agent's native trigger:
 
 ```text
@@ -94,7 +97,7 @@ Cursor / Universal: @deep-discover
 
 ### Overrides & Golden Reference Outputs
 
-- **Repository Overrides (`.specflow/overrides/`):** Create optional `.specflow/overrides/<skill-name>.md` files to tune Purpose Gates per repository without forking canonical skills or weakening Hard Gates.
+- **Repository Overrides (`.specflow/overrides/`):** Create optional `.specflow/overrides/<skill-name>.md` files to tune Purpose Gates per repository without forking canonical skills or weakening Hard Gates. Browse ready-to-copy stack presets in [`examples/overrides/`](https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md) (Next.js App Router, Laravel + Blade/Inertia, Flutter, Go REST API).
 - **Golden Reference Outputs ([`examples/reference-output/`](https://github.com/alfifauzan14/specflow/tree/main/examples/reference-output)):** Inspect real end-to-end SpecFlow artifacts ([`01-discovery.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/01-discovery.md) and [`07-security-report.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/07-security-report.md)) ending in deterministic `GATE: PASS` finish gates.
 
 ---

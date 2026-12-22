@@ -15,6 +15,7 @@
   <a href="#safety--zero-overwrite-guarantees">Safety</a> ·
   <a href="https://specflow.alfifauzan897.workers.dev">Live Showcase</a> ·
   <a href="./docs/specflow/01-discovery.md">Docs</a> ·
+  <a href="./docs/i18n/id.md">Bahasa Indonesia</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -96,7 +97,7 @@ Cursor / Universal: @deep-discover
 
 ### Overrides & Golden Reference Outputs
 
-- **Repository Overrides (`.specflow/overrides/`):** Create optional `.specflow/overrides/<skill-name>.md` files to tune Purpose Gates per repository without forking canonical skills or weakening Hard Gates.
+- **Repository Overrides (`.specflow/overrides/`):** Create optional `.specflow/overrides/<skill-name>.md` files to tune Purpose Gates per repository without forking canonical skills or weakening Hard Gates. Browse ready-to-copy stack presets in [`examples/overrides/`](./examples/overrides/README.md) (Next.js App Router, Laravel + Blade/Inertia, Flutter, Go REST API).
 - **Golden Reference Outputs ([`examples/reference-output/`](./examples/reference-output/)):** Inspect real end-to-end SpecFlow artifacts ([`01-discovery.md`](./examples/reference-output/01-discovery.md) and [`07-security-report.md`](./examples/reference-output/07-security-report.md)) ending in deterministic `GATE: PASS` finish gates.
 
 ---

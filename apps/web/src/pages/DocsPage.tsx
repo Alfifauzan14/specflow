@@ -391,6 +391,68 @@ function OverridesContent() {
 - Primary key standard: UUIDv7 across all domain tables.
 - Audit retention: soft-delete customer entities with deleted_at TIMESTAMPTZ.`}
       />
+
+      <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-[#181C20]">
+            Community Stack Presets (<code className="font-mono text-xs">examples/overrides/</code>)
+          </p>
+          <a
+            href="https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-medium text-[#2A8C6A] hover:underline"
+          >
+            Browse all presets →
+          </a>
+        </div>
+        <p className="mt-1.5 text-xs leading-relaxed text-[#5A626A]">
+          <code className="font-mono text-[#181C20]">specflow init</code> installs only the 8
+          framework-neutral canonical skills. Copy any preset below into{' '}
+          <code className="font-mono text-[#181C20]">.specflow/overrides/</code> to add
+          stack-specific conventions without weakening Hard Gates:
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {[
+            {
+              name: 'Next.js App Router',
+              files: 'ui-system.md · build-slice.md',
+              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/nextjs-app-router',
+            },
+            {
+              name: 'Laravel + Blade/Inertia',
+              files: 'db-schema.md · build-slice.md',
+              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/laravel-inertia',
+            },
+            {
+              name: 'Flutter',
+              files: 'ui-system.md · verify-qa.md',
+              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/flutter',
+            },
+            {
+              name: 'Go REST API',
+              files: 'db-schema.md · build-slice.md',
+              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/go-rest-api',
+            },
+          ].map((preset) => (
+            <a
+              key={preset.name}
+              href={preset.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-[#F6F7F8] px-3.5 py-2.5 transition-colors hover:border-[#2A8C6A] hover:bg-[#FFFFFF]"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-[#181C20]">{preset.name}</p>
+                <p className="mt-0.5 truncate font-mono text-[11px] text-[#5A626A]">
+                  {preset.files}
+                </p>
+              </div>
+              <span className="shrink-0 font-mono text-xs text-[#5A626A]">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -437,7 +499,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
       - run: npx @alfifauzan/specflow doctor --strict`}
       />
     </div>
