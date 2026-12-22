@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #FAF8F4;
+  --bg-stage: #EFECE4;
+  --bg-surface: #FFFFFF;
+  --border: #E3DFD6;
+  --text-ink: #1E242B;
+  --text-muted: #5C646D;
+  --accent-sage: #2A8C6A;
+  --accent-sage-hover: #227457;
+  --accent-coral: #E86A4A;
+  --accent-coral-hover: #D5593A;
+  --term-border: #343D48;
+  --term-input: #171C22;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-cream);
+    color: var(--text-ink);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-cream);
+    color: var(--text-ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent-sage);
+    outline-offset: 2px;
+  }
+}
+
+.tactile-btn {
+  transition:
+    transform 120ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.tactile-btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@keyframes mascotFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.mascot-float {
+  animation: mascotFloat 4s ease-in-out infinite;
+}
+
+@keyframes signalDash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-dash {
+  stroke-dasharray: 8 6;
+  animation: signalDash 1.4s linear infinite;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.step-fade-in {
+  animation: stepFadeIn 220ms ease-out forwards;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 36s linear infinite;
+}
+
+.marquee-container:hover .marquee-track-left,
+.marquee-container:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mascot-float,
+  .signal-dash,
+  .step-fade-in,
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none !important;
+  }
+}
