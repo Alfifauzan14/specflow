@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" role="img" aria-label="SpecFlow 8-skill spec-driven engineering pipeline architecture diagram">
+  <rect x="0" y="0" width="1120" height="440" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+
+  <!-- Top Header Strip -->
+  <rect x="1" y="1" width="1118" height="48" rx="13" fill="#F6F7F8" />
+  <line x1="0" y1="49" x2="1120" y2="49" stroke="#E5E7EB" stroke-width="1.5" />
+  <rect x="24" y="19" width="10" height="10" rx="2" fill="#2A8C6A" />
+  <text x="44" y="29" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">SPECFLOW 8-SKILL PIPELINE</text>
+  <text x="1096" y="29" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">docs/specflow/ · Single Source of Truth · GATE: PASS</text>
+
+  <!-- Row 1 Zone Label -->
+  <text x="32" y="78" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">PHASE A · LOCK THE SPECIFICATION (ZERO PREMATURE CODING)</text>
+
+  <!-- Row 1 Connectors -->
+  <line x1="256" y1="138" x2="294" y2="138" stroke="#2A8C6A" stroke-width="2" />
+  <polygon points="296,138 287,133 287,143" fill="#2A8C6A" />
+  <line x1="522" y1="138" x2="560" y2="138" stroke="#2A8C6A" stroke-width="2" />
+  <polygon points="562,138 553,133 553,143" fill="#2A8C6A" />
+  <line x1="788" y1="138" x2="826" y2="138" stroke="#2A8C6A" stroke-width="2" />
+  <polygon points="828,138 819,133 819,143" fill="#2A8C6A" />
+
+  <!-- Stage 01 -->
+  <rect x="32" y="92" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="48" y="114" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">01</text>
+  <text x="240" y="114" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">interview</text>
+  <text x="48" y="138" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">deep-discover</text>
+  <rect x="48" y="150" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="58" y="165" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">01-discovery.md</text>
+
+  <!-- Stage 02 -->
+  <rect x="298" y="92" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="314" y="114" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">02</text>
+  <text x="506" y="114" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">specs + ADR</text>
+  <text x="314" y="138" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">spec-docs</text>
+  <rect x="314" y="150" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="324" y="165" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">02..04 + AGENTS.md</text>
+
+  <!-- Stage 03 -->
+  <rect x="564" y="92" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="580" y="114" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">03</text>
+  <text x="772" y="114" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">data model</text>
+  <text x="580" y="138" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">db-schema</text>
+  <rect x="580" y="150" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="590" y="165" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">05-db-schema.md</text>
+
+  <!-- Stage 04 -->
+  <rect x="830" y="92" width="258" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="846" y="114" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">04</text>
+  <text x="1072" y="114" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">design tokens</text>
+  <text x="846" y="138" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">ui-system</text>
+  <rect x="846" y="150" width="226" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="856" y="165" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">06-ui-system.md (3 viewports)</text>
+
+  <!-- Elbow Connector from Stage 04 down and left to Stage 05 -->
+  <path d="M 959 184 L 959 206 L 144 206 L 144 238" fill="none" stroke="#2A8C6A" stroke-width="2" />
+  <polygon points="144,242 139,233 149,233" fill="#2A8C6A" />
+
+  <!-- Row 2 Zone Label -->
+  <text x="32" y="229" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1">PHASE B · ATOMIC DELIVERY, ISOLATED AUDIT &amp; MANUAL RELEASE GATE</text>
+
+  <!-- Row 2 Connectors -->
+  <line x1="256" y1="290" x2="294" y2="290" stroke="#E86A4A" stroke-width="2" />
+  <polygon points="296,290 287,285 287,295" fill="#E86A4A" />
+  <line x1="522" y1="290" x2="560" y2="290" stroke="#2A8C6A" stroke-width="2" />
+  <polygon points="562,290 553,285 553,295" fill="#2A8C6A" />
+  <line x1="788" y1="290" x2="826" y2="290" stroke="#E86A4A" stroke-width="2" />
+  <polygon points="828,290 819,285 819,295" fill="#E86A4A" />
+
+  <!-- Stage 05 -->
+  <rect x="32" y="244" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#2A8C6A" stroke-width="1.8" />
+  <text x="48" y="266" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">05</text>
+  <text x="240" y="266" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">1 slice / run</text>
+  <text x="48" y="290" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">build-slice</text>
+  <rect x="48" y="302" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="58" y="317" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">src/ + tests + 04-tasks</text>
+
+  <!-- Stage 06 (Highlighted: context: fork) -->
+  <rect x="298" y="244" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#E86A4A" stroke-width="2" />
+  <text x="314" y="266" fill="#E86A4A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">06</text>
+  <text x="506" y="266" text-anchor="end" fill="#E86A4A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">context: fork</text>
+  <text x="314" y="290" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">security-audit</text>
+  <rect x="314" y="302" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="324" y="317" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">07-security-report.md</text>
+
+  <!-- Stage 07 -->
+  <rect x="564" y="244" width="224" height="92" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="580" y="266" fill="#2A8C6A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">07</text>
+  <text x="772" y="266" text-anchor="end" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">1-to-1 QA</text>
+  <text x="580" y="290" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">verify-qa</text>
+  <rect x="580" y="302" width="192" height="22" rx="5" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1" />
+  <text x="590" y="317" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">08-qa-checklist.md</text>
+
+  <!-- Stage 08 (Highlighted: manual-only) -->
+  <rect x="830" y="244" width="258" height="92" rx="10" fill="#181C20" stroke="#E86A4A" stroke-width="2" />
+  <text x="846" y="266" fill="#E86A4A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">08</text>
+  <text x="1072" y="266" text-anchor="end" fill="#E86A4A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700">manual-only gate</text>
+  <text x="846" y="290" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">ship-release</text>
+  <rect x="846" y="302" width="226" height="22" rx="5" fill="#14181C" stroke="#2D333B" stroke-width="1" />
+  <text x="856" y="317" fill="#D1D5DB" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">CHANGELOG.md (no auto-push)</text>
+
+  <!-- Bottom Adapter & Verification Rail -->
+  <rect x="32" y="362" width="1056" height="52" rx="10" fill="#F6F7F8" stroke="#E5E7EB" stroke-width="1.5" />
+  <text x="52" y="393" fill="#181C20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">NATIVE TRIGGERS:</text>
+  <text x="188" y="393" fill="#5A626A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">Claude Code (/skill)  ·  OpenAI Codex ($skill)  ·  Cursor &amp; Antigravity (@skill)</text>
+  <rect x="866" y="375" width="204" height="26" rx="6" fill="#2A8C6A" />
+  <text x="968" y="392" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700">specflow doctor --strict</text>
+</svg>
