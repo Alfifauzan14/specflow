@@ -61,7 +61,7 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 | **`init`** | `npx specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` | Launches interactive `@clack/prompts` wizard (or non-interactive with `--yes`). Detects stack, copies selected skills into target agent directories, generates/merges `AGENTS.md` & `CLAUDE.md`, and optionally applies security guardrails. `--dry-run` prints planned file diff without writing. | `0` Success, `1` Error, `2` User cancelled |
 | **`add`** | `npx specflow add <skill-name> [--force]` | Installs or updates a single skill from the bundled catalog into all configured agent directories in the current repo. Prompts before overwriting modified local skills unless `--force` is passed. | `0` Success, `1` Unknown skill or IO error |
 | **`list`** | `npx specflow list [--installed] [--json]` | Prints a formatted table of all 8 canonical skills showing name, installed status, native triggers (`/`, `$`, `@`), output file, and special flags (`context: fork`, `manual-only`). | `0` Success |
-| **`doctor`** | `npx specflow doctor [--strict] [--json]` | Audits the workspace and reports PASS/WARN/FAIL for 7 checks: (1) valid YAML frontmatter, (2) negative triggers present, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
+| **`doctor`** | `npx specflow doctor [--strict] [--json]` | Audits the workspace and reports PASS/WARN/FAIL for 8 checks: (1) valid YAML frontmatter, (2) negative triggers present, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock, (8) `docs/specflow/` unresolved placeholder & anti-slop quality scan. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
 
 ### 3.2 Safe Config Merging Rules (Non-Destructive Guarantee)
 
@@ -74,10 +74,16 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 
 ## 4. Functional Requirements — Web Showcase (`apps/web`)
 
-1. **Hero & Brand Strip:** Displays the polished SpecFlow mascot logo (`public/logo.png`), crisp headline, one-click `npx specflow init` copy button, "Play with 3D Machine" anchor, and authentic inline SVG brand logos (Claude, OpenAI Codex, Cursor, npm, Cloudflare).
-2. **Interactive 3D Spec Machine (Three.js):** Floating matte hardware console with mouse-tilt parallax, live `CanvasTexture` OLED screen, pulsing status LED, 4 clickable 3D agent keys (also mapped to keyboard `1–4`), rotatable 3D coral dial (`Space` shortcut), and repluggable 3D `TubeGeometry` patch cable switching between `SPEC PIPELINE`, `FORKED AUDIT`, and `MANUAL RELEASE`.
-3. **Light-Mode 4-Step Animated Workflow Showcase (`WorkflowFlow.tsx`):** Airy, scannable OpenBot-style interactive timeline (`01 Discover` → `02 Specify` → `03 Build` → `04 Verify & Ship`) with auto-play/pause toggle, animated progress bar, animated SVG signal flow, concise 3-bullet step card, and one-click command copy (replacing heavy dark terminal/JSON code walls).
-4. **Bento Grid & Skill Explorer:** Hover-pausable two-row marquee with authentic brand SVG marks, interactive human-in-the-loop Approval Gate card, 8 clickable skill cards opening a clean flat `SKILL.md` Inspector Modal, and a hairline FAQ accordion.
+The static web showcase uses lightweight client-side hash routing (zero external router libraries) split into two focused views:
+
+1. **Minimal Visual Landing Page (`#/`):**
+   * **Hero & Brand Strip:** Displays the seamless SpecFlow mascot (`public/logo.png` with `mix-blend-multiply`, zero border box), crisp 3-second headline, one-click `npx specflow init` copy button, `Read Docs` (`#/docs`) CTA, and authentic inline SVG brand logos (Claude, OpenAI Codex, Cursor, Antigravity, npm, Cloudflare). Zero uppercase eyebrow clutter.
+   * **Interactive 3D Spec Machine (Three.js):** Floating matte white hardware console on `#F6F7F8` studio stage with mouse-tilt parallax, pulsing LED, live `CanvasTexture` OLED screen, 4 clickable 3D agent keys (`CLAUDE`, `CODEX`, `CURSOR`, `AGY`, mapped to keyboard `1–4` with authentic brand SVG buttons), rotatable 3D coral dial (`Space` shortcut), and repluggable 3D `TubeGeometry` patch cable switching between `SPEC PIPELINE`, `FORKED AUDIT`, and `MANUAL RELEASE`.
+   * **Light-Mode 4-Step Animated Workflow (`WorkflowFlow.tsx`):** Clean `#FFFFFF` + `#F6F7F8` interactive timeline (`01 Discover` → `02 Specify` → `03 Build` → `04 Verify & Ship`) with `grid-cols-2 sm:flex` adapter & auto-play controls, animated progress bar, dashed SVG signal flow, concise 3-bullet summary, and one-click command copy.
+   * **Bento Grid & 8 Skill Cards:** Hover-pausable two-row marquee, safe-by-default (`ON` / `READY`, toggleable to `BLOCKED`) Guardrails card, Single Source of Truth card, 8 clickable skill cards with complete 1-line summaries, subtle inline metadata, authentic brand SVG marks, flat `SKILL.md` Inspector Modal, and compact FAQ linking to `#/docs`.
+2. **Dedicated Documentation Guide (`#/docs` — `DocsPage.tsx`):**
+   * Sticky left sidebar on desktop and horizontal scrollable jump bar on mobile (`375px` / `820px`).
+   * Covers Quickstart, 8-Skill Pipeline Deep Dive, Cross-Agent Usage (`/`, `$`, `@`), Safety & Non-Destructive Merge Guarantees, `.specflow/overrides/` customization, `specflow doctor --strict` CI integration, and full FAQ, with 1-click Copy buttons on every code block.
 
 ---
 
@@ -86,4 +92,4 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 * **Performance:** CLI cold start `< 300ms` (excluding npm download); Web bundle `< 250KB` gzipped (excluding lazy-loaded Three.js); 60fps 3D render with `devicePixelRatio` capped at `2` and `prefers-reduced-motion` respected.
 * **Accessibility:** WCAG 2.1 AA contrast (`>= 4.5:1` body text, `>= 3:1` UI components), full keyboard navigation on 3D keys (`1–4`, `Space`), modal `Escape` close, and `aria-pressed` states on hardware switches.
 * **Security:** Zero runtime network requests in CLI; zero `eval()` or unsafe HTML injection in Web; strict dependency minimalism (`commander`, `@clack/prompts`, `picocolors`).
-* **Visual Discipline:** 100% solid flat colors (Warm Linen `#FAF8F4`, Sandstone `#EFECE4`, Slate `#1E242B`, Sage Teal `#2A8C6A`, Soft Coral `#E86A4A`), zero CSS gradients, zero rounded pill badges, `1.5px` monochrome Lucide icons, authentic brand SVGs.
+* **Visual Discipline:** 100% solid flat colors (Pure White `#FFFFFF` canvas, Cool Studio Gray `#F6F7F8` stage, Crisp Hairline `#E5E7EB`, Deep Ink `#181C20`, Muted `#5A626A`, Sage Teal `#2A8C6A`, Soft Coral `#E86A4A`), zero CSS gradients, zero rounded pill badges, zero eyebrow spam, `1.5px` monochrome Lucide icons, authentic brand SVGs.

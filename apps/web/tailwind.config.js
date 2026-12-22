@@ -4,12 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: '#FAF8F4',
-        stage: '#EFECE4',
+        canvas: '#FFFFFF',
+        stage: '#F6F7F8',
         surface: '#FFFFFF',
-        border: '#E3DFD6',
-        ink: '#1E242B',
-        muted: '#5C646D',
+        border: '#E5E7EB',
+        ink: '#181C20',
+        muted: '#5A626A',
         sage: {
           DEFAULT: '#2A8C6A',
           hover: '#227457',
@@ -19,8 +19,8 @@ export default {
           hover: '#D5593A',
         },
         term: {
-          border: '#343D48',
-          input: '#171C22',
+          border: '#2D333B',
+          input: '#14181C',
         },
       },
       fontFamily: {

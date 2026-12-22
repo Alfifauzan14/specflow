@@ -59,6 +59,24 @@ export function CursorLogo({ className = 'h-4 w-4', ...props }: LogoProps) {
   );
 }
 
+/** Authentic Google Antigravity sculpted rounded-A floating arch glyph (flat solid, zero gradients) */
+export function AntigravityLogo({ className = 'h-4 w-4', ...props }: LogoProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path
+        fill="currentColor"
+        d="M12 2.6c-2.05 0-3.42 1.24-4.56 3.92L3.16 17.05c-.62 1.48-.08 3.26 1.32 3.88 1.24.56 2.64.08 3.5-1.1 1.05-1.45 2.34-2.55 4.02-2.55s2.97 1.1 4.02 2.55c.86 1.18 2.26 1.66 3.5 1.1 1.4-.62 1.94-2.4 1.32-3.88L16.56 6.52C15.42 3.84 14.05 2.6 12 2.6Zm0 5.35c.58 0 1.04.4 1.48 1.46l2.44 5.95c-1.18-.88-2.48-1.36-3.92-1.36s-2.74.48-3.92 1.36l2.44-5.95c.44-1.06.9-1.46 1.48-1.46Z"
+      />
+    </svg>
+  );
+}
+
 /** Authentic GitHub Octocat mark (currentColor) */
 export function GitHubLogo({ className = 'h-4 w-4', ...props }: LogoProps) {
   return (

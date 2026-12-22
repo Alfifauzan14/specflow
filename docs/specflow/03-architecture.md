@@ -61,18 +61,21 @@ specflow/
 │       ├── src/
 │       │   ├── data/
 │       │   │   └── skills.json         # Auto-generated from catalog/skills/
+│       │   ├── types/
+│       │   │   └── skill.ts            # Strict TypeScript interfaces for skills.json
+│       │   ├── pages/
+│       │   │   └── DocsPage.tsx        # Dedicated #/docs technical guide & CI reference
 │       │   ├── components/
-│       │   │   ├── BrandLogos.tsx      # Authentic inline SVGs (Claude, OpenAI, etc.)
-│       │   │   ├── Navbar.tsx
-│       │   │   ├── Hero.tsx
-│       │   │   ├── SpecMachine3D.tsx   # Three.js interactive hardware console
-│       │   │   ├── WorkflowFlow.tsx   # OpenBot-style animated SVG circuit router
-│       │   │   ├── BentoSection.tsx      # Interactive streaming terminal
-│       │   │   ├── BentoSection.tsx    # Marquee + Approval Gate + Bento cards
-│       │   │   ├── SkillsGrid.tsx      # 8 skill cards + SKILL.md modal
-│       │   │   ├── FaqSection.tsx
-│       │   │   └── Footer.tsx
-│       │   ├── App.tsx
+│       │   │   ├── BrandLogos.tsx      # Authentic inline SVGs (Claude, Codex, Cursor, AGY, GitHub, npm, Cloudflare)
+│       │   │   ├── Navbar.tsx          # Pure white sticky nav with #/ and #/docs hash links
+│       │   │   ├── Hero.tsx            # Minimal 3-second hero + mix-blend-multiply mascot
+│       │   │   ├── SpecMachine3D.tsx   # Lazy-loaded Three.js console on #F6F7F8 stage
+│       │   │   ├── WorkflowFlow.tsx    # Light-mode 4-step animated SVG workflow
+│       │   │   ├── BentoSection.tsx    # Marquee + safe-by-default Guardrails + SSoT card
+│       │   │   ├── SkillsGrid.tsx      # 8 crisp skill cards + flat SKILL.md modal
+│       │   │   ├── FaqSection.tsx      # Reusable compact (#/) & full (#/docs) FAQ accordion
+│       │   │   └── Footer.tsx          # Clean stacked mobile / inline desktop footer
+│       │   ├── App.tsx                 # Lightweight hash router (#/ and #/docs)
 │       │   ├── main.tsx
 │       │   └── index.css
 │       ├── index.html
@@ -154,12 +157,13 @@ export interface MergeResult {
 
 ## 4. Web Showcase Architecture (`apps/web`)
 
-### 4.1 Frontend Stack
+### 4.1 Frontend Stack & Routing
 
 * **Framework:** React 18 + TypeScript + Vite 6
-* **Styling:** Tailwind CSS 3 (custom theme tokens mapped to CSS variables; zero gradients, zero badge pills)
-* **3D Engine:** Three.js (`THREE.WebGLRenderer`, `THREE.BoxGeometry`, `THREE.CylinderGeometry`, `THREE.TubeGeometry`, `THREE.CanvasTexture`, `THREE.Raycaster`) — 100% procedural geometry with zero external `.glb` or texture downloads.
-* **Icons:** `lucide-react` (`strokeWidth={1.5}`) for UI chrome + dedicated `BrandLogos.tsx` containing verified inline SVGs for real brands.
+* **Client-Side Routing:** Lightweight native `window.location.hash` routing (`#/` minimal landing overview + `#/docs` dedicated documentation guide in `src/pages/DocsPage.tsx`) with zero external router libraries.
+* **Styling:** Tailwind CSS 3 (`#FFFFFF` Pure White canvas, `#F6F7F8` Cool Studio Gray stage, `#E5E7EB` hairlines, `#181C20` ink, `#5A626A` muted, `#2A8C6A` sage teal, `#E86A4A` soft coral; zero gradients, zero badge pills, zero eyebrow spam).
+* **3D Engine:** Lazy-loaded Three.js (`THREE.WebGLRenderer`, `THREE.BoxGeometry`, `THREE.CylinderGeometry`, `THREE.TubeGeometry`, `THREE.CanvasTexture`, `THREE.Raycaster`) — 100% procedural matte white hardware console with zero external `.glb` or texture downloads.
+* **Icons:** `lucide-react` (`strokeWidth={1.5}`) for UI chrome + dedicated `BrandLogos.tsx` containing verified inline SVGs for Claude, OpenAI Codex, Cursor, Antigravity, GitHub, npm, and Cloudflare.
 
 ### 4.2 3D Performance & Cleanup Contract (`SpecMachine3D.tsx`)
 

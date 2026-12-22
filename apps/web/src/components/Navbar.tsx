@@ -1,61 +1,89 @@
-import { Terminal } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { GitHubLogo } from './BrandLogos';
 
-export function Navbar() {
+export type AppRoute = 'home' | 'docs';
+
+interface NavbarProps {
+  route: AppRoute;
+  onNavigate: (hash: string) => void;
+}
+
+export function Navbar({ route, onNavigate }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E3DFD6] bg-[#FAF8F4]">
+    <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#FFFFFF]">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
-          href="#top"
-          className="flex min-w-0 items-center gap-2.5 text-[#1E242B] transition-opacity hover:opacity-85"
+          href="#/"
+          onClick={(event) => {
+            event.preventDefault();
+            onNavigate('#/');
+          }}
+          className="flex min-w-0 items-center gap-2 text-[#181C20] transition-opacity hover:opacity-80"
         >
           <img
             src="/logo.png"
             alt="SpecFlow mascot"
             width={32}
             height={32}
-            className="h-8 w-8 shrink-0 rounded-md border border-[#E3DFD6] bg-[#FAF8F4] object-cover"
+            className="h-8 w-8 shrink-0 object-contain mix-blend-multiply"
           />
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-semibold tracking-tight text-[#1E242B]">
-              SpecFlow
-            </span>
-            <span className="hidden font-mono text-xs text-[#5C646D] sm:inline">
-              v1.0
-            </span>
-          </div>
+          <span className="text-base font-semibold tracking-tight text-[#181C20]">SpecFlow</span>
         </a>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           <a
-            href="#machine"
-            className="text-sm font-medium text-[#5C646D] transition-colors hover:text-[#1E242B]"
+            href="#/"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#/');
+            }}
+            className={`text-sm font-medium transition-colors ${
+              route === 'home' ? 'text-[#181C20]' : 'text-[#5A626A] hover:text-[#181C20]'
+            }`}
           >
-            3D Machine
+            Overview
+          </a>
+          <a
+            href="#machine"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#machine');
+            }}
+            className="text-sm font-medium text-[#5A626A] transition-colors hover:text-[#181C20]"
+          >
+            Console
           </a>
           <a
             href="#workflow"
-            className="text-sm font-medium text-[#5C646D] transition-colors hover:text-[#1E242B]"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#workflow');
+            }}
+            className="text-sm font-medium text-[#5A626A] transition-colors hover:text-[#181C20]"
           >
             Workflow
           </a>
           <a
-            href="#guardrails"
-            className="text-sm font-medium text-[#5C646D] transition-colors hover:text-[#1E242B]"
-          >
-            Guardrails
-          </a>
-          <a
             href="#skills"
-            className="text-sm font-medium text-[#5C646D] transition-colors hover:text-[#1E242B]"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#skills');
+            }}
+            className="text-sm font-medium text-[#5A626A] transition-colors hover:text-[#181C20]"
           >
             8 Skills
           </a>
           <a
-            href="#faq"
-            className="text-sm font-medium text-[#5C646D] transition-colors hover:text-[#1E242B]"
+            href="#/docs/quickstart"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#/docs/quickstart');
+            }}
+            className={`text-sm font-medium transition-colors ${
+              route === 'docs' ? 'text-[#2A8C6A]' : 'text-[#5A626A] hover:text-[#181C20]'
+            }`}
           >
-            FAQ
+            Docs
           </a>
         </nav>
 
@@ -64,17 +92,26 @@ export function Navbar() {
             href="https://github.com/alfifauzan14/specflow"
             target="_blank"
             rel="noreferrer"
-            className="tactile-btn inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-3 text-sm font-medium text-[#1E242B] hover:border-[#1E242B]"
+            aria-label="SpecFlow on GitHub"
+            className="tactile-btn inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-sm font-medium text-[#181C20] hover:border-[#181C20]"
           >
-            <GitHubLogo className="h-4 w-4 text-[#1E242B]" />
+            <GitHubLogo className="h-4 w-4 text-[#181C20]" />
             <span className="hidden sm:inline">GitHub</span>
           </a>
           <a
-            href="#workflow"
-            className="tactile-btn inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-lg bg-[#1E242B] px-3.5 text-sm font-medium text-[#FAF8F4] hover:bg-[#2A8C6A]"
+            href="#/docs/quickstart"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('#/docs/quickstart');
+            }}
+            className={`tactile-btn inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-sm font-medium ${
+              route === 'docs'
+                ? 'bg-[#2A8C6A] text-[#FFFFFF] hover:bg-[#227457]'
+                : 'bg-[#181C20] text-[#FFFFFF] hover:bg-[#2A8C6A]'
+            }`}
           >
-            <Terminal className="h-4 w-4" strokeWidth={1.5} />
-            <span>Quick Start</span>
+            <BookOpen className="h-4 w-4" strokeWidth={1.5} />
+            <span>Docs</span>
           </a>
         </div>
       </div>

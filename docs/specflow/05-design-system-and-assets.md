@@ -1,82 +1,103 @@
 # 05 — Design System, Brand Logo & Asset Pack Specification
 
-**Project:** SpecFlow (`alfifauzan14/specflow`)\
-**Aesthetic Direction:** Tactile Indie Hardware (`openbot.run` craft) + Eye-Friendly Warm Flat Editorial
+**Project:** SpecFlow (`alfifauzan14/specflow`)  
+**Aesthetic Direction:** Tactile Indie Hardware (`openbot.run` craft) + Crisp Studio White Minimal Editorial
 
 ---
 
 ## 1. Strict Visual Constitution (Non-Negotiable Rules)
 
 1. **100% Solid Flat Colors — ZERO Gradients:** No `linear-gradient`, `radial-gradient`, or `conic-gradient` anywhere in CSS, SVG, Canvas, or Three.js backdrops.
-2. **ZERO Rounded Pill Badges:** No decorative `rounded-full` status pills, marketing tags, or "NEW / BETA" chips floating above headings. Use crisp monospace labels or hairline dividers instead.
-3. **Anti-AI-Slop Discipline:** No neon purple/cyan glow, no glassmorphism blur, no floating 3D blobs, no generic robot illustrations. Every visual element serves a tactile hardware or engineering purpose.
-4. **Authentic Brand Marks Only:** Whenever referencing Claude, OpenAI Codex, Cursor, GitHub, npm, or Cloudflare, render their authentic inline SVG marks—never generic placeholder icons.
-5. **Mobile-First Precision:** Zero horizontal overflow on 375px screens; uniform button heights (`h-10`, `whitespace-nowrap`); wrapped terminal lines (`whitespace-pre-wrap break-words`).
+2. **ZERO Rounded Pill Badges & ZERO Eyebrow Spam:** No decorative `rounded-full` status pills, marketing tags, or stacked uppercase eyebrow lines above every section heading. Use clean typographic hierarchy and subtle inline metadata instead.
+3. **Anti-AI-Slop Discipline:** No neon purple/cyan glow, no glassmorphism blur, no floating 3D blobs, no filler 3-card feature trios. Every visual element serves a tactile hardware or engineering purpose.
+4. **Authentic Brand Marks Only:** Render authentic inline SVGs for Claude, OpenAI Codex, Cursor, Antigravity, GitHub, npm, and Cloudflare—never placeholder icons.
+5. **Mobile-First Precision (`375px` / `390px` / `820px` / `1440px`):** Zero horizontal overflow (`overflow-x-hidden`), comfortable touch targets (`min-h-[44px]`), uniform single-line button rhythm (`whitespace-nowrap`), and wrapped code blocks (`whitespace-pre-wrap break-words`).
 
 ---
 
-## 2. Color Token System (WCAG 2.1 AA+ Verified)
+## 2. Color Token System (Crisp Studio White — WCAG 2.1 AA+ Verified)
 
 | CSS Token | Hex | Contrast vs. Canvas | Role & Usage |
 | :--- | :--- | :--- | :--- |
-| `--bg-cream` | `#FAF8F4` | Base | Primary page canvas, light code blocks, mascot solid background |
-| `--bg-stage` | `#EFECE4` | Subtle | 3D Spec Machine studio stage & SVG Patchbay circuit tray |
-| `--bg-surface` | `#FFFFFF` | Clean | Elevated flat cards, skill modals, marquee chips, footer |
-| `--border` | `#E3DFD6` | Hairline | `1px` crisp structural borders, dividers, table rules |
-| `--text-ink` | `#1E242B` | `14.6:1` (AAA) | Headings, primary copy, dark CLI terminal background, primary buttons |
-| `--text-muted` | `#5C646D` | `5.8:1` (AA+) | Secondary descriptions, subtitles, metadata labels |
-| `--accent-sage` | `#2A8C6A` | `4.1:1` (AA Large / UI) | Primary brand accent (mascot scroll, active stage keys, CLI doctor button, signal pulses, hover `#227457`) |
-| `--accent-coral` | `#E86A4A` | `3.1:1` (UI Accent) | Secondary tactile hardware accent (mascot antenna & chest gauge, 3D rotary dial, hover `#D5593A`) |
-| `--term-border` | `#343D48` | Dark UI | Hairline dividers inside dark CLI & Guardrail cards |
-| `--term-input` | `#171C22` | Dark UI | Terminal header bar & command input strip |
+| `--bg-canvas` | `#FFFFFF` | Base | Pure white primary page canvas, cards, navbar, footer |
+| `--bg-stage` | `#F6F7F8` | Subtle | Cool studio gray 3D Spec Machine stage, SVG workflow tray, recessed code panels |
+| `--bg-surface` | `#FFFFFF` | Clean | Elevated flat cards, skill modals, marquee chips |
+| `--border` | `#E5E7EB` | Hairline | `1px` crisp structural borders, dividers, table rules |
+| `--text-ink` | `#181C20` | `17.3:1` (AAA) | Headings, primary copy, dark CTA buttons, 3D plinth |
+| `--text-muted` | `#5A626A` | `6.1:1` (AA+) | Secondary descriptions, subtitles, inline metadata |
+| `--accent-sage` | `#2A8C6A` | `4.2:1` (AA Large / UI) | Primary brand accent (active keys, signal pulses, ready posture, hover `#227457`) |
+| `--accent-coral` | `#E86A4A` | `3.2:1` (UI Accent) | Secondary tactile hardware accent (rotary dial, manual/fork metadata, blocked alert, hover `#D5593A`) |
+| `--term-border` | `#2D333B` | Dark UI | Hairline dividers inside 3D OLED screen & dark copy buttons |
+| `--term-input` | `#14181C` | Dark UI | 3D OLED canvas backdrop |
 
 ---
 
-## 3. Typography & Spacing Scale
+## 3. Multi-Page Hash Architecture (`#/` & `#/docs/<slug>`)
+
+* **`#/` (Minimal Visual Landing Page):** Concise visual showcase (zero uppercase eyebrow clutter) linking directly to `#/docs/quickstart` from the navbar, hero CTA, skill grid, and footer, with a sleek collapsible FAQ accordion living exclusively on `#/`.
+* **`#/docs/<slug>` (`apps/web/src/pages/DocsPage.tsx`):** True multi-page client-side hash documentation with 6 focused pages (defaults `#/docs` → `#/docs/quickstart`):
+  * `#/docs/quickstart` — Quickstart & Installation
+  * `#/docs/skills` — 8-Skill Pipeline Deep Dive
+  * `#/docs/agents` — Cross-Agent Usage (`/`, `$`, `@`)
+  * `#/docs/safety` — Safety & Non-Destructive Merge Guarantees
+  * `#/docs/overrides` — Project Overrides (`.specflow/overrides/`)
+  * `#/docs/doctor` — CLI Doctor & CI Integration (`specflow doctor --strict`)
+* **Navigation Ergonomics:** Root uses `overflow-x: clip` (never `overflow-x: hidden`) so the desktop **left** sidebar stays cleanly pinned (`lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] lg:overflow-y-auto`), while mobile (`375px–390px`) uses a sticky sub-header + right-side slide-over Menu drawer. Each doc page ends with minimal Previous / Next muted text links (`← Prev` / `Next →`).
+
+---
+
+## 4. Typography & Interactive Physics
 
 * **Primary UI Sans:** `Inter` (`400`, `500`, `600`, `700`) — tight tracking (`-0.025em`) on hero display headings (`text-4xl sm:text-6xl`).
-* **Technical Monospace:** `JetBrains Mono` (`400`, `500`, `600`, `700`) — CLI commands, file paths (`docs/specflow/`), hardware readouts, stage numbers (`01`–`08`).
-* **Tactile Press Physics:** Every interactive button uses `.tactile-btn` (`transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease; &:active { transform: translateY(1px) scale(0.985); }`).
+* **Technical Monospace:** `JetBrains Mono` (`400`, `500`, `600`, `700`) — CLI commands, file paths (`docs/specflow/`), hardware OLED readouts, stage numbers (`01`–`08`).
+* **Tactile Press Physics:** Every interactive button uses `.tactile-btn` (`transition: transform 120ms ease, background-color 150ms ease, border-color 150ms ease; &:active { transform: translateY(1px) scale(0.985); }`) and maintains `min-h-[44px]` touch ergonomics.
 
 ---
 
-## 4. Brand Logo & Asset Inventory
+## 5. Brand Logo & Asset Inventory
 
-### 4.1 SpecFlow Mascot Logo (`apps/web/public/logo.png`)
+### 5.1 Seamless SpecFlow Mascot (`apps/web/public/logo.png`)
 
-* **Character:** Minimal flat-vector friendly square hardware robot with bold `#1E242B` outlines, happy smiling eyes, a calm sage teal (`#2A8C6A`) visor inner rim and rolled blueprint scroll held in its right hand, and a cozy soft coral (`#E86A4A`) round antenna tip and chest dial gauge needle on a solid `#FAF8F4` square background (`1024x1024`, `1:1`).
+* **Rendering Rule:** Render cleanly on `#FFFFFF` using `mix-blend-multiply` with **NO double rounded border box** around it so the mascot integrates directly into the crisp white canvas.
 * **Placement Sizes:**
-  * Navbar brand mark: `32x32` (`h-8 w-8 rounded-md border border-[#E3DFD6]`)
-  * Hero focal mascot: `96x96` (`h-24 w-24 rounded-2xl border border-[#E3DFD6]` with subtle 4s idle float)
-  * Footer mark: `56x56` (`h-14 w-14 rounded-xl border border-[#E3DFD6]`)
-  * Favicon & Apple Touch Icon: `public/favicon.png` (exported from same `1:1` mascot).
+  * Navbar brand mark: `32x32` (`h-8 w-8 object-contain mix-blend-multiply`)
+  * Hero focal mascot: `96x96` (`h-24 w-24 object-contain mix-blend-multiply` with subtle 4s idle float)
+  * Footer mark: `56x56` (`h-14 w-14 object-contain mix-blend-multiply`)
+  * Favicon & Apple Touch Icon: `public/favicon.png` (`128x128`).
 
-### 4.2 Authentic Inline Brand SVG Catalog (`apps/web/src/components/BrandLogos.tsx`)
+### 5.2 Authentic Inline Brand SVG Catalog (`apps/web/src/components/BrandLogos.tsx`)
 
 | Brand | Color Fill / Stroke | Placement in Web App |
 | :--- | :--- | :--- |
-| **Claude (Anthropic)** | `#D97757` (official terracotta starburst) | Hero brand strip, Patchbay `Claude /` button, Marquee Row 1 |
-| **OpenAI Codex** | `currentColor` (`#1E242B` / `#FAF8F4`) | Hero brand strip, Patchbay `Codex $` button, Marquee Row 1 |
-| **Cursor** | `currentColor` (3D isometric cube) | Hero brand strip, Patchbay `Universal @` button, Marquee Row 1 |
+| **Claude (Anthropic)** | `#D97757` (official terracotta starburst) | Hero strip, 3D Console key `1`, Workflow `Claude /`, Marquee Row 1, Skill cards |
+| **OpenAI Codex** | `currentColor` (`#181C20` / `#FFFFFF`) | Hero strip, 3D Console key `2`, Workflow `Codex $`, Marquee Row 1, Skill cards |
+| **Cursor** | `currentColor` (3D isometric cube) | Hero strip, 3D Console key `3`, Workflow `Universal @`, Marquee Row 1, Skill cards |
+| **Antigravity** | `#2A8C6A` / `currentColor` (orbital chevron) | Hero strip, 3D Console key `4` (`AGY`), Marquee Row 1, Skill cards, Docs |
 | **GitHub** | `currentColor` (Octocat mark) | Navbar GitHub link, Marquee Row 1, Footer CTA |
 | **npm Registry** | `#CB3837` (official npm red mark) | Hero brand strip, Marquee Row 1 |
 | **Cloudflare Pages** | `#F38020` (official Cloudflare orange cloud) | Hero brand strip, Marquee Row 1 |
 
-### 4.3 UI Icon System
+### 5.3 UI Icon System
 
-* **Library:** `lucide-react` exclusively for UI chrome (`terminal`, `copy`, `check`, `file-code-2`, `sliders`, `chevron-down`, `x`, `box`).
-* **Stroke Rule:** Strictly `strokeWidth={1.5}` monochrome (`#1E242B`, `#5C646D`, or `#2A8C6A`), matching `openbot.run`'s minimal line craft.
+* **Library:** `lucide-react` exclusively for UI chrome (`terminal`, `copy`, `check`, `book-open`, `arrow-left`, `arrow-right`, `file-code-2`, `sliders`, `chevron-down`, `x`, `play`, `pause`).
+* **Stroke Rule:** Strictly `strokeWidth={1.5}` monochrome (`#181C20`, `#5A626A`, `#2A8C6A`, or `#FFFFFF` on dark buttons).
 
 ---
 
-## 5. Interactive Module & Animation Specifications
+## 6. Interactive Module Specifications
 
-### 5.1 Three.js 3D Spec Machine (`SpecMachine3D.tsx`)
+### 6.1 Three.js 3D Spec Machine (`SpecMachine3D.tsx`)
 
-* **Geometry:** Procedural matte cream chassis (`BoxGeometry(4.6, 0.56, 2.7)`), dark espresso plinth (`#1E242B`), recessed OLED bezel with dynamic `CanvasTexture` (`512x256`), pulsing status LED cube (`#2A8C6A` / `#E86A4A`), 4 clickable mechanical keycaps (`1–4` mapped to Claude, Codex, Cursor, Antigravity), rotatable coral rotary dial (`CylinderGeometry`, `Space` shortcut), and repluggable `TubeGeometry` 3D patch cable switching across 3 sockets (`SPEC PIPELINE`, `FORKED AUDIT`, `MANUAL RELEASE`).
-* **Motion:** Gentle sine-wave float (`0.04` amplitude), smooth mouse-tilt parallax (damped `0.07`), mechanical keycap press spring (`0.22` lerp), smooth dial rotation (`0.16` lerp).
+* **Rendering & Resolution:** `antialias: true`, `SRGBColorSpace`, `ACESFilmicToneMapping`, `devicePixelRatio` capped at `2`, high-resolution `CanvasTexture` (`2048x1024` OLED & silkscreen deck plate, `1024x1024` keycaps) with `maxAnisotropy`, and studio 3-point lighting (hemisphere fill + directional key + rim light).
+* **Geometry & Zero Overlap:** Matte studio white chassis (`5.20 x 0.56 x 3.00`) on `#F6F7F8` stage, dark ink plinth (`#181C20`), 4 clickable mechanical keycaps (`1–4`: `CLAUDE`, `CODEX`, `CURSOR`, `AGY`) in the front-left row (`X: [-2.34, +0.70]`), rotatable soft coral rotary dial (`#E86A4A`) separated by a `+0.58` deck gutter in the front-right bay (`X: [+1.28, +2.24]`), and a repluggable `TubeGeometry` patch cable switching across 3 top-right sockets (`PIPE`, `FORK`, `LOCK`).
 
-### 5.2 Light-Mode 4-Step Animated Workflow (`WorkflowFlow.tsx`)
+### 6.2 Light-Mode 4-Step Animated Workflow (`WorkflowFlow.tsx`)
 
-* **Airy Visual Hierarchy:** Replaces heavy dark terminal/JSON walls with a clean light card (`#FFFFFF` + `#EFECE4` SVG stage + `#FAF8F4` short explanation card).
-* **Motion & Controls:** Auto-advancing 4-step tabs (`grid-cols-2 sm:grid-cols-4 h-12 whitespace-nowrap`), Pause/Resume toggle, smooth progress bar, animated dashed SVG signal flow (`signalDash` 1.4s), entrance fade (`stepFadeIn`), and one-click command copy.
+* **Responsive Pipeline Cards:** Horizontal 3-card flow (`md:flex-row`) with continuous animated SVG flow beam packets (`flow-beam-x`) on desktop, switching cleanly to a full-width vertical stack (`flex-col`) with downward animated connectors (`flow-beam-y`) on `< md` mobile (`375px–390px`). Zero text overflow via `min-w-0 overflow-hidden` stacked file chips.
+* **Agent Switcher:** All 4 authentic agents (`Claude`, `Codex`, `Cursor`, `Antigravity`) in a `grid-cols-2 gap-2.5` mobile grid / single desktop row with authentic inline brand SVGs.
+
+### 6.3 Guardrails, Collapsible FAQ & Human-Readable Skill Modal
+
+* **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row Stripe/Linear architecture list and dark `#181C20` `npx specflow doctor --strict` command bar.
+* **Collapsible FAQ Accordion (`FaqSection.tsx`):** Clean `#FFFFFF` accordion living exclusively on `#/` with `1px solid #E5E7EB` dividers and rotating `ChevronDown` indicators (`180deg`).
+* **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 skill cards opens a human-readable overview modal (plain-English 2–3 sentence explanation, Input, Locked Output, Key Hard Gate, and 1-click Copy invocation triggers) with an optional secondary `View raw SKILL.md` toggle in the modal footer.

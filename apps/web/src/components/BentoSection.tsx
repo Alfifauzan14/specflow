@@ -1,6 +1,17 @@
 import { useState } from 'react';
-import { Check, Copy, FileCode2, Sliders, Terminal } from 'lucide-react';
 import {
+  Check,
+  CheckCircle2,
+  Copy,
+  FileCode2,
+  GitMerge,
+  Lock,
+  ShieldAlert,
+  Sliders,
+  Terminal,
+} from 'lucide-react';
+import {
+  AntigravityLogo,
   ClaudeLogo,
   CloudflareLogo,
   CodexLogo,
@@ -21,19 +32,46 @@ const GUARDRAIL_SWITCHES: readonly GuardrailSwitch[] = [
     id: 'secretDeny',
     label: 'Secret Read Deny Rules',
     configTarget: '.claude/settings.json',
-    rule: 'Blocks Read(.env), Read(.env.*), Read(**/*.pem), Read(**/*.key)',
+    rule: 'Blocks .env, .env.*, *.pem, and *.key reads.',
   },
   {
     id: 'forkedAudit',
     label: 'Isolated Security Context',
     configTarget: 'security-audit/SKILL.md',
-    rule: 'Declares context: fork for independent audit findings',
+    rule: 'Runs STRIDE review inside context: fork.',
   },
   {
     id: 'manualRelease',
     label: 'Human Release Lock',
     configTarget: 'ship-release/SKILL.md',
-    rule: 'Enforces disable-model-invocation: true & forbids auto-push',
+    rule: 'Enforces disable-model-invocation: true.',
+  },
+] as const;
+
+const ARCHITECTURE_ROWS = [
+  {
+    id: 'merge',
+    title: 'Non-destructive merge',
+    description: 'Preserves custom rules in AGENTS.md and CLAUDE.md via HTML sentinels.',
+    icon: GitMerge,
+  },
+  {
+    id: 'json-safety',
+    title: 'Malformed JSON safety',
+    description: 'Never clobbers broken settings.json; writes a suggested preview instead.',
+    icon: ShieldAlert,
+  },
+  {
+    id: 'path-shield',
+    title: 'Path-traversal shield',
+    description: 'Whitelists specflow add strictly against canonical ^[a-z0-9-]+$ IDs.',
+    icon: Lock,
+  },
+  {
+    id: 'doctor-audits',
+    title: '8 automated CI audits',
+    description: 'Verifies frontmatter, sandboxes, and zero placeholders in docs/specflow/.',
+    icon: CheckCircle2,
   },
 ] as const;
 
@@ -46,8 +84,8 @@ const ARTIFACT_MARQUEE = [
   '06-ui-system.md',
   '07-security-report.md',
   '08-qa-checklist.md',
-  'Zero Runtime Network CLI',
-  'Non-Destructive Sentinel Merge',
+  'Zero Network CLI',
+  'Sentinel Safe Merge',
 ] as const;
 
 const DOCTOR_CMD = 'npx specflow doctor --strict';
@@ -55,27 +93,31 @@ const DOCTOR_CMD = 'npx specflow doctor --strict';
 function BrandMarqueeItems() {
   return (
     <div className="flex shrink-0 items-center gap-3 pr-3">
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
         <ClaudeLogo className="h-4 w-4 shrink-0" />
         <span className="whitespace-nowrap">Claude Code</span>
       </div>
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
-        <CodexLogo className="h-4 w-4 shrink-0 text-[#1E242B]" />
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
+        <CodexLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
         <span className="whitespace-nowrap">OpenAI Codex CLI</span>
       </div>
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
-        <CursorLogo className="h-4 w-4 shrink-0 text-[#1E242B]" />
-        <span className="whitespace-nowrap">Cursor &amp; AGENTS.md</span>
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
+        <CursorLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+        <span className="whitespace-nowrap">Cursor</span>
       </div>
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
-        <GitHubLogo className="h-4 w-4 shrink-0 text-[#1E242B]" />
-        <span className="whitespace-nowrap">GitHub Actions CI</span>
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
+        <AntigravityLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+        <span className="whitespace-nowrap">Antigravity</span>
       </div>
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
+        <GitHubLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+        <span className="whitespace-nowrap">GitHub Actions</span>
+      </div>
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
         <NpmLogo className="h-4 w-5 shrink-0" />
         <span className="whitespace-nowrap">npm specflow</span>
       </div>
-      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-4 text-sm font-medium text-[#1E242B]">
+      <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
         <CloudflareLogo className="h-4 w-5 shrink-0" />
         <span className="whitespace-nowrap">Cloudflare Pages</span>
       </div>
@@ -89,12 +131,10 @@ export function BentoSection() {
     forkedAudit: true,
     manualRelease: true,
   });
-  const [humanApproved, setHumanApproved] = useState(false);
   const [copiedDoctor, setCopiedDoctor] = useState(false);
 
   const toggleGate = (id: GuardrailSwitch['id']) => {
     setGates((prev) => ({ ...prev, [id]: !prev[id] }));
-    setHumanApproved(false);
   };
 
   const allGuardsActive = gates.secretDeny && gates.forkedAudit && gates.manualRelease;
@@ -110,20 +150,20 @@ export function BentoSection() {
   };
 
   return (
-    <section id="guardrails" className="border-b border-[#E3DFD6] bg-[#FAF8F4] py-14 sm:py-20">
+    <section id="guardrails" className="border-b border-[#E5E7EB] bg-[#FFFFFF] py-12 sm:py-16">
       {/* Hover-Pausable Two-Row Marquee */}
-      <div className="marquee-container mb-14 overflow-hidden border-y border-[#E3DFD6] bg-[#EFECE4] py-5">
+      <div className="marquee-container mb-12 overflow-hidden border-y border-[#E5E7EB] bg-[#F6F7F8] py-4">
         <div className="marquee-track-left">
           <BrandMarqueeItems />
           <BrandMarqueeItems />
         </div>
-        <div className="marquee-track-right mt-3">
+        <div className="marquee-track-right mt-2.5">
           {[0, 1].map((dupIdx) => (
             <div key={dupIdx} className="flex shrink-0 items-center gap-3 pr-3">
               {ARTIFACT_MARQUEE.map((label) => (
                 <div
                   key={`${dupIdx}-${label}`}
-                  className="flex h-10 items-center gap-2 rounded-lg border border-[#E3DFD6] bg-[#FFFFFF] px-3.5 font-mono text-xs text-[#5C646D]"
+                  className="flex h-10 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 font-mono text-xs text-[#5A626A]"
                 >
                   <FileCode2 className="h-3.5 w-3.5 shrink-0 text-[#2A8C6A]" strokeWidth={1.5} />
                   <span className="whitespace-nowrap">{label}</span>
@@ -136,21 +176,16 @@ export function BentoSection() {
 
       {/* Bento Grid */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#2A8C6A]">
-            SAFETY &amp; ARCHITECTURE
-          </p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#1E242B] sm:text-3xl">
-            Built for safe defaults and zero config drift
-          </h2>
-        </div>
+        <h2 className="mb-6 text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
+          Safe defaults, zero config drift.
+        </h2>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Card 1: Interactive Human-in-the-Loop Approval Gate */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#E3DFD6] bg-[#FFFFFF] p-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+          {/* Left Card: Human-in-the-Loop Approval Gate with Linear/iOS Toggle Switches */}
+          <div className="flex w-full min-w-0 flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-6">
             <div>
-              <div className="flex items-center justify-between gap-3 border-b border-[#E3DFD6] pb-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1E242B]">
+              <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
                   <Sliders className="h-4 w-4 text-[#E86A4A]" strokeWidth={1.5} />
                   <span>Human-in-the-Loop Approval Gate</span>
                 </div>
@@ -159,169 +194,133 @@ export function BentoSection() {
                     allGuardsActive ? 'text-[#2A8C6A]' : 'text-[#E86A4A]'
                   }`}
                 >
-                  {allGuardsActive ? '3 / 3 ARMED' : 'GUARD MISSING'}
+                  {allGuardsActive ? 'READY' : 'BLOCKED'}
                 </span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#5C646D]">
-                Toggle SpecFlow&apos;s opt-in guardrails to see how{' '}
-                <code className="font-mono text-xs text-[#1E242B]">/ship-release</code> protects
-                your workspace before any changelog or tag is drafted.
-              </p>
-
-              <div className="mt-5 space-y-2.5">
+              <div className="mt-4 divide-y divide-[#E5E7EB]">
                 {GUARDRAIL_SWITCHES.map((item) => {
                   const enabled = gates[item.id];
                   return (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
-                      aria-pressed={enabled}
-                      onClick={() => toggleGate(item.id)}
-                      className={`tactile-btn flex w-full items-start justify-between gap-3 rounded-lg border p-3.5 text-left ${
-                        enabled
-                          ? 'border-[#2A8C6A] bg-[#FAF8F4]'
-                          : 'border-[#E3DFD6] bg-[#FFFFFF] hover:border-[#1E242B]'
-                      }`}
+                      className="flex items-center justify-between gap-4 py-4 first:pt-1 last:pb-1"
                     >
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                          <span className="text-sm font-semibold text-[#1E242B]">{item.label}</span>
-                          <span className="font-mono text-[11px] text-[#5C646D]">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <span className="text-sm font-semibold text-[#181C20]">{item.label}</span>
+                          <code className="font-mono text-[11px] text-[#5A626A]">
                             {item.configTarget}
-                          </span>
+                          </code>
                         </div>
-                        <p className="mt-1 text-xs text-[#5C646D]">{item.rule}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-[#5A626A]">{item.rule}</p>
                       </div>
-                      <span
-                        className={`shrink-0 rounded border px-2 py-1 font-mono text-[11px] font-semibold ${
-                          enabled
-                            ? 'border-[#2A8C6A] bg-[#2A8C6A] text-[#FFFFFF]'
-                            : 'border-[#E3DFD6] bg-[#EFECE4] text-[#5C646D]'
+
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={enabled}
+                        aria-label={`Toggle ${item.label}`}
+                        onClick={() => toggleGate(item.id)}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors duration-200 ${
+                          enabled ? 'bg-[#2A8C6A]' : 'bg-[#D1D5DB]'
                         }`}
                       >
-                        {enabled ? 'ON' : 'OFF'}
-                      </span>
-                    </button>
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[#FFFFFF] shadow-sm transition-transform duration-200 ${
+                            enabled ? 'translate-x-5' : 'translate-x-0'
+                          }`}
+                        />
+                      </button>
+                    </div>
                   );
                 })}
               </div>
             </div>
 
-            <div className="mt-5 rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#5C646D]">
-                    Release Gate Verdict
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#1E242B]">
-                    {!allGuardsActive
-                      ? 'BLOCKED — Enable all 3 guardrails to unlock release prep'
-                      : humanApproved
-                        ? 'APPROVED — Ready to draft CHANGELOG.md (manual push only)'
-                        : 'WAITING — Awaiting explicit human maintainer sign-off'}
-                  </p>
-                </div>
+            <div className="mt-5 flex flex-col gap-3 rounded-lg border border-[#E5E7EB] bg-[#F6F7F8] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="inline-block h-2 w-2 shrink-0 rounded-sm"
+                  style={{ backgroundColor: allGuardsActive ? '#2A8C6A' : '#E86A4A' }}
+                  aria-hidden="true"
+                />
+                <p className="text-xs font-medium text-[#181C20]">
+                  {allGuardsActive
+                    ? 'READY — All 3 guardrails armed for safe spec-driven runs.'
+                    : 'BLOCKED — Re-enable all guardrails before releasing.'}
+                </p>
+              </div>
+              {!allGuardsActive && (
                 <button
                   type="button"
-                  disabled={!allGuardsActive}
-                  onClick={() => setHumanApproved((prev) => !prev)}
-                  className={`tactile-btn inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg border px-4 font-mono text-xs font-semibold ${
-                    !allGuardsActive
-                      ? 'cursor-not-allowed border-[#E3DFD6] bg-[#EFECE4] text-[#5C646D]'
-                      : humanApproved
-                        ? 'border-[#2A8C6A] bg-[#2A8C6A] text-[#FFFFFF] hover:bg-[#227457]'
-                        : 'border-[#1E242B] bg-[#1E242B] text-[#FAF8F4] hover:border-[#2A8C6A] hover:bg-[#2A8C6A]'
-                  }`}
+                  onClick={() =>
+                    setGates({ secretDeny: true, forkedAudit: true, manualRelease: true })
+                  }
+                  className="tactile-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#2A8C6A] px-3.5 font-mono text-xs font-semibold text-[#FFFFFF] hover:bg-[#227457]"
                 >
-                  {humanApproved ? 'Revoke Sign-Off' : 'Approve Gate'}
+                  Restore Defaults
                 </button>
-              </div>
+              )}
             </div>
           </div>
 
-          {/* Card 2: Single Source of Truth + Doctor Verification */}
-          <div className="flex flex-col justify-between rounded-xl border border-[#E3DFD6] bg-[#FFFFFF] p-6">
+          {/* Right Card: Stripe/Linear-style Architecture List + Dark Slate Command Bar */}
+          <div className="flex w-full min-w-0 flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-6">
             <div>
-              <div className="flex items-center justify-between gap-3 border-b border-[#E3DFD6] pb-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#1E242B]">
+              <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
                   <Terminal className="h-4 w-4 text-[#2A8C6A]" strokeWidth={1.5} />
                   <span>Zero-Drift Single Source of Truth</span>
                 </div>
-                <span className="font-mono text-xs text-[#5C646D]">OFFLINE CLI</span>
+                <span className="font-mono text-xs text-[#5A626A]">Offline CLI</span>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#5C646D]">
-                Edit a skill once in{' '}
-                <code className="font-mono text-xs text-[#1E242B]">catalog/skills/</code>. The
-                zero-dependency sync script validates line caps, negative triggers, and frontmatter
-                before bundling the CLI and regenerating this site&apos;s skill explorer.
-              </p>
-
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-3.5">
-                  <p className="font-mono text-[11px] font-semibold uppercase text-[#2A8C6A]">
-                    Non-Destructive Merge
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C646D]">
-                    Preserves custom rules in <code className="font-mono text-[#1E242B]">AGENTS.md</code>{' '}
-                    and <code className="font-mono text-[#1E242B]">CLAUDE.md</code> via HTML sentinel
-                    markers.
-                  </p>
-                </div>
-
-                <div className="rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-3.5">
-                  <p className="font-mono text-[11px] font-semibold uppercase text-[#E86A4A]">
-                    Malformed JSON Safety
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C646D]">
-                    Never clobbers broken <code className="font-mono text-[#1E242B]">settings.json</code>;
-                    writes a clean suggested preview instead.
-                  </p>
-                </div>
-
-                <div className="rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-3.5">
-                  <p className="font-mono text-[11px] font-semibold uppercase text-[#2A8C6A]">
-                    Path-Traversal Shield
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C646D]">
-                    Whitelists <code className="font-mono text-[#1E242B]">specflow add</code> IDs
-                    strictly against <code className="font-mono text-[#1E242B]">^[a-z0-9-]+$</code>.
-                  </p>
-                </div>
-
-                <div className="rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-3.5">
-                  <p className="font-mono text-[11px] font-semibold uppercase text-[#1E242B]">
-                    8 Automated Audits
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5C646D]">
-                    Run <code className="font-mono text-[#1E242B]">specflow doctor --strict</code> in CI to
-                    enforce frontmatter, sandboxes, and zero placeholders.
-                  </p>
-                </div>
+              <div className="mt-4 divide-y divide-[#E5E7EB]">
+                {ARCHITECTURE_ROWS.map((row) => {
+                  const Icon = row.icon;
+                  return (
+                    <div
+                      key={row.id}
+                      className="flex items-start gap-3.5 py-3.5 first:pt-1 last:pb-1"
+                    >
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F6F7F8] text-[#181C20]">
+                        <Icon className="h-4 w-4" strokeWidth={1.5} />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-[#181C20]">{row.title}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-[#5A626A]">
+                          {row.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Clean Light Copy Strip for Doctor CLI */}
-            <div className="mt-5 flex flex-col gap-3 rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex min-w-0 items-center gap-2.5 font-mono text-xs text-[#1E242B]">
-                <Terminal className="h-4 w-4 shrink-0 text-[#2A8C6A]" strokeWidth={1.5} />
-                <code className="whitespace-pre-wrap break-words">{DOCTOR_CMD}</code>
+            {/* Sleek Single-Row Dark Slate Command Bar (100% untruncated on 375px & desktop) */}
+            <div className="mt-5 flex items-center justify-between gap-2 rounded-lg border border-[#181C20] bg-[#181C20] px-3 py-2 sm:px-3.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#FFFFFF] sm:text-xs">
+                <Terminal className="h-3.5 w-3.5 shrink-0 text-[#2A8C6A] sm:h-4 sm:w-4" strokeWidth={1.5} />
+                <code className="whitespace-nowrap">{DOCTOR_CMD}</code>
               </div>
               <button
                 type="button"
                 onClick={handleCopyDoctor}
-                className="tactile-btn inline-flex h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#2A8C6A] bg-[#2A8C6A] px-3.5 font-mono text-xs font-medium text-[#FFFFFF] hover:border-[#227457] hover:bg-[#227457]"
+                aria-label="Copy npx specflow doctor --strict"
+                className="tactile-btn inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#2D333B] bg-[#14181C] font-mono text-xs font-medium text-[#FFFFFF] hover:border-[#2A8C6A] hover:bg-[#2A8C6A] sm:w-auto sm:px-3"
               >
                 {copiedDoctor ? (
                   <>
-                    <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Copied</span>
+                    <Check className="h-3.5 w-3.5 text-[#2A8C6A] sm:text-[#FFFFFF]" strokeWidth={1.5} />
+                    <span className="hidden sm:inline">Copied</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Copy Doctor</span>
+                    <span className="hidden sm:inline">Copy</span>
                   </>
                 )}
               </button>

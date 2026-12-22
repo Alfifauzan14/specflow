@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Sliders } from 'lucide-react';
+import { AntigravityLogo, ClaudeLogo, CodexLogo, CursorLogo } from './BrandLogos';
 
 interface AgentPreset {
   keyNum: string;
-  id: string;
+  id: 'claude' | 'codex' | 'cursor' | 'antigravity';
   label: string;
+  keycapLabel: string;
   prefix: string;
   configPath: string;
 }
@@ -19,16 +21,17 @@ interface StagePreset {
 interface SocketPreset {
   id: string;
   label: string;
+  shortLabel: string;
   detail: string;
   accent: string;
   socketX: number;
 }
 
 const AGENTS: readonly AgentPreset[] = [
-  { keyNum: '1', id: 'claude', label: 'Claude', prefix: '/', configPath: '.claude/skills/' },
-  { keyNum: '2', id: 'codex', label: 'Codex', prefix: '$', configPath: '.agents/skills/' },
-  { keyNum: '3', id: 'cursor', label: 'Cursor', prefix: '@', configPath: '.agents/skills/' },
-  { keyNum: '4', id: 'antigravity', label: 'Antigravity', prefix: '@', configPath: '.agents/skills/' },
+  { keyNum: '1', id: 'claude', label: 'Claude', keycapLabel: 'CLAUDE', prefix: '/', configPath: '.claude/skills/' },
+  { keyNum: '2', id: 'codex', label: 'Codex', keycapLabel: 'CODEX', prefix: '$', configPath: '.agents/skills/' },
+  { keyNum: '3', id: 'cursor', label: 'Cursor', keycapLabel: 'CURSOR', prefix: '@', configPath: '.agents/skills/' },
+  { keyNum: '4', id: 'antigravity', label: 'AGY', keycapLabel: 'AGY', prefix: '@', configPath: '.agents/skills/' },
 ] as const;
 
 const STAGES: readonly StagePreset[] = [
@@ -42,59 +45,149 @@ const STAGES: readonly StagePreset[] = [
   { stage: '08', name: 'ship-release', artifact: 'CHANGELOG.md (manual gate)' },
 ] as const;
 
+// Explicit coordinates on 5.20 x 3.00 chassis deck — mathematically guaranteed zero overlap
+const SOURCE_JACK_X = 0.72;
+const SOCKET_ROW_Z = -0.88;
+
 const SOCKETS: readonly SocketPreset[] = [
   {
     id: 'pipeline',
     label: 'SPEC PIPELINE',
-    detail: 'Markdown specs in docs/specflow/',
+    shortLabel: 'PIPE',
+    detail: 'docs/specflow/ specs',
     accent: '#2A8C6A',
-    socketX: 0.72,
+    socketX: 1.28,
   },
   {
     id: 'fork',
     label: 'FORKED AUDIT',
-    detail: 'context: fork isolated security scan',
+    shortLabel: 'FORK',
+    detail: 'context: fork review',
     accent: '#E86A4A',
-    socketX: 1.32,
+    socketX: 1.80,
   },
   {
     id: 'manual',
     label: 'MANUAL RELEASE',
-    detail: 'disable-model-invocation: true lock',
+    shortLabel: 'LOCK',
+    detail: 'disable-model-invocation',
     accent: '#E86A4A',
-    socketX: 1.92,
+    socketX: 2.32,
   },
 ] as const;
 
-function createKeycapLabelTexture(keyNum: string, name: string, active: boolean): THREE.CanvasTexture {
+function AgentIcon({ id, active }: { id: AgentPreset['id']; active: boolean }) {
+  const monoColor = active ? 'text-[#FFFFFF]' : 'text-[#181C20]';
+  switch (id) {
+    case 'claude':
+      return <ClaudeLogo className="h-4 w-4 shrink-0" />;
+    case 'codex':
+      return <CodexLogo className={`h-4 w-4 shrink-0 ${monoColor}`} />;
+    case 'cursor':
+      return <CursorLogo className={`h-4 w-4 shrink-0 ${monoColor}`} />;
+    case 'antigravity':
+      return <AntigravityLogo className={`h-4 w-4 shrink-0 ${active ? 'text-[#FFFFFF]' : 'text-[#181C20]'}`} />;
+  }
+}
+
+/** High-resolution 1024x1024 procedural keycap top texture */
+function createKeycapLabelTexture(
+  keyNum: string,
+  keycapLabel: string,
+  active: boolean,
+  maxAnisotropy: number,
+): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = 160;
-  canvas.height = 160;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.fillStyle = active ? '#2A8C6A' : '#FFFFFF';
-    ctx.fillRect(0, 0, 160, 160);
+    ctx.fillRect(0, 0, 1024, 1024);
 
-    ctx.strokeStyle = active ? '#227457' : '#E3DFD6';
-    ctx.lineWidth = 10;
-    ctx.strokeRect(5, 5, 150, 150);
+    // Subtle crisp inset hardware border
+    ctx.strokeStyle = active ? '#227457' : '#D9DEE5';
+    ctx.lineWidth = 36;
+    ctx.strokeRect(24, 24, 976, 976);
 
-    ctx.fillStyle = active ? '#FAF8F4' : '#1E242B';
-    ctx.font = '700 54px "JetBrains Mono", monospace';
+    // Top-left crisp index indicator bar
+    ctx.fillStyle = active ? '#FFFFFF' : '#E5E7EB';
+    ctx.fillRect(96, 96, 160, 26);
+
+    // Key numeral
+    ctx.fillStyle = active ? '#FFFFFF' : '#181C20';
+    ctx.font = '700 320px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(keyNum, 80, 66);
+    ctx.fillText(keyNum, 512, 430);
 
-    ctx.fillStyle = active ? '#EFECE4' : '#5C646D';
-    ctx.font = '600 20px "JetBrains Mono", monospace';
-    ctx.fillText(name.slice(0, 6).toUpperCase(), 80, 122);
+    // Agent label
+    ctx.fillStyle = active ? '#F6F7F8' : '#5A626A';
+    ctx.font = '700 132px "JetBrains Mono", monospace';
+    ctx.fillText(keycapLabel, 512, 780);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = maxAnisotropy;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
   return texture;
 }
 
+/** High-resolution 2048x1024 studio silkscreen chassis deck markings */
+function createDeckTexture(maxAnisotropy: number): THREE.CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, 2048, 1024);
+
+    // Outer technical hairline frame
+    ctx.strokeStyle = '#E5E7EB';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(36, 36, 1976, 952);
+
+    // Subtle divider between left bay (OLED + Keys) and right bay (Patchbay + Dial)
+    ctx.fillStyle = '#E5E7EB';
+    ctx.fillRect(1260, 72, 4, 880);
+
+    // Top-right silkscreen markings
+    ctx.fillStyle = '#5A626A';
+    ctx.font = '700 36px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('SPECFLOW MK-1 // PATCHBAY', 1310, 128);
+
+    // Patch socket silkscreen labels
+    ctx.font = '600 28px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('SRC', 1325, 340);
+    ctx.fillText('PIPE', 1538, 340);
+    ctx.fillText('FORK', 1736, 340);
+    ctx.fillText('LOCK', 1934, 340);
+
+    // Dial bay silkscreen markings
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#5A626A';
+    ctx.font = '700 34px "JetBrains Mono", monospace';
+    ctx.fillText('STAGE DIAL · 01–08', 1640, 916);
+
+    // Keys bay silkscreen marking
+    ctx.textAlign = 'left';
+    ctx.fillText('AGENT KEYS · 1–4', 112, 916);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = maxAnisotropy;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** High-resolution 2048x1024 procedural OLED CanvasTexture */
 function drawOledCanvas(
   canvas: HTMLCanvasElement,
   agent: AgentPreset,
@@ -106,68 +199,69 @@ function drawOledCanvas(
     return;
   }
 
-  // Flat dark OLED surface (zero gradients)
-  ctx.fillStyle = '#171C22';
-  ctx.fillRect(0, 0, 512, 256);
+  ctx.fillStyle = '#14181C';
+  ctx.fillRect(0, 0, 2048, 1024);
 
-  // Crisp inner hairline border
-  ctx.strokeStyle = '#343D48';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(10, 10, 492, 236);
+  ctx.strokeStyle = '#2D333B';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(36, 36, 1976, 952);
 
-  // Top telemetry strip
-  ctx.fillStyle = '#2A8C6A';
-  ctx.fillRect(24, 24, 12, 12);
+  // Status indicator square + top header
+  ctx.fillStyle = socket.accent;
+  ctx.fillRect(92, 92, 44, 44);
 
-  ctx.fillStyle = '#FAF8F4';
-  ctx.font = '700 18px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 66px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`SPECFLOW // ${socket.label}`, 46, 30);
+  ctx.fillText(`SPECFLOW // ${socket.label}`, 168, 116);
 
-  ctx.fillStyle = '#5C646D';
-  ctx.font = '600 16px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#9BA3AC';
+  ctx.font = '600 60px "JetBrains Mono", monospace';
   ctx.textAlign = 'right';
-  ctx.fillText(`STAGE ${stage.stage}/08`, 486, 30);
+  ctx.fillText(`STAGE ${stage.stage}/08`, 1948, 116);
 
-  // Hairline divider
-  ctx.fillStyle = '#343D48';
-  ctx.fillRect(24, 52, 464, 2);
+  // Hairline rule
+  ctx.fillStyle = '#2D333B';
+  ctx.fillRect(92, 196, 1864, 6);
 
-  // Active command readout
+  // Primary native command
   ctx.fillStyle = socket.accent;
-  ctx.font = '700 32px "JetBrains Mono", monospace';
+  ctx.font = '700 124px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
-  ctx.fillText(`${agent.prefix}${stage.name}`, 24, 102);
+  ctx.fillText(`${agent.prefix}${stage.name}`, 92, 384);
 
-  // Agent & Output path
-  ctx.fillStyle = '#FAF8F4';
-  ctx.font = '500 17px "JetBrains Mono", monospace';
-  ctx.fillText(`AGENT:  ${agent.label} (${agent.configPath})`, 24, 146);
+  // Agent & Output telemetry
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '500 64px "JetBrains Mono", monospace';
+  ctx.fillText(`AGENT  ${agent.label} (${agent.configPath})`, 92, 560);
 
-  ctx.fillStyle = '#EFECE4';
-  ctx.font = '500 16px "JetBrains Mono", monospace';
-  ctx.fillText(`OUT:    ${stage.artifact}`, 24, 178);
+  ctx.fillStyle = '#D1D5DB';
+  ctx.font = '500 58px "JetBrains Mono", monospace';
+  ctx.fillText(`OUT    ${stage.artifact}`, 92, 686);
 
-  // Bottom 8-stage hardware LED meter
+  // 8-segment stage LED meter
   for (let i = 0; i < 8; i += 1) {
-    const barX = 24 + i * 58;
+    const barX = 92 + i * 236;
     const isCurrent = i + 1 === Number.parseInt(stage.stage, 10);
     const isPast = i + 1 < Number.parseInt(stage.stage, 10);
-    ctx.fillStyle = isCurrent ? socket.accent : isPast ? '#2A8C6A' : '#343D48';
-    ctx.fillRect(barX, 214, 48, 12);
+    ctx.fillStyle = isCurrent ? socket.accent : isPast ? '#2A8C6A' : '#2D333B';
+    ctx.fillRect(barX, 840, 200, 48);
   }
 }
 
 function createPatchCableGeometry(socketX: number): THREE.TubeGeometry {
+  const midX = (SOURCE_JACK_X + socketX) / 2;
+  const span = Math.abs(socketX - SOURCE_JACK_X);
+  const archHeight = 0.72 + span * 0.24;
   const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.82, 0.34, -0.78),
-    new THREE.Vector3(-1.35, 1.02, -0.92),
-    new THREE.Vector3((socketX - 1.82) * 0.45, 1.18, -0.62),
-    new THREE.Vector3(socketX, 0.92, -0.68),
-    new THREE.Vector3(socketX, 0.34, -0.78),
+    new THREE.Vector3(SOURCE_JACK_X, 0.34, SOCKET_ROW_Z),
+    new THREE.Vector3(SOURCE_JACK_X + span * 0.22, archHeight * 0.92, SOCKET_ROW_Z - 0.14),
+    new THREE.Vector3(midX, archHeight, SOCKET_ROW_Z - 0.08),
+    new THREE.Vector3(socketX - span * 0.22, archHeight * 0.92, SOCKET_ROW_Z - 0.14),
+    new THREE.Vector3(socketX, 0.34, SOCKET_ROW_Z),
   ]);
-  return new THREE.TubeGeometry(curve, 36, 0.048, 12, false);
+  return new THREE.TubeGeometry(curve, 44, 0.044, 16, false);
 }
 
 interface FallbackSvgProps {
@@ -180,54 +274,45 @@ function StaticHardwareFallback({ agent, stage, socket }: FallbackSvgProps) {
   return (
     <div className="flex h-full w-full items-center justify-center p-4">
       <svg
-        viewBox="0 0 640 340"
+        viewBox="0 0 680 350"
         className="h-auto w-full max-w-xl"
         role="img"
         aria-label="Static SpecFlow hardware console fallback diagram"
       >
-        {/* Plinth */}
-        <rect x="44" y="42" width="552" height="264" rx="14" fill="#1E242B" />
-        {/* Matte cream chassis */}
-        <rect x="38" y="30" width="552" height="260" rx="12" fill="#FAF8F4" stroke="#E3DFD6" strokeWidth="2" />
-        {/* OLED bezel */}
-        <rect x="64" y="54" width="332" height="122" rx="6" fill="#171C22" stroke="#343D48" strokeWidth="2" />
-        <rect x="80" y="70" width="10" height="10" fill={socket.accent} />
-        <text x="98" y="79" fill="#FAF8F4" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="700">
+        <rect x="34" y="42" width="612" height="272" rx="14" fill="#181C20" />
+        <rect x="28" y="30" width="612" height="268" rx="12" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="2" />
+        <rect x="52" y="54" width="336" height="122" rx="6" fill="#14181C" stroke="#2D333B" strokeWidth="2" />
+        <rect x="68" y="70" width="10" height="10" fill={socket.accent} />
+        <text x="86" y="79" fill="#FFFFFF" fontFamily="JetBrains Mono, monospace" fontSize="12" fontWeight="700">
           {`SPECFLOW // ${socket.label}`}
         </text>
-        <text x="80" y="114" fill={socket.accent} fontFamily="JetBrains Mono, monospace" fontSize="22" fontWeight="700">
+        <text x="68" y="114" fill={socket.accent} fontFamily="JetBrains Mono, monospace" fontSize="22" fontWeight="700">
           {`${agent.prefix}${stage.name}`}
         </text>
-        <text x="80" y="144" fill="#EFECE4" fontFamily="JetBrains Mono, monospace" fontSize="12">
+        <text x="68" y="144" fill="#D1D5DB" fontFamily="JetBrains Mono, monospace" fontSize="12">
           {`OUT: ${stage.artifact}`}
         </text>
-        {/* Rotary coral dial */}
-        <circle cx="496" cy="116" r="44" fill="#E86A4A" stroke="#1E242B" strokeWidth="2" />
-        <line x1="496" y1="116" x2="496" y2="80" stroke="#FAF8F4" strokeWidth="4" strokeLinecap="square" />
-        <text x="496" y="178" textAnchor="middle" fill="#5C646D" fontFamily="JetBrains Mono, monospace" fontSize="11">
-          {`STAGE ${stage.stage}/08`}
-        </text>
-        {/* 4 Keycaps */}
+        {/* 4 Keycaps with generous right gutter before coral dial */}
         {AGENTS.map((item, idx) => {
-          const x = 64 + idx * 86;
+          const x = 52 + idx * 86;
           const isActive = item.id === agent.id;
           return (
             <g key={item.id}>
               <rect
                 x={x}
-                y="204"
+                y="206"
                 width="74"
-                height="62"
+                height="64"
                 rx="6"
                 fill={isActive ? '#2A8C6A' : '#FFFFFF'}
-                stroke={isActive ? '#227457' : '#E3DFD6'}
+                stroke={isActive ? '#227457' : '#E5E7EB'}
                 strokeWidth="2"
               />
               <text
                 x={x + 37}
-                y="232"
+                y="234"
                 textAnchor="middle"
-                fill={isActive ? '#FAF8F4' : '#1E242B'}
+                fill={isActive ? '#FFFFFF' : '#181C20'}
                 fontFamily="JetBrains Mono, monospace"
                 fontSize="16"
                 fontWeight="700"
@@ -236,34 +321,36 @@ function StaticHardwareFallback({ agent, stage, socket }: FallbackSvgProps) {
               </text>
               <text
                 x={x + 37}
-                y="252"
+                y="254"
                 textAnchor="middle"
-                fill={isActive ? '#EFECE4' : '#5C646D'}
+                fill={isActive ? '#F6F7F8' : '#5A626A'}
                 fontFamily="JetBrains Mono, monospace"
                 fontSize="10"
               >
-                {item.label.toUpperCase()}
+                {item.keycapLabel}
               </text>
             </g>
           );
         })}
-        {/* 3 Sockets */}
+        {/* Coral dial clearly separated in right bay */}
+        <circle cx="536" cy="230" r="42" fill="#E86A4A" stroke="#181C20" strokeWidth="2" />
+        <line x1="536" y1="230" x2="536" y2="196" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="square" />
+        {/* 3 Sockets in top-right bay */}
         {SOCKETS.map((item, idx) => {
-          const cx = 444 + idx * 52;
+          const cx = 468 + idx * 54;
           const active = item.id === socket.id;
           return (
-            <g key={item.id}>
-              <rect
-                x={cx - 14}
-                y="222"
-                width="28"
-                height="28"
-                rx="4"
-                fill={active ? item.accent : '#EFECE4'}
-                stroke="#1E242B"
-                strokeWidth="2"
-              />
-            </g>
+            <rect
+              key={item.id}
+              x={cx - 14}
+              y="76"
+              width="28"
+              height="28"
+              rx="4"
+              fill={active ? item.accent : '#F6F7F8'}
+              stroke="#181C20"
+              strokeWidth="2"
+            />
           );
         })}
       </svg>
@@ -324,7 +411,6 @@ export default function SpecMachine3D() {
     });
   }, []);
 
-  // Keyboard shortcuts: 1-4 for agent keys, Space for rotary dial
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -334,12 +420,7 @@ export default function SpecMachine3D() {
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
           target.isContentEditable);
-      if (isFormEl) {
-        return;
-      }
-
-      // Skip shortcuts if a dialog modal is currently open
-      if (document.querySelector('[role="dialog"]')) {
+      if (isFormEl || document.querySelector('[role="dialog"]')) {
         return;
       }
 
@@ -347,8 +428,7 @@ export default function SpecMachine3D() {
         selectAgent(Number.parseInt(event.key, 10) - 1);
       } else if (event.code === 'Space') {
         const activeTag = document.activeElement?.tagName;
-        const isInteractiveFocused = activeTag === 'BUTTON' || activeTag === 'A';
-        if (!isInteractiveFocused) {
+        if (activeTag !== 'BUTTON' && activeTag !== 'A') {
           event.preventDefault();
           rotateDialNext();
         }
@@ -359,7 +439,6 @@ export default function SpecMachine3D() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [rotateDialNext, selectAgent]);
 
-  // Procedural Three.js scene lifecycle & strict cleanup
   useEffect(() => {
     const container = stageRef.current;
     if (!container) {
@@ -386,6 +465,8 @@ export default function SpecMachine3D() {
       return;
     }
 
+    const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
+
     const disposables: {
       geometries: THREE.BufferGeometry[];
       materials: THREE.Material[];
@@ -410,8 +491,10 @@ export default function SpecMachine3D() {
     };
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor('#EFECE4', 1);
+    renderer.setClearColor('#F6F7F8', 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.02;
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -420,227 +503,235 @@ export default function SpecMachine3D() {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#EFECE4');
+    scene.background = new THREE.Color('#F6F7F8');
 
-    const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
-    camera.position.set(0, 3.85, 5.55);
-    camera.lookAt(0, 0.1, 0);
+    const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
+    camera.position.set(0, 4.1, 5.9);
+    camera.lookAt(0, 0.08, 0);
 
-    // Clean neutral studio lighting (flat matte feel, zero colored neon glow)
-    const ambientLight = new THREE.AmbientLight('#FFFFFF', 1.35);
-    scene.add(ambientLight);
+    // Studio 3-point lighting: hemisphere fill + soft directional key + crisp rim light
+    const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#D9DFE6', 0.95);
+    scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#FFFDF8', 1.3);
-    keyLight.position.set(4.5, 8.5, 5.2);
+    const keyLight = new THREE.DirectionalLight('#FFFFFF', 1.4);
+    keyLight.position.set(5.5, 9.2, 5.8);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#EAE6DC', 0.65);
-    fillLight.position.set(-5.0, 4.0, -3.5);
-    scene.add(fillLight);
+    const rimLight = new THREE.DirectionalLight('#E6ECF2', 0.58);
+    rimLight.position.set(-6.2, 4.8, -5.4);
+    scene.add(rimLight);
 
     const machineGroup = new THREE.Group();
     scene.add(machineGroup);
 
-    // 1. Matte cream chassis (4.6 x 0.56 x 2.7)
-    const chassisGeo = trackGeo(new THREE.BoxGeometry(4.6, 0.56, 2.7));
-    const chassisMat = trackMat(
+    // 1. Matte Studio White Chassis (5.20 x 0.56 x 3.00) with crisp silkscreen top plate
+    const chassisGeo = trackGeo(new THREE.BoxGeometry(5.2, 0.56, 3.0));
+    const chassisSideMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#FAF8F4',
-        roughness: 0.82,
+        color: '#F8F9FA',
+        roughness: 0.62,
         metalness: 0.04,
       }),
     );
-    const chassisMesh = new THREE.Mesh(chassisGeo, chassisMat);
-    chassisMesh.position.set(0, 0, 0);
-    machineGroup.add(chassisMesh);
-
-    // Subtle chassis hairline top deck accent trim
-    const trimGeo = trackGeo(new THREE.BoxGeometry(4.42, 0.02, 2.52));
-    const trimMat = trackMat(
+    const deckTexture = trackTex(createDeckTexture(maxAnisotropy));
+    const chassisTopMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#E3DFD6',
-        roughness: 0.9,
+        map: deckTexture,
+        roughness: 0.56,
         metalness: 0.02,
       }),
     );
-    const trimMesh = new THREE.Mesh(trimGeo, trimMat);
-    trimMesh.position.set(0, 0.285, 0);
-    machineGroup.add(trimMesh);
+    const chassisMesh = new THREE.Mesh(chassisGeo, [
+      chassisSideMat,
+      chassisSideMat,
+      chassisTopMat,
+      chassisSideMat,
+      chassisSideMat,
+      chassisSideMat,
+    ]);
+    machineGroup.add(chassisMesh);
 
-    // 2. Dark espresso plinth (#1E242B)
-    const plinthGeo = trackGeo(new THREE.BoxGeometry(4.74, 0.16, 2.84));
+    // 2. Dark anodized espresso-slate plinth (#181C20)
+    const plinthGeo = trackGeo(new THREE.BoxGeometry(5.32, 0.16, 3.12));
     const plinthMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#1E242B',
-        roughness: 0.72,
-        metalness: 0.08,
+        color: '#181C20',
+        roughness: 0.44,
+        metalness: 0.16,
       }),
     );
     const plinthMesh = new THREE.Mesh(plinthGeo, plinthMat);
     plinthMesh.position.set(0, -0.36, 0);
     machineGroup.add(plinthMesh);
 
-    // 3. Recessed OLED bezel & dynamic CanvasTexture (512x256)
-    const bezelGeo = trackGeo(new THREE.BoxGeometry(2.44, 0.08, 1.24));
+    // 3. Recessed OLED Bezel (X: [-2.30, +0.38], Z: [-1.14, +0.18]) + 2048x1024 CanvasTexture
+    const bezelGeo = trackGeo(new THREE.BoxGeometry(2.68, 0.09, 1.32));
     const bezelMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#1E242B',
-        roughness: 0.6,
-        metalness: 0.1,
+        color: '#181C20',
+        roughness: 0.42,
+        metalness: 0.14,
       }),
     );
     const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
-    bezelMesh.position.set(-0.78, 0.31, -0.32);
+    bezelMesh.position.set(-0.96, 0.315, -0.48);
     machineGroup.add(bezelMesh);
 
     const oledCanvas = document.createElement('canvas');
-    oledCanvas.width = 512;
-    oledCanvas.height = 256;
+    oledCanvas.width = 2048;
+    oledCanvas.height = 1024;
     const oledTexture = trackTex(new THREE.CanvasTexture(oledCanvas));
     oledTexture.colorSpace = THREE.SRGBColorSpace;
+    oledTexture.anisotropy = maxAnisotropy;
+    oledTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    oledTexture.magFilter = THREE.LinearFilter;
 
-    const screenGeo = trackGeo(new THREE.PlaneGeometry(2.26, 1.12));
-    const screenMat = trackMat(
-      new THREE.MeshBasicMaterial({
-        map: oledTexture,
-      }),
-    );
+    const screenGeo = trackGeo(new THREE.PlaneGeometry(2.5, 1.18));
+    const screenMat = trackMat(new THREE.MeshBasicMaterial({ map: oledTexture }));
     const screenMesh = new THREE.Mesh(screenGeo, screenMat);
     screenMesh.rotation.x = -Math.PI / 2;
-    screenMesh.position.set(-0.78, 0.356, -0.32);
+    screenMesh.position.set(-0.96, 0.364, -0.48);
     machineGroup.add(screenMesh);
 
-    // 4. Pulsing status LED cube
-    const ledGeo = trackGeo(new THREE.BoxGeometry(0.16, 0.12, 0.16));
+    // 4. Pulsing Hardware Status LED cube (dedicated left-edge bay, zero bezel collision)
+    const ledGeo = trackGeo(new THREE.BoxGeometry(0.14, 0.12, 0.14));
     const ledMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: '#2A8C6A',
         emissive: new THREE.Color('#2A8C6A'),
         emissiveIntensity: 0.55,
-        roughness: 0.35,
+        roughness: 0.3,
       }),
     );
     const ledMesh = new THREE.Mesh(ledGeo, ledMat);
-    ledMesh.position.set(-2.06, 0.34, -0.1);
+    ledMesh.position.set(0.72, 0.33, -0.08);
     machineGroup.add(ledMesh);
 
-    // 5. 4 Clickable mechanical keycaps (1-4)
+    // 5. 4 Mechanical Keycaps (1-4: CLAUDE, CODEX, CURSOR, AGY) — zero overlap, 0.16 gutters
+    //    Key 1..4 occupy X = [-2.34 .. +0.70], Z = [+0.50 .. +1.14]
     const interactiveMeshes: THREE.Object3D[] = [];
     const keycapMeshes: THREE.Mesh[] = [];
     const keycapSideMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#E3DFD6',
-        roughness: 0.72,
+        color: '#E5E7EB',
+        roughness: 0.52,
         metalness: 0.04,
       }),
     );
+    const keycapWellMat = trackMat(
+      new THREE.MeshStandardMaterial({
+        color: '#181C20',
+        roughness: 0.65,
+      }),
+    );
     const keycapTopMaterials: THREE.MeshStandardMaterial[] = [];
-    const keycapGeo = trackGeo(new THREE.BoxGeometry(0.68, 0.22, 0.68));
-    const keyBaseY = 0.38;
+    const keycapWellGeo = trackGeo(new THREE.BoxGeometry(0.69, 0.04, 0.69));
+    const keycapGeo = trackGeo(new THREE.BoxGeometry(0.64, 0.24, 0.64));
+    const keyBaseY = 0.39;
 
     AGENTS.forEach((agent, idx) => {
-      const tex = trackTex(createKeycapLabelTexture(agent.keyNum, agent.label, idx === 0));
+      const xPos = -2.02 + idx * 0.8;
+
+      // Dark switch well seat
+      const wellMesh = new THREE.Mesh(keycapWellGeo, keycapWellMat);
+      wellMesh.position.set(xPos, 0.295, 0.82);
+      machineGroup.add(wellMesh);
+
+      const tex = trackTex(createKeycapLabelTexture(agent.keyNum, agent.keycapLabel, idx === 0, maxAnisotropy));
       const topMat = trackMat(
         new THREE.MeshStandardMaterial({
           map: tex,
-          roughness: 0.65,
+          roughness: 0.48,
           metalness: 0.02,
         }),
       );
       keycapTopMaterials.push(topMat);
 
-      const materials: THREE.Material[] = [
+      const keyMesh = new THREE.Mesh(keycapGeo, [
         keycapSideMat,
         keycapSideMat,
         topMat,
         keycapSideMat,
         keycapSideMat,
         keycapSideMat,
-      ];
-
-      const keyMesh = new THREE.Mesh(keycapGeo, materials);
-      keyMesh.position.set(-1.68 + idx * 0.84, keyBaseY, 0.78);
+      ]);
+      keyMesh.position.set(xPos, keyBaseY, 0.82);
       keyMesh.userData = { kind: 'key', index: idx };
       machineGroup.add(keyMesh);
       keycapMeshes.push(keyMesh);
       interactiveMeshes.push(keyMesh);
     });
 
-    // 6. Rotatable coral rotary dial (#E86A4A)
+    // 6. Rotatable Soft Coral Rotary Dial (#E86A4A) in dedicated front-right bay
+    //    Center X = +1.76, Z = +0.74, collar radius 0.48 -> left edge +1.28 (0.58 clear gutter from Key 4 right edge +0.70!)
     const dialGroup = new THREE.Group();
-    dialGroup.position.set(1.48, 0.38, 0.64);
+    dialGroup.position.set(1.76, 0.36, 0.74);
     machineGroup.add(dialGroup);
 
-    const dialCollarGeo = trackGeo(new THREE.CylinderGeometry(0.54, 0.58, 0.08, 32));
+    const dialCollarGeo = trackGeo(new THREE.CylinderGeometry(0.46, 0.48, 0.08, 48));
     const dialCollarMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#1E242B',
-        roughness: 0.7,
-        metalness: 0.1,
+        color: '#181C20',
+        roughness: 0.46,
+        metalness: 0.14,
       }),
     );
     const dialCollar = new THREE.Mesh(dialCollarGeo, dialCollarMat);
-    dialCollar.position.set(0, -0.06, 0);
+    dialCollar.position.set(0, -0.05, 0);
     dialGroup.add(dialCollar);
 
-    const dialGeo = trackGeo(new THREE.CylinderGeometry(0.42, 0.45, 0.28, 32));
+    const dialGeo = trackGeo(new THREE.CylinderGeometry(0.37, 0.39, 0.28, 48));
     const dialMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: '#E86A4A',
-        roughness: 0.5,
+        roughness: 0.38,
         metalness: 0.06,
       }),
     );
     const dialMesh = new THREE.Mesh(dialGeo, dialMat);
-    dialMesh.position.set(0, 0.1, 0);
+    dialMesh.position.set(0, 0.12, 0);
     dialMesh.userData = { kind: 'dial' };
     dialGroup.add(dialMesh);
     interactiveMeshes.push(dialMesh);
 
-    const notchGeo = trackGeo(new THREE.BoxGeometry(0.06, 0.04, 0.24));
-    const notchMat = trackMat(
-      new THREE.MeshStandardMaterial({
-        color: '#FAF8F4',
-        roughness: 0.4,
-      }),
-    );
+    const notchGeo = trackGeo(new THREE.BoxGeometry(0.055, 0.04, 0.22));
+    const notchMat = trackMat(new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.35 }));
     const notchMesh = new THREE.Mesh(notchGeo, notchMat);
-    notchMesh.position.set(0, 0.25, -0.18);
+    notchMesh.position.set(0, 0.275, -0.15);
     notchMesh.userData = { kind: 'dial' };
     dialGroup.add(notchMesh);
     interactiveMeshes.push(notchMesh);
 
-    // 7. Source jack + 3 physical patch sockets + repluggable TubeGeometry cable
-    const jackGeo = trackGeo(new THREE.CylinderGeometry(0.14, 0.16, 0.12, 24));
+    // 7. Patchbay Source Jack + 3 Target Sockets + Replugging TubeGeometry Cable
+    const jackGeo = trackGeo(new THREE.CylinderGeometry(0.13, 0.15, 0.12, 32));
     const jackMat = trackMat(
       new THREE.MeshStandardMaterial({
-        color: '#1E242B',
-        roughness: 0.45,
-        metalness: 0.2,
+        color: '#181C20',
+        roughness: 0.36,
+        metalness: 0.25,
       }),
     );
     const sourceJack = new THREE.Mesh(jackGeo, jackMat);
-    sourceJack.position.set(-1.82, 0.34, -0.78);
+    sourceJack.position.set(SOURCE_JACK_X, 0.34, SOCKET_ROW_Z);
     machineGroup.add(sourceJack);
 
-    const socketMeshes: THREE.Mesh[] = [];
+    const sourceRingGeo = trackGeo(new THREE.CylinderGeometry(0.075, 0.075, 0.14, 24));
+    const sourceRingMat = trackMat(new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.4 }));
+    const sourceRing = new THREE.Mesh(sourceRingGeo, sourceRingMat);
+    sourceRing.position.set(SOURCE_JACK_X, 0.35, SOCKET_ROW_Z);
+    machineGroup.add(sourceRing);
+
     SOCKETS.forEach((socket, idx) => {
       const sockMesh = new THREE.Mesh(jackGeo, jackMat);
-      sockMesh.position.set(socket.socketX, 0.34, -0.78);
+      sockMesh.position.set(socket.socketX, 0.34, SOCKET_ROW_Z);
       sockMesh.userData = { kind: 'socket', index: idx };
       machineGroup.add(sockMesh);
-      socketMeshes.push(sockMesh);
       interactiveMeshes.push(sockMesh);
 
-      const ringGeo = trackGeo(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 16));
-      const ringMat = trackMat(
-        new THREE.MeshStandardMaterial({
-          color: socket.accent,
-          roughness: 0.5,
-        }),
-      );
+      const ringGeo = trackGeo(new THREE.CylinderGeometry(0.075, 0.075, 0.14, 24));
+      const ringMat = trackMat(new THREE.MeshStandardMaterial({ color: socket.accent, roughness: 0.42 }));
       const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.position.set(socket.socketX, 0.35, -0.78);
+      ringMesh.position.set(socket.socketX, 0.35, SOCKET_ROW_Z);
       ringMesh.userData = { kind: 'socket', index: idx };
       machineGroup.add(ringMesh);
       interactiveMeshes.push(ringMesh);
@@ -649,8 +740,8 @@ export default function SpecMachine3D() {
     const cableMat = trackMat(
       new THREE.MeshStandardMaterial({
         color: '#2A8C6A',
-        roughness: 0.55,
-        metalness: 0.05,
+        roughness: 0.46,
+        metalness: 0.06,
       }),
     );
     let currentCableGeo = createPatchCableGeometry(SOCKETS[0]!.socketX);
@@ -659,7 +750,6 @@ export default function SpecMachine3D() {
     machineGroup.add(cableMesh);
     interactiveMeshes.push(cableMesh);
 
-    // Raycaster & pointer parallax
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2(0, 0);
     let targetTiltX = 0;
@@ -679,8 +769,8 @@ export default function SpecMachine3D() {
 
     const onPointerMove = (event: PointerEvent) => {
       getPointerNdc(event.clientX, event.clientY);
-      targetTiltY = pointerNdc.x * 0.14;
-      targetTiltX = -pointerNdc.y * 0.09;
+      targetTiltY = pointerNdc.x * 0.13;
+      targetTiltX = -pointerNdc.y * 0.08;
 
       raycaster.setFromCamera(pointerNdc, camera);
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
@@ -721,11 +811,10 @@ export default function SpecMachine3D() {
       const width = Math.max(container.clientWidth, 1);
       const height = Math.max(container.clientHeight, 1);
       camera.aspect = width / height;
-      // Zoom out gracefully on narrow mobile screens so entire chassis stays framed
-      const responsiveZ = width < 480 ? 7.35 : width < 768 ? 6.25 : 5.45;
-      const responsiveY = width < 480 ? 4.65 : width < 768 ? 4.15 : 3.75;
+      const responsiveZ = width < 480 ? 8.1 : width < 768 ? 6.8 : 5.95;
+      const responsiveY = width < 480 ? 5.1 : width < 768 ? 4.45 : 4.05;
       camera.position.set(0, responsiveY, responsiveZ);
-      camera.lookAt(0, 0.1, 0);
+      camera.lookAt(0, 0.08, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     };
@@ -739,7 +828,6 @@ export default function SpecMachine3D() {
       rafId = window.requestAnimationFrame(animate);
       const state = stateRef.current;
 
-      // Sync OLED canvas when state changes
       if (state.oledNeedsRedraw) {
         const currentAgent = AGENTS[state.agentIdx] ?? AGENTS[0]!;
         const currentStage = STAGES[state.stageIdx] ?? STAGES[0]!;
@@ -752,7 +840,6 @@ export default function SpecMachine3D() {
         state.oledNeedsRedraw = false;
       }
 
-      // Sync active keycap textures
       if (state.keysNeedRedraw) {
         AGENTS.forEach((agent, idx) => {
           const mat = keycapTopMaterials[idx];
@@ -760,7 +847,12 @@ export default function SpecMachine3D() {
             return;
           }
           const oldMap = mat.map;
-          const nextMap = createKeycapLabelTexture(agent.keyNum, agent.label, idx === state.agentIdx);
+          const nextMap = createKeycapLabelTexture(
+            agent.keyNum,
+            agent.keycapLabel,
+            idx === state.agentIdx,
+            maxAnisotropy,
+          );
           mat.map = nextMap;
           mat.needsUpdate = true;
           if (oldMap) {
@@ -770,7 +862,6 @@ export default function SpecMachine3D() {
         state.keysNeedRedraw = false;
       }
 
-      // Rebuild repluggable TubeGeometry cable when socket switches
       if (state.cableNeedsRebuild) {
         const nextSocket = SOCKETS[state.socketIdx] ?? SOCKETS[0]!;
         const nextGeo = createPatchCableGeometry(nextSocket.socketX);
@@ -780,32 +871,27 @@ export default function SpecMachine3D() {
         state.cableNeedsRebuild = false;
       }
 
-      // Gentle sine-wave float (0.04 amplitude) + mouse-tilt parallax (0.07 damp)
       if (reduceMotion) {
         machineGroup.position.y = 0;
         machineGroup.rotation.x = 0;
         machineGroup.rotation.y = 0;
       } else {
-        machineGroup.position.y = Math.sin(now * 0.0018) * 0.04;
+        machineGroup.position.y = Math.sin(now * 0.0018) * 0.038;
         currentTiltX += (targetTiltX - currentTiltX) * 0.07;
         currentTiltY += (targetTiltY - currentTiltY) * 0.07;
         machineGroup.rotation.x = currentTiltX;
         machineGroup.rotation.y = currentTiltY;
       }
 
-      // Mechanical keycap press spring (0.22 lerp)
       keycapMeshes.forEach((mesh, idx) => {
         const pressedAgo = now - (state.keyPressedAt[idx] ?? 0);
         const isDepressed = pressedAgo >= 0 && pressedAgo < 140;
-        const targetY = isDepressed ? keyBaseY - 0.07 : idx === state.agentIdx ? keyBaseY - 0.02 : keyBaseY;
+        const targetY = isDepressed ? keyBaseY - 0.075 : idx === state.agentIdx ? keyBaseY - 0.022 : keyBaseY;
         mesh.position.y += (targetY - mesh.position.y) * 0.22;
       });
 
-      // Smooth coral dial rotation (0.16 lerp)
       currentDialAngle += (state.dialTargetAngle - currentDialAngle) * 0.16;
       dialGroup.rotation.y = currentDialAngle;
-
-      // Subtle LED pulse
       ledMat.emissiveIntensity = reduceMotion ? 0.55 : 0.4 + Math.sin(now * 0.004) * 0.22;
 
       renderer.render(scene, camera);
@@ -839,27 +925,22 @@ export default function SpecMachine3D() {
   const currentSocket = SOCKETS[activeSocketIdx] ?? SOCKETS[0]!;
 
   return (
-    <section id="machine" className="border-b border-[#E3DFD6] bg-[#FAF8F4] py-14 sm:py-20">
+    <section id="machine" className="border-b border-[#E5E7EB] bg-[#FFFFFF] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#2A8C6A]">
-              INTERACTIVE HARDWARE CONSOLE
-            </p>
-            <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#1E242B] sm:text-3xl">
-              The SpecFlow 3D Patch Console
-            </h2>
-          </div>
-          <p className="font-mono text-xs text-[#5C646D]">
-            Click 3D keys or press <span className="text-[#1E242B]">1–4</span> · Click coral dial or press{' '}
-            <span className="text-[#1E242B]">Space</span> · Replug cable
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
+            Interactive 3D Patch Console
+          </h2>
+          <p className="font-mono text-xs text-[#5A626A]">
+            Keys <span className="text-[#181C20]">1–4</span> · Dial{' '}
+            <span className="text-[#181C20]">Space</span> · Click cable
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-[#E3DFD6] bg-[#EFECE4]">
-          {/* Hardware Telemetry Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E3DFD6] bg-[#FFFFFF] px-4 py-3 font-mono text-xs">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#1E242B]">
+        <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F6F7F8]">
+          {/* Telemetry Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#181C20]">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <span
                   className="inline-block h-2.5 w-2.5 rounded-sm"
@@ -868,19 +949,16 @@ export default function SpecMachine3D() {
                 />
                 {currentSocket.label}
               </span>
-              <span className="text-[#5C646D]">{currentSocket.detail}</span>
+              <span className="text-[#5A626A]">{currentSocket.detail}</span>
             </div>
-            <div className="text-[#1E242B]">
-              CMD:{' '}
-              <span className="font-semibold text-[#2A8C6A]">
-                {currentAgent.prefix}
-                {currentStage.name}
-              </span>
+            <div className="font-semibold text-[#2A8C6A]">
+              {currentAgent.prefix}
+              {currentStage.name}
             </div>
           </div>
 
-          {/* 3D WebGL Stage (or Static SVG Fallback) */}
-          <div className="relative h-[300px] w-full bg-[#EFECE4] sm:h-[400px]">
+          {/* 3D WebGL Stage */}
+          <div className="relative h-[300px] w-full bg-[#F6F7F8] sm:h-[400px]">
             {webglUnavailable ? (
               <StaticHardwareFallback
                 agent={currentAgent}
@@ -897,14 +975,11 @@ export default function SpecMachine3D() {
             )}
           </div>
 
-          {/* Synchronized Accessible Tactile Controls */}
-          <div className="grid grid-cols-1 gap-4 border-t border-[#E3DFD6] bg-[#FFFFFF] p-4 lg:grid-cols-12">
-            {/* Agent Keys 1-4 */}
+          {/* Synchronized Accessible Controls */}
+          <div className="grid grid-cols-1 gap-4 border-t border-[#E5E7EB] bg-[#FFFFFF] p-4 lg:grid-cols-12">
+            {/* Agent Keys 1-4 with Authentic Brand Icons */}
             <div className="lg:col-span-5">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#5C646D]">
-                Agent Trigger Keys (1–4)
-              </p>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {AGENTS.map((agent, idx) => {
                   const active = idx === activeAgentIdx;
                   return (
@@ -913,13 +988,13 @@ export default function SpecMachine3D() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectAgent(idx)}
-                      className={`tactile-btn flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 font-mono text-xs font-medium ${
+                      className={`tactile-btn flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 font-mono text-xs font-medium ${
                         active
                           ? 'border-[#2A8C6A] bg-[#2A8C6A] text-[#FFFFFF]'
-                          : 'border-[#E3DFD6] bg-[#FAF8F4] text-[#1E242B] hover:border-[#1E242B]'
+                          : 'border-[#E5E7EB] bg-[#F6F7F8] text-[#181C20] hover:border-[#181C20]'
                       }`}
                     >
-                      <span>{agent.keyNum}</span>
+                      <AgentIcon id={agent.id} active={active} />
                       <span>{agent.label}</span>
                     </button>
                   );
@@ -929,29 +1004,21 @@ export default function SpecMachine3D() {
 
             {/* Coral Stage Dial */}
             <div className="lg:col-span-3">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#5C646D]">
-                Pipeline Dial (Space)
-              </p>
               <button
                 type="button"
                 onClick={rotateDialNext}
-                className="tactile-btn flex h-10 w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-[#E86A4A] bg-[#E86A4A] px-3 font-mono text-xs font-medium text-[#FFFFFF] hover:border-[#D5593A] hover:bg-[#D5593A]"
+                className="tactile-btn flex min-h-[44px] w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border border-[#E86A4A] bg-[#E86A4A] px-3.5 font-mono text-xs font-medium text-[#FFFFFF] hover:border-[#D5593A] hover:bg-[#D5593A]"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Sliders className="h-3.5 w-3.5" strokeWidth={1.5} />
                   <span>Turn Dial</span>
                 </span>
-                <span>
-                  {currentStage.stage} / 08
-                </span>
+                <span>{currentStage.stage} / 08</span>
               </button>
             </div>
 
             {/* 3 Patch Cable Sockets */}
             <div className="lg:col-span-4">
-              <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#5C646D]">
-                Patch Cable Socket
-              </p>
               <div className="grid grid-cols-3 gap-2">
                 {SOCKETS.map((socket, idx) => {
                   const active = idx === activeSocketIdx;
@@ -961,10 +1028,10 @@ export default function SpecMachine3D() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => selectSocket(idx)}
-                      className={`tactile-btn flex h-10 items-center justify-center whitespace-nowrap rounded-lg border px-2 font-mono text-[11px] font-medium ${
+                      className={`tactile-btn flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border px-2 font-mono text-[11px] font-medium ${
                         active
-                          ? 'border-[#1E242B] bg-[#1E242B] text-[#FAF8F4]'
-                          : 'border-[#E3DFD6] bg-[#FAF8F4] text-[#5C646D] hover:border-[#1E242B] hover:text-[#1E242B]'
+                          ? 'border-[#181C20] bg-[#181C20] text-[#FFFFFF]'
+                          : 'border-[#E5E7EB] bg-[#F6F7F8] text-[#5A626A] hover:border-[#181C20] hover:text-[#181C20]'
                       }`}
                     >
                       {socket.id === 'pipeline'

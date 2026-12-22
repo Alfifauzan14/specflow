@@ -3,31 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --bg-cream: #FAF8F4;
-  --bg-stage: #EFECE4;
+  --bg-canvas: #FFFFFF;
+  --bg-stage: #F6F7F8;
   --bg-surface: #FFFFFF;
-  --border: #E3DFD6;
-  --text-ink: #1E242B;
-  --text-muted: #5C646D;
+  --border: #E5E7EB;
+  --text-ink: #181C20;
+  --text-muted: #5A626A;
   --accent-sage: #2A8C6A;
   --accent-sage-hover: #227457;
   --accent-coral: #E86A4A;
   --accent-coral-hover: #D5593A;
-  --term-border: #343D48;
-  --term-input: #171C22;
+  --term-border: #2D333B;
+  --term-input: #14181C;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--bg-cream);
+    background-color: var(--bg-canvas);
     color: var(--text-ink);
+    overflow-x: clip;
   }
 
   body {
     margin: 0;
-    overflow-x: hidden;
-    background-color: var(--bg-cream);
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
     color: var(--text-ink);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
@@ -65,24 +66,68 @@
   animation: mascotFloat 4s ease-in-out infinite;
 }
 
-@keyframes signalDash {
-  from {
-    stroke-dashoffset: 28;
+@keyframes beamSlideX {
+  0% {
+    transform: translateX(-18px);
+    opacity: 0;
   }
-  to {
-    stroke-dashoffset: 0;
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(58px);
+    opacity: 0;
   }
 }
 
-.signal-dash {
-  stroke-dasharray: 8 6;
-  animation: signalDash 1.4s linear infinite;
+.flow-beam-x {
+  animation: beamSlideX 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes beamSlideY {
+  0% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(42px);
+    opacity: 0;
+  }
+}
+
+.flow-beam-y {
+  animation: beamSlideY 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes statusPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.status-dot-pulse {
+  animation: statusPulse 1.8s ease-in-out infinite;
 }
 
 @keyframes stepFadeIn {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -91,7 +136,7 @@
 }
 
 .step-fade-in {
-  animation: stepFadeIn 220ms ease-out forwards;
+  animation: stepFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes marqueeLeft {
@@ -135,7 +180,9 @@
   }
 
   .mascot-float,
-  .signal-dash,
+  .flow-beam-x,
+  .flow-beam-y,
+  .status-dot-pulse,
   .step-fade-in,
   .marquee-track-left,
   .marquee-track-right {
