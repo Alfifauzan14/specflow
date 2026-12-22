@@ -41,7 +41,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'docs/specflow/05-db-schema.md',
     requiresContextFork: false,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/schema-hard-gates.md'],
   },
   {
     stage: '04',
@@ -51,7 +51,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'docs/specflow/06-ui-system.md',
     requiresContextFork: false,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/anti-slop-ui.md', 'references/layout-gate.md'],
   },
   {
     stage: '05',
@@ -71,7 +71,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'docs/specflow/07-security-report.md',
     requiresContextFork: true,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/owasp-stride.md'],
   },
   {
     stage: '07',
@@ -81,7 +81,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'docs/specflow/08-qa-checklist.md',
     requiresContextFork: false,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/edge-case-matrix.md'],
   },
   {
     stage: '08',
@@ -98,6 +98,9 @@ const CANONICAL_SKILLS = [
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NEGATIVE_TRIGGER_RE = /Do not use for\b/;
 const HANDOFF_HEADING_RE = /^##\s+Semi-Automatic Handoff\s*$/m;
+const FINISH_GATE_PASS_RE = /GATE:\s*PASS/;
+const FINISH_GATE_OPEN_RE = /GATE:\s*OPEN/;
+const PLACEHOLDER_RE = /\b(?:TODO|TBD|FIXME)\b|\bLorem\s+ipsum\b/i;
 
 function normalizeNewlines(text) {
   return text.replace(/\r\n/g, '\n');
@@ -143,6 +146,17 @@ function parseFrontmatter(rawContent) {
   }
 
   return { fields, body, normalized };
+}
+
+function findPlaceholderMatch(content) {
+  const lines = normalizeNewlines(content).split('\n');
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(PLACEHOLDER_RE);
+    if (match) {
+      return { line: i + 1, token: match[0] };
+    }
+  }
+  return null;
 }
 
 function listRelativeFiles(dirPath, baseDir = dirPath) {
@@ -260,6 +274,17 @@ function validateAndCollectSkills() {
       errors.push(`[${spec.name}] SKILL.md must contain a "## Semi-Automatic Handoff" section`);
     }
 
+    if (!FINISH_GATE_PASS_RE.test(body) || !FINISH_GATE_OPEN_RE.test(body)) {
+      errors.push(`[${spec.name}] SKILL.md must define deterministic finish gates ("GATE: PASS" and "GATE: OPEN")`);
+    }
+
+    const skillPlaceholder = findPlaceholderMatch(normalized);
+    if (skillPlaceholder) {
+      errors.push(
+        `[${spec.name}] Unresolved placeholder "${skillPlaceholder.token}" found in SKILL.md:${skillPlaceholder.line}`,
+      );
+    }
+
     if (spec.requiresContextFork && fields.context !== 'fork') {
       errors.push(`[${spec.name}] Frontmatter must declare "context: fork"`);
     }
@@ -274,10 +299,21 @@ function validateAndCollectSkills() {
       if (!extraFiles.includes(requiredRef)) {
         errors.push(`[${spec.name}] Missing required reference file: ${requiredRef}`);
       } else {
-        const refContent = fs.readFileSync(path.join(skillDir, requiredRef), 'utf8').trim();
-        if (refContent.length === 0) {
+        const refContent = fs.readFileSync(path.join(skillDir, requiredRef), 'utf8');
+        if (refContent.trim().length === 0) {
           errors.push(`[${spec.name}] Required reference file is empty: ${requiredRef}`);
         }
+      }
+    }
+
+    // Validate zero unresolved placeholders in all reference files
+    for (const refRel of extraFiles) {
+      const refContent = fs.readFileSync(path.join(skillDir, refRel), 'utf8');
+      const refPlaceholder = findPlaceholderMatch(refContent);
+      if (refPlaceholder) {
+        errors.push(
+          `[${spec.name}] Unresolved placeholder "${refPlaceholder.token}" found in ${refRel}:${refPlaceholder.line}`,
+        );
       }
     }
 
@@ -333,12 +369,12 @@ function main() {
     }
 
     console.log(
-      `OK: Validated ${skills.length} canonical skills and confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
+      `OK: Validated ${skills.length} canonical skills (with references & zero placeholders) and confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
     );
     process.exit(0);
   }
 
-  // 1. Copy canonical skills cleanly into packages/cli/catalog/skills/
+  // 1. Copy canonical skills and nested references/ cleanly into packages/cli/catalog/skills/
   fs.rmSync(CLI_CATALOG_SKILLS_DIR, { recursive: true, force: true });
   copyDirectoryRecursive(CATALOG_SKILLS_DIR, CLI_CATALOG_SKILLS_DIR);
 
@@ -346,7 +382,7 @@ function main() {
   fs.mkdirSync(path.dirname(WEB_SKILLS_JSON), { recursive: true });
   fs.writeFileSync(WEB_SKILLS_JSON, serializedSkillsJson, 'utf8');
 
-  console.log(`Synced ${skills.length} canonical skills:`);
+  console.log(`Synced ${skills.length} canonical skills (including references/):`);
   console.log(`  - ${path.relative(ROOT_DIR, CLI_CATALOG_SKILLS_DIR)}`);
   console.log(`  - ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)}`);
 }

@@ -50,11 +50,36 @@ describe('SpecFlow CLI E2E workflows', () => {
     const code = await runInit({ yes: true, cwd: dir });
     expect(code).toBe(0);
 
-    // Both agent directories receive all 8 canonical skills + deep-discover reference bank
+    // Both agent directories receive all 8 canonical skills + nested references/ banks
     expect(fs.existsSync(path.join(dir, '.claude', 'skills', 'deep-discover', 'SKILL.md'))).toBe(true);
     expect(
       fs.existsSync(
         path.join(dir, '.claude', 'skills', 'deep-discover', 'references', 'question-bank.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.claude', 'skills', 'db-schema', 'references', 'schema-hard-gates.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.claude', 'skills', 'ui-system', 'references', 'anti-slop-ui.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.claude', 'skills', 'ui-system', 'references', 'layout-gate.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.agents', 'skills', 'security-audit', 'references', 'owasp-stride.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.agents', 'skills', 'verify-qa', 'references', 'edge-case-matrix.md'),
       ),
     ).toBe(true);
     expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'ship-release', 'SKILL.md'))).toBe(true);

@@ -23,8 +23,8 @@ afterEach(() => {
   }
 });
 
-describe('specflow doctor (all 7 audit checks)', () => {
-  it('passes all 7 checks cleanly with zero warnings after default init', async () => {
+describe('specflow doctor (8 audit checks including spec quality)', () => {
+  it('passes all 8 checks cleanly with zero warnings after default init', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const dir = makeTempDir();
 
@@ -32,8 +32,8 @@ describe('specflow doctor (all 7 audit checks)', () => {
     expect(initCode).toBe(0);
 
     const report = buildDoctorReport(dir, true);
-    expect(report.checks).toHaveLength(7);
-    expect(report.summary).toEqual({ pass: 7, warn: 0, fail: 0 });
+    expect(report.checks).toHaveLength(8);
+    expect(report.summary).toEqual({ pass: 8, warn: 0, fail: 0 });
     expect(report.ok).toBe(true);
 
     const exitCode = await runDoctor({ strict: true, cwd: dir });
@@ -43,7 +43,7 @@ describe('specflow doctor (all 7 audit checks)', () => {
   it('fails frontmatter and negative-trigger checks on an empty uninitialized repo', () => {
     const dir = makeTempDir();
     const checks = evaluateDoctorChecks(dir);
-    expect(checks).toHaveLength(7);
+    expect(checks).toHaveLength(8);
 
     const byId = Object.fromEntries(checks.map((c) => [c.id, c]));
     expect(byId['frontmatter']?.status).toBe('FAIL');
@@ -53,6 +53,7 @@ describe('specflow doctor (all 7 audit checks)', () => {
     expect(byId['claude-secret-deny']?.status).toBe('WARN');
     expect(byId['codex-sandbox']?.status).toBe('WARN');
     expect(byId['ship-release-lock']?.status).toBe('WARN');
+    expect(byId['spec-quality']?.status).toBe('PASS');
   });
 
   it('detects missing negative triggers, oversized SKILL.md (>= 500 lines), and unlocked ship-release', async () => {
@@ -120,6 +121,73 @@ describe('specflow doctor (all 7 audit checks)', () => {
 
     const nonStrictExit = await runDoctor({ strict: false, cwd: dir });
     expect(nonStrictExit).toBe(0);
+
+    const strictExit = await runDoctor({ strict: true, cwd: dir });
+    expect(strictExit).toBe(1);
+  });
+
+  it('passes spec-quality when docs/specflow/ specs are clean and concrete', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+    await runInit({ yes: true, cwd: dir });
+
+    const specsDir = path.join(dir, 'docs', 'specflow');
+    fs.mkdirSync(specsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(specsDir, '01-discovery.md'),
+      '# 01 — Discovery\n\nLocked spec with concrete invariants and zero filler.\n\nGATE: PASS\n',
+      'utf8',
+    );
+
+    const report = buildDoctorReport(dir, true);
+    const qualityCheck = report.checks.find((c) => c.id === 'spec-quality');
+    expect(qualityCheck?.status).toBe('PASS');
+    expect(report.ok).toBe(true);
+  });
+
+  it('flags unresolved placeholders (TODO, TBD, Lorem ipsum) in docs/specflow/ under --strict', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+    await runInit({ yes: true, cwd: dir });
+
+    const specsDir = path.join(dir, 'docs', 'specflow');
+    fs.mkdirSync(specsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(specsDir, '02-prd.md'),
+      '# PRD\n\n- Auth flow: TBD\n- Copy block: Lorem ipsum dolor sit amet\n- Metrics: TODO fill later\n',
+      'utf8',
+    );
+
+    const report = buildDoctorReport(dir, true);
+    const qualityCheck = report.checks.find((c) => c.id === 'spec-quality');
+    expect(qualityCheck?.status).toBe('WARN');
+    expect(qualityCheck?.details).toContain('docs/specflow/02-prd.md:3');
+    expect(qualityCheck?.details).toContain('TBD');
+    expect(qualityCheck?.details).toContain('Lorem ipsum');
+    expect(qualityCheck?.details).toContain('TODO');
+
+    const strictExit = await runDoctor({ strict: true, cwd: dir });
+    expect(strictExit).toBe(1);
+  });
+
+  it('flags AI-slop buzzwords in docs/specflow/ under --strict', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+    await runInit({ yes: true, cwd: dir });
+
+    const specsDir = path.join(dir, 'docs', 'specflow');
+    fs.mkdirSync(specsDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(specsDir, '06-ui-system.md'),
+      '# UI System\n\nHeadline: Unleash a revolutionary workflow with seamless synergy.\n',
+      'utf8',
+    );
+
+    const report = buildDoctorReport(dir, true);
+    const qualityCheck = report.checks.find((c) => c.id === 'spec-quality');
+    expect(qualityCheck?.status).toBe('WARN');
+    expect(qualityCheck?.details).toContain('docs/specflow/06-ui-system.md:3');
+    expect(qualityCheck?.details).toContain('buzzword');
 
     const strictExit = await runDoctor({ strict: true, cwd: dir });
     expect(strictExit).toBe(1);

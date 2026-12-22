@@ -69,6 +69,76 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const SPEC_PLACEHOLDER_RE = /\b(?:TODO|TBD|FIXME)\b|\bLorem\s+ipsum\b/i;
+const SPEC_SLOP_BUZZWORD_RE =
+  /\b(?:delve\s+into|game[\s-]changer|revolutionary|unleash|seamless\s+synergy|cutting[\s-]edge\s+paradigm|next[\s-]gen\s+ai[\s-]powered|supercharge|unlock\s+the\s+full\s+potential|harness\s+the\s+power|elevate\s+your\s+workflow)\b/i;
+
+function scanSpecDocsQuality(rootDir: string): DoctorCheckResult {
+  const specsDir = path.join(rootDir, 'docs', 'specflow');
+  if (!fs.existsSync(specsDir) || !fs.statSync(specsDir).isDirectory()) {
+    return {
+      id: 'spec-quality',
+      label: 'docs/specflow/ quality (zero placeholders & anti-slop)',
+      status: 'PASS',
+      details: 'No docs/specflow/ directory yet; strict quality scan armed for generated specs.',
+    };
+  }
+
+  const mdFiles = fs
+    .readdirSync(specsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+    .map((entry) => entry.name)
+    .sort();
+
+  if (mdFiles.length === 0) {
+    return {
+      id: 'spec-quality',
+      label: 'docs/specflow/ quality (zero placeholders & anti-slop)',
+      status: 'PASS',
+      details: 'docs/specflow/ has no Markdown specs yet; quality gate armed.',
+    };
+  }
+
+  const issues: string[] = [];
+
+  for (const fileName of mdFiles) {
+    const fullPath = path.join(specsDir, fileName);
+    const relPath = `docs/specflow/${fileName}`;
+    const lines = normalizeNewlines(fs.readFileSync(fullPath, 'utf8')).split('\n');
+
+    for (let idx = 0; idx < lines.length; idx += 1) {
+      const line = lines[idx] ?? '';
+      const placeholderMatch = line.match(SPEC_PLACEHOLDER_RE);
+      if (placeholderMatch) {
+        issues.push(`${relPath}:${idx + 1} placeholder "${placeholderMatch[0]}"`);
+      }
+      const slopMatch = line.match(SPEC_SLOP_BUZZWORD_RE);
+      if (slopMatch) {
+        issues.push(`${relPath}:${idx + 1} buzzword "${slopMatch[0]}"`);
+      }
+    }
+  }
+
+  if (issues.length === 0) {
+    return {
+      id: 'spec-quality',
+      label: 'docs/specflow/ quality (zero placeholders & anti-slop)',
+      status: 'PASS',
+      details: `Scanned ${mdFiles.length} spec file(s) in docs/specflow/: zero unresolved placeholders and zero AI-slop buzzwords.`,
+    };
+  }
+
+  const preview = issues.slice(0, 5).join('; ');
+  const overflow = issues.length > 5 ? ` (+${issues.length - 5} more)` : '';
+
+  return {
+    id: 'spec-quality',
+    label: 'docs/specflow/ quality (zero placeholders & anti-slop)',
+    status: 'WARN',
+    details: `Quality findings in docs/specflow/: ${preview}${overflow}`,
+  };
+}
+
 export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
   const resolvedRoot = path.resolve(rootDir);
   const installedSkills = collectInstalledSkillFiles(resolvedRoot);
@@ -316,6 +386,9 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
           : `Missing "disable-model-invocation: true" in: ${unlocked.join(', ')}`,
     });
   }
+
+  // 8. docs/specflow/ unresolved placeholders & AI-slop buzzwords
+  checks.push(scanSpecDocsQuality(resolvedRoot));
 
   return checks;
 }

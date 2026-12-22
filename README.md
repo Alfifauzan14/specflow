@@ -68,7 +68,18 @@ SpecFlow deploys from a single canonical catalog into native agent conventions w
 - `npx specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` — Interactive setup wizard with non-destructive merging.
 - `npx specflow add <skill-name> [--force]` — Install or update a single canonical skill into configured agent directories.
 - `npx specflow list [--installed] [--json]` — List all 8 canonical skills, installation status, triggers, outputs, and flags.
-- `npx specflow doctor [--strict] [--json]` — Run 7 repository hygiene and security guardrail checks.
+- `npx specflow doctor [--strict] [--json]` — Run 8 repository hygiene, guardrail, and `docs/specflow/` quality checks (including unresolved placeholder & AI-slop detection).
+
+---
+
+## Golden Reference Outputs
+
+See concrete, end-to-end SpecFlow artifacts ending in deterministic `GATE: PASS` finish gates under [`examples/reference-output/`](./examples/reference-output/):
+
+- [`examples/reference-output/01-discovery.md`](./examples/reference-output/01-discovery.md) — Multi-round discovery brief with RBAC, integer-cent money invariants, idempotency, and non-goals.
+- [`examples/reference-output/07-security-report.md`](./examples/reference-output/07-security-report.md) — Isolated (`context: fork`) STRIDE-lite security audit with exact `file:line` findings and patches.
+
+Repositories can also customize Purpose Gates without relaxing Hard Gates by adding optional files under `.specflow/overrides/<skill-name>.md`.
 
 ---
 

@@ -1,49 +1,74 @@
 ---
 name: ui-system
-description: Produces a concrete, accessible UI design system and screen specification in docs/specflow/06-ui-system.md covering color tokens, typography scale, responsive breakpoints, component states, and WCAG 2.1 AA contrast rules. Do not use for designing database tables, writing backend endpoints, or coding screens before visual tokens are locked.
+description: Creates a Taste-Skill Grade, accessible UI design system and screen specification in docs/specflow/06-ui-system.md enforcing material/light art direction, 3-second clarity, plain human copy, strict anti-slop bans, and responsive layout gates at 1440px, 820px, and 390px. Do not use for writing database schemas, backend APIs, or shipping full screens before visual tokens and layout gates are locked.
 ---
 
-# 04 — UI System
+# 04 — UI System (Taste-Skill Grade)
 
-Translate `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into an unambiguous visual system, component contract, and responsive layout specification saved to `docs/specflow/06-ui-system.md`.
+Translate `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into an authoritative visual language, copywriting discipline, component state contract, and responsive layout specification saved to `docs/specflow/06-ui-system.md`.
+
+## Anti-Slop Engineering Principles
+
+- **C-1 Intentionality:** Every color token, border, shadow, and motion rule must reflect a coherent material and light direction—never decorative noise.
+- **C-2 Functional Completeness:** Specify all four states (**Default**, **Loading**, **Empty**, **Error**) plus keyboard navigation and reduced-motion fallbacks for every interactive module.
+- **C-3 Content-Driven Composition:** Let real product content dictate layout geometry; reject cookie-cutter SaaS hero/3-card templates.
+- **C-4 Resilience:** Guarantee zero horizontal overflow, clean text wrapping, and graceful fallbacks (e.g., static SVG if WebGL fails) across desktop, tablet, and mobile viewports.
+- **C-5 Evidence Over Claims:** Verify WCAG 2.1 AA+ contrast ratios numerically and pass the responsive self-check across `1440px`, `820px`, and `390px` before locking.
+
+## Overrides & Progressive Disclosure
+
+1. Check for an optional repository override file at `.specflow/overrides/ui-system.md` and apply its Purpose Gate aesthetic adjustments without breaking Hard Gates.
+2. Read `references/anti-slop-ui.md` for banned patterns and plain-copy rules, and read `references/layout-gate.md` for the 3-viewport responsive audit and bounded fix protocol.
 
 ## Prerequisites
 
-1. Read `docs/specflow/01-discovery.md`, `docs/specflow/02-prd.md`, and any existing design brief under `docs/specflow/`.
-2. Respect every locked aesthetic and stack constraint (CSS framework, icon library, flat-color rules, forbidden visual patterns).
+1. Read `docs/specflow/01-discovery.md`, `docs/specflow/02-prd.md`, and any existing brand/design spec under `docs/specflow/`.
+2. Respect all locked palette, styling framework, typography, and asset constraints.
 
-## UI Architecture & Accessibility Rules
+## Hard Gates vs. Purpose Gates
 
-1. **Semantic Color Tokens & WCAG 2.1 AA+ Contrast:**
-   - Define exact CSS custom properties (`--bg-*`, `--border`, `--text-*`, `--accent-*`, semantic status colors) with hex codes and verified contrast ratios (`>= 4.5:1` for normal body copy, `>= 3:1` for large headings and interactive UI controls).
-   - Enforce visual restraint consistent with the discovery brief (avoid unrequested gradients, glow effects, or decorative badge clutter).
-2. **Typography, Spacing & Interactive Rhythm:**
-   - Lock primary UI sans and monospace font families, weight scale, heading hierarchy, and uniform interactive control heights (`h-10` / `h-12`, `whitespace-nowrap`).
-   - Specify tactile interaction feedback (hover, active press, focus-visible ring) without excessive animation noise.
-3. **Mobile-First Responsive Contract:**
-   - Specify layout behavior from `375px` mobile screens through `1440px+` desktop displays with **zero horizontal overflow**.
-   - Mandate line wrapping (`whitespace-pre-wrap break-words`) for code snippets, terminal panels, and long file paths.
-4. **Screen Map & Complete Component States:**
-   - Map every screen or landing section required by `02-prd.md`.
-   - Define all four states for every data-driven or interactive module: **Default**, **Loading**, **Empty**, and **Error** (including graceful fallbacks such as WebGL failure states).
-5. **Keyboard & Reduced-Motion Accessibility:**
-   - Document keyboard shortcuts, tab order, `Escape` dismissal for modals, semantic ARIA attributes (`aria-pressed`, `aria-expanded`, `aria-live`), and `prefers-reduced-motion` behavior.
+### Hard Gates (Non-Negotiable — Block Completion)
+1. **Material & Light Art Direction:** Define an explicit physical metaphor (surface finish, border hairline weight, tactile press physics, neutral lighting) with exact hex tokens and verified WCAG 2.1 AA+ contrast (`>= 4.5:1` body text, `>= 3:1` large headings and UI controls).
+2. **3-Second Clarity Rule:** Above the fold must communicate (a) what the product is, (b) the primary concrete action, and (c) verifiable proof—understandable within 3 seconds with zero decoding.
+3. **Plain Human Copy (Zero Marketing Fluff):** Use direct, concrete engineering verbs. Ban hype buzzwords, hollow slogans, and filler adverbs (see `references/anti-slop-ui.md`).
+4. **Hard Anti-Slop Bans:** Strictly forbid:
+   - Preset purple/cyan neon glow or dark-mode cyber-slop aura
+   - Pill badge spam (`rounded-full` status chips floating above headings)
+   - Eyebrow spam (stacking repetitive uppercase promo tags on every block)
+   - Generic filler 3-card feature trios with stock icons
+   - Unrequested CSS gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) and glassmorphism blur
+5. **Authentic Brand Marks & Monochrome Icons:** Render authentic inline SVGs for real external brands and uniform-stroke monochrome icons for UI chrome.
+6. **3-Viewport Responsive Self-Check (Max 3 Fix Rounds):** Audit layout rules and component sizing at **1440px** (desktop), **820px** (tablet), and **390px** (mobile) using `references/layout-gate.md`. Allow at most **3 bounded fix rounds**; if any clipping, overflow, or contrast violation remains after round 3, exit with `GATE: OPEN`.
 
-## Required Output Structure (`docs/specflow/06-ui-system.md`)
+### Purpose Gates (Tunable via `.specflow/overrides/ui-system.md`)
+- Tune spacing density, card radii, and accent pairings to match the repository's brand identity while honoring all Hard Gates.
 
-1. **Visual Constitution & Non-Negotiable Constraints**
-2. **Color Token Matrix** (CSS Token, Hex, Contrast Ratio, Usage Role)
-3. **Typography, Spacing & Motion Specification**
-4. **Screen & Section Hierarchy**
-5. **Component State Matrix** (Default, Loading, Empty, Error)
-6. **Responsive (`375px` / `1440px`) & Accessibility Checklist**
+## Required Output Artifact (`docs/specflow/06-ui-system.md`)
+
+1. **Material & Light Art Direction + Hard Bans**
+2. **Color Token Matrix** (CSS Token, Hex, Verified Contrast Ratio, Role)
+3. **Typography, Spacing & Tactile Physics** (sans + mono scale, uniform button heights, press states, `prefers-reduced-motion`)
+4. **3-Second Hero & Screen Hierarchy** (real content architecture—zero filler trios)
+5. **Component State Matrix** (Default, Loading, Empty, Error for every interactive surface)
+6. **Responsive Layout Gate Verification** (`1440px`, `820px`, `390px` audit table + accessibility checklist)
+
+## Verification Before Finish Gate
+
+Cross-check `docs/specflow/06-ui-system.md` against `references/anti-slop-ui.md` and `references/layout-gate.md`:
+- Zero banned visual patterns or marketing buzzwords appear in copy or token specs.
+- All text/surface pairs meet WCAG 2.1 AA+ contrast thresholds.
+- `1440px`, `820px`, and `390px` layout constraints pass cleanly within `<= 3` fix rounds.
 
 ## Semi-Automatic Handoff
 
-After writing `docs/specflow/06-ui-system.md`:
-1. Summarize the locked color palette, typography scale, screen hierarchy, and accessibility guarantees.
-2. Confirm the exact saved artifact path: `docs/specflow/06-ui-system.md`.
-3. Prompt the user with the exact next command in the pipeline:
-   - Claude Code: `/build-slice`
-   - OpenAI Codex CLI: `$build-slice`
-   - Cursor / Universal: `@build-slice`
+Summarize the locked material direction, verified color tokens, screen map, and 3-viewport gate outcome, confirm the saved artifact path (`docs/specflow/06-ui-system.md`), and end with the deterministic Finish Gate and exact next command:
+
+```text
+GATE: PASS
+```
+*(Or `GATE: OPEN (<list unresolved visual ban, contrast, or viewport violations>)` if any Hard Gate fails.)*
+
+Next command:
+- Claude Code: `/build-slice`
+- OpenAI Codex CLI: `$build-slice`
+- Cursor / Universal: `@build-slice`

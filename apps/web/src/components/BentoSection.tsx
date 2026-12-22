@@ -292,11 +292,11 @@ export function BentoSection() {
 
                 <div className="rounded-lg border border-[#E3DFD6] bg-[#FAF8F4] p-3.5">
                   <p className="font-mono text-[11px] font-semibold uppercase text-[#1E242B]">
-                    7 Automated Audits
+                    8 Automated Audits
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#5C646D]">
-                    Run <code className="font-mono text-[#1E242B]">specflow doctor</code> in CI to
-                    enforce frontmatter, line caps, and sandboxes.
+                    Run <code className="font-mono text-[#1E242B]">specflow doctor --strict</code> in CI to
+                    enforce frontmatter, sandboxes, and zero placeholders.
                   </p>
                 </div>
               </div>
