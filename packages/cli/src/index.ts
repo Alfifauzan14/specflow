@@ -1,0 +1,105 @@
+import { Command } from 'commander';
+import pc from 'picocolors';
+import { runInit } from './commands/init.js';
+import { runAdd } from './commands/add.js';
+import { runList } from './commands/list.js';
+import { runDoctor } from './commands/doctor.js';
+
+interface RawInitFlags {
+  yes?: boolean;
+  agents?: string;
+  guardrails?: boolean;
+  dryRun?: boolean;
+}
+
+interface RawAddFlags {
+  force?: boolean;
+}
+
+interface RawListFlags {
+  installed?: boolean;
+  json?: boolean;
+}
+
+interface RawDoctorFlags {
+  strict?: boolean;
+  json?: boolean;
+}
+
+export function createProgram(): Command {
+  const program = new Command();
+
+  program
+    .name('specflow')
+    .description(
+      'Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.',
+    )
+    .version('0.1.0');
+
+  program
+    .command('init')
+    .description('Initialize SpecFlow skills, merged AGENTS.md/CLAUDE.md rules, and opt-in security guardrails')
+    .option('-y, --yes', 'Run non-interactively using recommended defaults')
+    .option('--agents <list>', 'Comma-separated agent list (claude,codex,universal)')
+    .option('--no-guardrails', 'Skip .claude/settings.json and .codex/config.toml guardrail configs')
+    .option('--dry-run', 'Print planned file changes without writing to disk')
+    .action(async (flags: RawInitFlags) => {
+      const code = await runInit({
+        yes: flags.yes,
+        agents: flags.agents,
+        noGuardrails: flags.guardrails === false,
+        dryRun: flags.dryRun,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command('add <skill-name>')
+    .description('Install or update a single canonical SpecFlow skill into configured agent directories')
+    .option('-f, --force', 'Overwrite locally modified skill files without prompting')
+    .action(async (skillName: string, flags: RawAddFlags) => {
+      const code = await runAdd(skillName, {
+        force: flags.force,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command('list')
+    .description('Display all 8 canonical SpecFlow skills, triggers, outputs, and installation status')
+    .option('--installed', 'Show only skills installed in the current workspace')
+    .option('--json', 'Output structured JSON')
+    .action(async (flags: RawListFlags) => {
+      const code = await runList({
+        installed: flags.installed,
+        json: flags.json,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command('doctor')
+    .description('Audit workspace skill frontmatter, line caps, @AGENTS.md imports, and security guardrails')
+    .option('--strict', 'Treat warnings as failures (exit code 1)')
+    .option('--json', 'Output structured JSON')
+    .action(async (flags: RawDoctorFlags) => {
+      const code = await runDoctor({
+        strict: flags.strict,
+        json: flags.json,
+      });
+      process.exitCode = code;
+    });
+
+  return program;
+}
+
+async function main(): Promise<void> {
+  const program = createProgram();
+  await program.parseAsync(process.argv);
+}
+
+main().catch((err: unknown) => {
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(pc.red(`SpecFlow CLI error: ${message}`));
+  process.exitCode = 1;
+});

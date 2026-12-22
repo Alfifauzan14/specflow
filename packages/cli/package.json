@@ -1,0 +1,55 @@
+{
+  "name": "specflow",
+  "version": "0.1.0",
+  "description": "Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.",
+  "license": "MIT",
+  "author": "Alfi Fauzan (@alfifauzan14)",
+  "homepage": "https://github.com/alfifauzan14/specflow",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alfifauzan14/specflow.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/alfifauzan14/specflow/issues"
+  },
+  "keywords": [
+    "specflow",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "agents-md",
+    "skills",
+    "spec-driven-development",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "specflow": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "catalog"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.10.1",
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}
