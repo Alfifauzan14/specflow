@@ -19,7 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - `07 verify-qa` (+ `references/edge-case-matrix.md`) — 1-to-1 discovery edge-case traceability with real executed counts.
   - `08 ship-release` (`disable-model-invocation: true`) — manual-only release checklist blocking on Critical/High findings without auto-pushing.
   - Progressive Disclosure, Anti-Slop Principles (`C-1`–`C-5`), Hard Gates vs. Purpose Gates, `.specflow/overrides/<skill>.md` support, and deterministic `GATE: PASS` / `GATE: OPEN` handoffs.
-- **Interactive CLI (`packages/cli`, npm package `specflow`):**
+- **Interactive CLI (`packages/cli`, npm package `@alfifauzan/specflow`, bin `specflow`):**
   - `init` (`--yes`, `--agents`, `--no-guardrails`, `--dry-run`), `add <skill>` (`--force`), `list` (`--installed`, `--json`), and `doctor` (`--strict`, `--json`).
   - Non-destructive Markdown sentinel merging (`<!-- specflow:start -->` / `<!-- specflow:end -->`), union JSON merging with malformed-JSON `.specflow-suggested.json` fallback, and top-level TOML `workspace-write` sandbox merging.
   - 8 deterministic `specflow doctor` checks including `docs/specflow/` unresolved placeholder & AI-slop buzzword scanning.

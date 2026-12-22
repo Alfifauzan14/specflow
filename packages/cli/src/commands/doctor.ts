@@ -150,7 +150,7 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
       id: 'frontmatter',
       label: 'Valid YAML frontmatter',
       status: 'FAIL',
-      details: 'No installed skills found in .claude/skills/ or .agents/skills/. Run "npx specflow init".',
+      details: 'No installed skills found in .claude/skills/ or .agents/skills/. Run "npx @alfifauzan/specflow init".',
     });
   } else {
     const frontmatterErrors: string[] = [];

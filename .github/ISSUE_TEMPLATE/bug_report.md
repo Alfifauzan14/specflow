@@ -30,5 +30,5 @@ Describe what actually happened and paste redacted terminal output or browser er
 - Operating System:
 - Node.js version (`node -v`):
 - npm version (`npm -v`):
-- SpecFlow CLI version (`npx specflow --version`):
+- SpecFlow CLI version (`npx @alfifauzan/specflow --version`):
 - AI Coding Agent (Claude Code / OpenAI Codex CLI / Cursor / Other):

@@ -98,6 +98,6 @@
 
 ### 6.3 Guardrails, Collapsible FAQ & Human-Readable Skill Modal
 
-* **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row Stripe/Linear architecture list and dark `#181C20` `npx specflow doctor --strict` command bar.
+* **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row Stripe/Linear architecture list and dark `#181C20` `npx @alfifauzan/specflow doctor --strict` command bar.
 * **Collapsible FAQ Accordion (`FaqSection.tsx`):** Clean `#FFFFFF` accordion living exclusively on `#/` with `1px solid #E5E7EB` dividers and rotating `ChevronDown` indicators (`180deg`).
 * **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 skill cards opens a human-readable overview modal (plain-English 2–3 sentence explanation, Input, Locked Output, Key Hard Gate, and 1-click Copy invocation triggers) with an optional secondary `View raw SKILL.md` toggle in the modal footer.

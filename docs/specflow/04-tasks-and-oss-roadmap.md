@@ -35,7 +35,7 @@
 
 ## Phase 2 — Interactive CLI (`packages/cli`) & Test Suite (Days 5–9)
 
-* \[ \] **T2.1 Scaffold TypeScript CLI:** Configure `packages/cli/package.json` (`"name": "specflow"`, `"bin": { "specflow": "./dist/index.js" }`, `"files": ["dist", "catalog"]`), `tsconfig.json` (`strict: true`), and `tsup` build.
+* \[ \] **T2.1 Scaffold TypeScript CLI:** Configure `packages/cli/package.json` (`"name": "@alfifauzan/specflow"`, `"bin": { "specflow": "./dist/index.js" }`, `"files": ["dist", "catalog"]`), `tsconfig.json` (`strict: true`), and `tsup` build.
 * \[ \] **T2.2 Build Project Detector (`src/core/detector.ts`):** Detects repo stack and existing `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`.
 * \[ \] **T2.3 Build Safe Config Merger (`src/core/merger.ts`):** Implement non-destructive Markdown sentinel merge (`<!-- specflow:start -->`), JSON `permissions.deny` union merge (with malformed-JSON fallback), and TOML `sandbox_mode` merge.
 * \[ \] **T2.4 Build Agent Adapters (`claude.ts`, `codex.ts`, `universal.ts`):** Copy canonical skills and wire native triggers (`/`, `$`, `@`) cleanly.
@@ -63,8 +63,8 @@
 ## Phase 4 — Public v0.1.0 Release (Days 15–21)
 
 * \[ \] **T4.1 Publish CLI to npm:** Run `npm login`, verify tarball with `npm pack --dry-run` (confirm `dist/` and `catalog/` included), and run `npm publish --access public`.
-* \[ \] **T4.2 Smoke Test Public `npx`:** Run `npx specflow@latest init` in a brand-new empty directory outside the monorepo and run `npx specflow doctor`.
-* \[ \] **T4.3 Record 15-Second Demo GIF:** Capture `npx specflow init` + 3D Spec Machine interaction and embed at the top of `README.md`.
+* \[ \] **T4.2 Smoke Test Public `npx`:** Run `npx @alfifauzan/specflow@latest init` in a brand-new empty directory outside the monorepo and run `npx @alfifauzan/specflow doctor`.
+* \[ \] **T4.3 Record 15-Second Demo GIF:** Capture `npx @alfifauzan/specflow init` + 3D Spec Machine interaction and embed at the top of `README.md`.
 * \[ \] **T4.4 Create GitHub Release `v0.1.0`:** Tag `v0.1.0` with full release notes, live Cloudflare Pages URL, and npm link.
 
 ---
@@ -84,4 +84,4 @@
 | Program | Official Application URL | Pre-Submit Verification Checklist |
 | :--- | :--- | :--- |
 | **Claude for Open Source** (6 months Claude Ultra) | `https://claude.com/contact-sales/claude-for-oss` | \[ \] GitHub account >= 2 years old<br>\[ \] Active public OSS commits in last 90 days<br>\[ \] MIT License detected by GitHub<br>\[ \] Clear traction evidence (npm downloads, external contributors/PRs, or strong Ecosystem Impact write-up)<br>\[ \] GitHub OAuth ready |
-| **OpenAI Codex for Open Source** (6 months ChatGPT Pro + API credits + conditional Codex Security) | `https://openai.com/form/codex-for-oss/` | \[ \] Public GitHub profile & `alfifauzan14/specflow` live<br>\[ \] Listed as Primary / Core Maintainer<br>\[ \] Clear `README.md` with live web URL & `npx specflow init` demo<br>\[ \] Active commits, releases, and green CI showing real maintenance |
+| **OpenAI Codex for Open Source** (6 months ChatGPT Pro + API credits + conditional Codex Security) | `https://openai.com/form/codex-for-oss/` | \[ \] Public GitHub profile & `alfifauzan14/specflow` live<br>\[ \] Listed as Primary / Core Maintainer<br>\[ \] Clear `README.md` with live web URL & `npx @alfifauzan/specflow init` demo<br>\[ \] Active commits, releases, and green CI showing real maintenance |

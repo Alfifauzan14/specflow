@@ -78,7 +78,7 @@ export async function runList(options: ListCommandOptions = {}): Promise<number>
   }
 
   if (rows.length === 0) {
-    console.log(pc.yellow('No SpecFlow skills installed in this workspace. Run "npx specflow init".'));
+    console.log(pc.yellow('No SpecFlow skills installed in this workspace. Run "npx @alfifauzan/specflow init".'));
     return 0;
   }
 

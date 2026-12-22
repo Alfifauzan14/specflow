@@ -24,7 +24,7 @@ Write like a senior engineer speaking directly to another developer. Replace vag
 | Avoid (Hollow Buzzwords) | Prefer (Concrete Engineering Language) |
 | :--- | :--- |
 | "Next-gen platform that transforms your workflow" | "8-skill pipeline writing Markdown specs to `docs/specflow/`" |
-| "Effortlessly orchestrate intelligent automation" | "Run `npx specflow init` to wire `/`, `$`, and `@` triggers" |
+| "Effortlessly orchestrate intelligent automation" | "Run `npx @alfifauzan/specflow init` to wire `/`, `$`, and `@` triggers" |
 | "Enterprise-grade security out of the box" | "Denies `Read(.env)` and locks `ship-release` to manual invocation" |
 | "Blazingly fast modern experience" | "Zero runtime network calls; `< 75 KB` gzipped initial bundle" |
 | "Unlock your team's full potential" | "Keep Claude Code, Codex CLI, and Cursor synced to one `AGENTS.md`" |

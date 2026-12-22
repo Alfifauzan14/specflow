@@ -30,7 +30,7 @@ specflow/
 │       ├── verify-qa/SKILL.md
 │       └── ship-release/SKILL.md
 ├── packages/
-│   └── cli/                            # Published npm package: "specflow"
+│   └── cli/                            # Published npm package: "@alfifauzan/specflow" (bin: "specflow")
 │       ├── catalog/                    # Auto-generated at build time (gitignored)
 │       ├── src/
 │       │   ├── index.ts                # Commander entry point (bin/specflow.js)

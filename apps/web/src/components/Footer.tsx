@@ -5,7 +5,7 @@ interface FooterProps {
 const FOOTER_LINKS = [
   { label: 'Docs', href: '#/docs/quickstart', external: false },
   { label: 'GitHub', href: 'https://github.com/alfifauzan14/specflow', external: true },
-  { label: 'npm', href: 'https://www.npmjs.com/package/specflow', external: true },
+  { label: 'npm', href: 'https://www.npmjs.com/package/@alfifauzan/specflow', external: true },
   { label: 'Security', href: 'https://github.com/alfifauzan14/specflow/blob/main/SECURITY.md', external: true },
   { label: 'License', href: 'https://github.com/alfifauzan14/specflow/blob/main/LICENSE', external: true },
 ] as const;

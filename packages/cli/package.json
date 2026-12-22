@@ -1,5 +1,5 @@
 {
-  "name": "specflow",
+  "name": "@alfifauzan/specflow",
   "version": "0.1.0",
   "description": "Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.",
   "license": "MIT",

@@ -44,7 +44,7 @@ Prepare a deterministic, human-approved release by auditing security and QA fini
    - Tag command: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`
    - Push command: `git push origin main --follow-tags`
    - Publish command (when applicable): `npm publish --access public`
-   - Post-release smoke test: `npx specflow@latest init --dry-run`
+   - Post-release smoke test: `npx @alfifauzan/specflow@latest init --dry-run`
 
 ## Verification Before Finish Gate
 

@@ -9,7 +9,7 @@ import {
   NpmLogo,
 } from './BrandLogos';
 
-const INIT_COMMAND = 'npx specflow init';
+const INIT_COMMAND = 'npx @alfifauzan/specflow init';
 
 interface HeroProps {
   onOpenDocs: () => void;
@@ -57,7 +57,7 @@ export function Hero({ onOpenDocs }: HeroProps) {
             <button
               type="button"
               onClick={handleCopy}
-              aria-label="Copy npx specflow init command"
+              aria-label="Copy npx @alfifauzan/specflow init command"
               className="tactile-btn flex min-h-[48px] items-center justify-between gap-4 rounded-lg border border-[#181C20] bg-[#181C20] px-4 font-mono text-sm text-[#FFFFFF] hover:border-[#2A8C6A] hover:bg-[#2A8C6A]"
             >
               <span className="flex items-center gap-2.5 whitespace-nowrap">
@@ -93,7 +93,7 @@ export function Hero({ onOpenDocs }: HeroProps) {
           </div>
 
           <span className="sr-only" aria-live="polite">
-            {copied ? 'Command npx specflow init copied to clipboard.' : ''}
+            {copied ? 'Command npx @alfifauzan/specflow init copied to clipboard.' : ''}
           </span>
         </div>
 

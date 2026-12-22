@@ -36,7 +36,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'overrides-and-doctor',
     question: 'How do .specflow/overrides/ and doctor --strict work?',
     answer:
-      'Place optional .specflow/overrides/<skill>.md files to tune Purpose Gates per repo while keeping Hard Gates locked. Run npx specflow doctor --strict in CI to enforce all 8 hygiene checks.',
+      'Place optional .specflow/overrides/<skill>.md files to tune Purpose Gates per repo while keeping Hard Gates locked. Run npx @alfifauzan/specflow doctor --strict in CI to enforce all 8 hygiene checks.',
   },
   {
     id: 'license-contribute',

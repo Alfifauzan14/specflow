@@ -122,7 +122,7 @@ function QuickstartContent() {
         requires Node.js &gt;= 18 and makes zero runtime network calls.
       </p>
 
-      <CopyBlock title="Interactive Wizard" code="npx specflow init" />
+      <CopyBlock title="Interactive Wizard" code="npx @alfifauzan/specflow init" />
 
       <h2 className="pt-2 text-lg font-semibold text-[#181C20]">Common CLI Flags &amp; Subcommands</h2>
       <p className="text-sm leading-relaxed text-[#5A626A]">
@@ -133,19 +133,19 @@ function QuickstartContent() {
       <CopyBlock
         title="CLI Reference"
         code={`# Non-interactive setup with all 8 skills + safe security guardrails
-npx specflow init --yes
+npx @alfifauzan/specflow init --yes
 
 # Print planned file diffs without creating or modifying files
-npx specflow init --dry-run
+npx @alfifauzan/specflow init --dry-run
 
 # Configure specific agent adapters only
-npx specflow init --yes --agents claude,codex
+npx @alfifauzan/specflow init --yes --agents claude,codex
 
 # Install or update one canonical skill (strict ^[a-z0-9-]+$ allowlist)
-npx specflow add security-audit --force
+npx @alfifauzan/specflow add security-audit --force
 
 # Inspect installed status, native triggers, and flags
-npx specflow list --json`}
+npx @alfifauzan/specflow list --json`}
       />
 
       <div className="rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
@@ -399,7 +399,7 @@ function DoctorContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        Run <code className="font-mono text-xs text-[#181C20]">npx specflow doctor --strict</code>{' '}
+        Run <code className="font-mono text-xs text-[#181C20]">npx @alfifauzan/specflow doctor --strict</code>{' '}
         locally or in GitHub Actions to enforce all 8 deterministic checks before merging pull
         requests.
       </p>
@@ -438,7 +438,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: npx specflow doctor --strict`}
+      - run: npx @alfifauzan/specflow doctor --strict`}
       />
     </div>
   );

@@ -48,13 +48,13 @@
 Initialize SpecFlow inside any new or existing git repository:
 
 ```bash
-npx specflow init
+npx @alfifauzan/specflow init
 ```
 
 Verify skill frontmatter, sandboxes, `@AGENTS.md` imports, and zero placeholders in CI:
 
 ```bash
-npx specflow doctor --strict
+npx @alfifauzan/specflow doctor --strict
 ```
 
 Start Stage 01 discovery using your agent's native trigger:
@@ -65,7 +65,7 @@ OpenAI Codex CLI:   $deep-discover
 Cursor / Universal: @deep-discover
 ```
 
-*(Preview planned file changes without touching disk via `npx specflow init --dry-run`, or run non-interactively with `npx specflow init --yes`.)*
+*(Preview planned file changes without touching disk via `npx @alfifauzan/specflow init --dry-run`, or run non-interactively with `npx @alfifauzan/specflow init --yes`.)*
 
 ---
 

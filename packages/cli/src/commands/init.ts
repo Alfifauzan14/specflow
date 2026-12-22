@@ -259,7 +259,7 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
   for (const line of buildNextCommands(selectedAgents)) {
     console.log(`  ${pc.cyan(line)}`);
   }
-  console.log(`  ${pc.dim('Run "npx specflow doctor" at any time to verify hygiene and guardrails.')}\n`);
+  console.log(`  ${pc.dim('Run "npx @alfifauzan/specflow doctor" at any time to verify hygiene and guardrails.')}\n`);
 
   if (!nonInteractive) {
     p.outro(dryRun ? 'Dry-run complete.' : 'SpecFlow setup complete.');

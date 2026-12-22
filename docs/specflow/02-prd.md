@@ -1,7 +1,7 @@
 # 02 — Product Requirements Document (PRD)
 
 **Product:** SpecFlow (`alfifauzan14/specflow`)\
-**Package:** `specflow` (npm)\
+**Package:** `@alfifauzan/specflow` (npm, bin `specflow`)\
 **Version:** 1.0.0\
 **Status:** Approved for Implementation
 
@@ -12,7 +12,7 @@
 SpecFlow is an open-source, spec-driven workflow toolkit consisting of three tightly integrated surfaces:
 
 1. **Canonical 8-Skill Catalog (`catalog/skills/`)** — Agent-agnostic Markdown skills adhering to the Agent Skills open standard (`SKILL.md` with YAML frontmatter + optional `references/`).
-2. **Interactive CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx specflow init | add | list | doctor`) that installs skills natively across Claude Code, OpenAI Codex CLI, and universal `AGENTS.md` tools with safe config merging and opt-in security guardrails.
+2. **Interactive CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx @alfifauzan/specflow init | add | list | doctor`) that installs skills natively across Claude Code, OpenAI Codex CLI, and universal `AGENTS.md` tools with safe config merging and opt-in security guardrails.
 3. **Interactive 3D Web Showcase (`apps/web`)** — Static React + Vite + Tailwind CSS + Three.js site deployed on Cloudflare Pages demonstrating the 3D Spec Machine, sleek light-mode 4-Step Animated Workflow Showcase (`WorkflowFlow.tsx`), and browsable skill inspector.
 
 ### v1.0 Key Performance Indicators (KPIs)
@@ -58,10 +58,10 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 
 | Command | Synopsis | Behavior & Flags | Exit Codes |
 | :--- | :--- | :--- | :--- |
-| **`init`** | `npx specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` | Launches interactive `@clack/prompts` wizard (or non-interactive with `--yes`). Detects stack, copies selected skills into target agent directories, generates/merges `AGENTS.md` & `CLAUDE.md`, and optionally applies security guardrails. `--dry-run` prints planned file diff without writing. | `0` Success, `1` Error, `2` User cancelled |
-| **`add`** | `npx specflow add <skill-name> [--force]` | Installs or updates a single skill from the bundled catalog into all configured agent directories in the current repo. Prompts before overwriting modified local skills unless `--force` is passed. | `0` Success, `1` Unknown skill or IO error |
-| **`list`** | `npx specflow list [--installed] [--json]` | Prints a formatted table of all 8 canonical skills showing name, installed status, native triggers (`/`, `$`, `@`), output file, and special flags (`context: fork`, `manual-only`). | `0` Success |
-| **`doctor`** | `npx specflow doctor [--strict] [--json]` | Audits the workspace and reports PASS/WARN/FAIL for 8 checks: (1) valid YAML frontmatter, (2) negative triggers present, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock, (8) `docs/specflow/` unresolved placeholder & anti-slop quality scan. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
+| **`init`** | `npx @alfifauzan/specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` | Launches interactive `@clack/prompts` wizard (or non-interactive with `--yes`). Detects stack, copies selected skills into target agent directories, generates/merges `AGENTS.md` & `CLAUDE.md`, and optionally applies security guardrails. `--dry-run` prints planned file diff without writing. | `0` Success, `1` Error, `2` User cancelled |
+| **`add`** | `npx @alfifauzan/specflow add <skill-name> [--force]` | Installs or updates a single skill from the bundled catalog into all configured agent directories in the current repo. Prompts before overwriting modified local skills unless `--force` is passed. | `0` Success, `1` Unknown skill or IO error |
+| **`list`** | `npx @alfifauzan/specflow list [--installed] [--json]` | Prints a formatted table of all 8 canonical skills showing name, installed status, native triggers (`/`, `$`, `@`), output file, and special flags (`context: fork`, `manual-only`). | `0` Success |
+| **`doctor`** | `npx @alfifauzan/specflow doctor [--strict] [--json]` | Audits the workspace and reports PASS/WARN/FAIL for 8 checks: (1) valid YAML frontmatter, (2) negative triggers present, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock, (8) `docs/specflow/` unresolved placeholder & anti-slop quality scan. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
 
 ### 3.2 Safe Config Merging Rules (Non-Destructive Guarantee)
 
@@ -77,7 +77,7 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 The static web showcase uses lightweight client-side hash routing (zero external router libraries) split into two focused views:
 
 1. **Minimal Visual Landing Page (`#/`):**
-   * **Hero & Brand Strip:** Displays the seamless SpecFlow mascot (`public/logo.png` with `mix-blend-multiply`, zero border box), crisp 3-second headline, one-click `npx specflow init` copy button, `Read Docs` (`#/docs`) CTA, and authentic inline SVG brand logos (Claude, OpenAI Codex, Cursor, Antigravity, npm, Cloudflare). Zero uppercase eyebrow clutter.
+   * **Hero & Brand Strip:** Displays the seamless SpecFlow mascot (`public/logo.png` with `mix-blend-multiply`, zero border box), crisp 3-second headline, one-click `npx @alfifauzan/specflow init` copy button, `Read Docs` (`#/docs`) CTA, and authentic inline SVG brand logos (Claude, OpenAI Codex, Cursor, Antigravity, npm, Cloudflare). Zero uppercase eyebrow clutter.
    * **Interactive 3D Spec Machine (Three.js):** Floating matte white hardware console on `#F6F7F8` studio stage with mouse-tilt parallax, pulsing LED, live `CanvasTexture` OLED screen, 4 clickable 3D agent keys (`CLAUDE`, `CODEX`, `CURSOR`, `AGY`, mapped to keyboard `1–4` with authentic brand SVG buttons), rotatable 3D coral dial (`Space` shortcut), and repluggable 3D `TubeGeometry` patch cable switching between `SPEC PIPELINE`, `FORKED AUDIT`, and `MANUAL RELEASE`.
    * **Light-Mode 4-Step Animated Workflow (`WorkflowFlow.tsx`):** Clean `#FFFFFF` + `#F6F7F8` interactive timeline (`01 Discover` → `02 Specify` → `03 Build` → `04 Verify & Ship`) with `grid-cols-2 sm:flex` adapter & auto-play controls, animated progress bar, dashed SVG signal flow, concise 3-bullet summary, and one-click command copy.
    * **Bento Grid & 8 Skill Cards:** Hover-pausable two-row marquee, safe-by-default (`ON` / `READY`, toggleable to `BLOCKED`) Guardrails card, Single Source of Truth card, 8 clickable skill cards with complete 1-line summaries, subtle inline metadata, authentic brand SVG marks, flat `SKILL.md` Inspector Modal, and compact FAQ linking to `#/docs`.

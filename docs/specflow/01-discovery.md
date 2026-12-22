@@ -20,7 +20,7 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 
 ### Core Solution: SpecFlow
 
-**SpecFlow** is an open-source, spec-driven 8-skill pipeline and interactive CLI (`npx specflow init`) that transforms any raw product idea into persistent, version-controlled Markdown specifications inside `docs/specflow/` before a single feature slice is coded—and deploys cleanly across Claude Code (`/`), OpenAI Codex CLI (`$`), and universal `AGENTS.md` / `.agents/skills/` agents (`@`) from one canonical catalog.
+**SpecFlow** is an open-source, spec-driven 8-skill pipeline and interactive CLI (`npx @alfifauzan/specflow init`) that transforms any raw product idea into persistent, version-controlled Markdown specifications inside `docs/specflow/` before a single feature slice is coded—and deploys cleanly across Claude Code (`/`), OpenAI Codex CLI (`$`), and universal `AGENTS.md` / `.agents/skills/` agents (`@`) from one canonical catalog.
 
 ---
 
@@ -40,14 +40,14 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 | Decision Area | Locked Specification | Rationale |
 | :--- | :--- | :--- |
 | **Project Name & Repo** | `specflow` (`github.com/alfifauzan14/specflow`) | Short, memorable, instantly communicates spec-driven workflow. |
-| **CLI Package Name** | `specflow` (`npx specflow init`) | Zero global install friction; familiar npm ecosystem ergonomics. |
+| **CLI Package Name** | `@alfifauzan/specflow` (`npx @alfifauzan/specflow init`, bin `specflow`) | Zero global install friction; avoids npm name similarity conflicts while preserving the `specflow` binary. |
 | **Repository Language** | Full English | Required for global open-source adoption and Claude/OpenAI OSS review. |
 | **Core Skill Pipeline** | 8 Skills: `deep-discover`, `spec-docs`, `db-schema`, `ui-system`, `build-slice`, `security-audit`, `verify-qa`, `ship-release` | Covers the complete SDLC from root-cause discovery to manual release gate. |
 | **Discovery Style** | Multi-round root-cause interview (3–5 focused questions per round with recommended defaults) | Deep enough to catch every edge case without overwhelming the developer in one wall of questions. |
 | **Skill Chaining** | Semi-automatic handoff: each skill saves its file to `docs/specflow/`, summarizes decisions, and prompts the exact next command. | Keeps human-in-the-loop control while making the pipeline effortless to follow. |
 | **Agent Invocation** | Native triggers everywhere: `/` (Claude Code), `$` (Codex CLI), `@` (Cursor, Windsurf, Antigravity, ChatGPT). | Matches how developers invoke skills natively (e.g., `/deep-discover`, `$db-schema`, `@security-audit`). |
 | **Persistent Spec Folder** | `docs/specflow/` (`01-discovery.md` through `08-qa-checklist.md`) | Plain Markdown in git—searchable, diffable, and readable by any human or AI agent. |
-| **Security Guardrails** | Opt-in safe defaults in `npx specflow init`: `.claude/settings.json` secret read deny rules + `.codex/config.toml` `workspace-write` sandbox + `context: fork` on `security-audit` + `disable-model-invocation: true` on `ship-release`. | Protects developer machines and secrets without ever silently overwriting existing user configs. |
+| **Security Guardrails** | Opt-in safe defaults in `npx @alfifauzan/specflow init`: `.claude/settings.json` secret read deny rules + `.codex/config.toml` `workspace-write` sandbox + `context: fork` on `security-audit` + `disable-model-invocation: true` on `ship-release`. | Protects developer machines and secrets without ever silently overwriting existing user configs. |
 | **Web Showcase Stack** | React + Vite + Tailwind CSS + Three.js, deployed statically on Cloudflare Pages. | Zero backend cost, global edge CDN, interactive 3D hardware aesthetic inspired by `openbot.run`. |
 | **Open-Source License** | MIT License | Most permissive OSI-approved license; maximizes enterprise & contributor adoption and satisfies OSS grant requirements. |
 
@@ -55,9 +55,9 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 
 ## 4. End-to-End User Journeys
 
-### Journey A: First-Time Setup (`npx specflow init`)
+### Journey A: First-Time Setup (`npx @alfifauzan/specflow init`)
 
-1. Developer runs `npx specflow init` in any existing or empty git repository.
+1. Developer runs `npx @alfifauzan/specflow init` in any existing or empty git repository.
 2. CLI detects project stack (`package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, etc.) and existing agent files (`CLAUDE.md`, `AGENTS.md`, `.claude/`, `.codex/`).
 3. Interactive `@clack/prompts` wizard asks:
    * Which agents to configure (`Claude Code`, `OpenAI Codex CLI`, `Cursor / Antigravity / Universal`)
@@ -103,5 +103,5 @@ SpecFlow is intentionally architected to meet open-source program standards:
 
 * **No Hosted SaaS Backend or User Accounts:** The web showcase (`apps/web`) is 100% static on Cloudflare Pages with zero auth, database, or server costs.
 * **No Bundled LLM API Keys or Paid Proxy:** SpecFlow runs strictly on the developer's own coding agent subscription.
-* **No Telemetry or Tracking in CLI:** `npx specflow` never phones home or logs repository contents.
+* **No Telemetry or Tracking in CLI:** `npx @alfifauzan/specflow` never phones home or logs repository contents.
 * **No Framework Lock-In:** Skills adapt cleanly to web, mobile, CLI, or backend repositories.

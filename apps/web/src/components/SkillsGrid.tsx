@@ -355,7 +355,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
               </button>
 
               <span className="font-mono text-xs text-[#5A626A]">
-                npx specflow add {selectedSkill.name}
+                npx @alfifauzan/specflow add {selectedSkill.name}
               </span>
             </div>
           </div>

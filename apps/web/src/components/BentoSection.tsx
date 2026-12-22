@@ -88,7 +88,7 @@ const ARTIFACT_MARQUEE = [
   'Sentinel Safe Merge',
 ] as const;
 
-const DOCTOR_CMD = 'npx specflow doctor --strict';
+const DOCTOR_CMD = 'npx @alfifauzan/specflow doctor --strict';
 
 function BrandMarqueeItems() {
   return (
@@ -115,7 +115,7 @@ function BrandMarqueeItems() {
       </div>
       <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
         <NpmLogo className="h-4 w-5 shrink-0" />
-        <span className="whitespace-nowrap">npm specflow</span>
+        <span className="whitespace-nowrap">@alfifauzan/specflow</span>
       </div>
       <div className="flex h-11 items-center gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-sm font-medium text-[#181C20]">
         <CloudflareLogo className="h-4 w-5 shrink-0" />
@@ -300,16 +300,16 @@ export function BentoSection() {
               </div>
             </div>
 
-            {/* Sleek Single-Row Dark Slate Command Bar (100% untruncated on 375px & desktop) */}
+            {/* Sleek Single-Row Dark Slate Command Bar (scroll-safe on 375px & crisp on desktop) */}
             <div className="mt-5 flex items-center justify-between gap-2 rounded-lg border border-[#181C20] bg-[#181C20] px-3 py-2 sm:px-3.5">
               <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] text-[#FFFFFF] sm:text-xs">
                 <Terminal className="h-3.5 w-3.5 shrink-0 text-[#2A8C6A] sm:h-4 sm:w-4" strokeWidth={1.5} />
-                <code className="whitespace-nowrap">{DOCTOR_CMD}</code>
+                <code className="min-w-0 overflow-x-auto whitespace-nowrap">{DOCTOR_CMD}</code>
               </div>
               <button
                 type="button"
                 onClick={handleCopyDoctor}
-                aria-label="Copy npx specflow doctor --strict"
+                aria-label="Copy npx @alfifauzan/specflow doctor --strict"
                 className="tactile-btn inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#2D333B] bg-[#14181C] font-mono text-xs font-medium text-[#FFFFFF] hover:border-[#2A8C6A] hover:bg-[#2A8C6A] sm:w-auto sm:px-3"
               >
                 {copiedDoctor ? (
