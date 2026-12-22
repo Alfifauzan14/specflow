@@ -29,6 +29,7 @@ Deliver exactly **one** unchecked vertical slice from `docs/specflow/04-tasks.md
 3. **Mandatory Empty / Loading / Error Handling:** Every UI view, file reader, parser, or IO boundary implemented in the slice must explicitly handle empty, loading (where async), and error states.
 4. **Passing Automated Test & Build Before Ticking Checkbox:** Add or update focused unit/integration tests covering the slice's happy path and failure cases, then execute the workspace build and test commands. Change `- [ ]` to `- [x]` in `04-tasks.md` **only after** every check exits `0`.
 5. **Zero Spec Drift:** If a genuine contradiction or ambiguity appears between specs and the codebase, stop immediately with `GATE: OPEN` and ask the user instead of guessing.
+6. **Secret & Destructive Command Safety:** Never read, log, or commit `.env`, `.env.*`, `*.pem`, or `*.key` files, and never execute destructive shell deletes or force-pushes.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/build-slice.md`)
 - Keep modules small, cohesive, and aligned with existing repository idioms and naming conventions.

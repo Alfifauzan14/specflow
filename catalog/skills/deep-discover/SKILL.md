@@ -28,6 +28,7 @@ Apply all five invariants throughout discovery:
 2. **Bounded Interview Cadence:** Ask **3 to 5 focused questions per round** with an opinionated senior recommended default for each question. Never dump a wall of 10+ questions at once.
 3. **Complete Failure & Non-Goal Coverage:** Do not write `docs/specflow/01-discovery.md` until actors/RBAC, data invariants, idempotency/concurrency, failure/offline mitigations, and at least 3 explicit v1.0 non-goals are confirmed.
 4. **Zero Unresolved Placeholders:** Every table cell and decision in `01-discovery.md` must contain a concrete locked choice—no deferred blanks or stubs.
+5. **Secret & Command Safety:** Never inspect `.env`, `.env.*`, `*.pem`, or `*.key` files, and never execute destructive shell or git commands during discovery.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/deep-discover.md`)
 - Align personas and KPIs with real user workflows rather than hypothetical enterprise tiers.

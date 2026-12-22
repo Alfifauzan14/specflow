@@ -13,7 +13,7 @@
   <a href="#30-second-quickstart">Quickstart</a> ·
   <a href="#the-8-skill-pipeline">8 Skills</a> ·
   <a href="#safety--zero-overwrite-guarantees">Safety</a> ·
-  <a href="https://github.com/alfifauzan14/specflow/tree/main/apps/web">Live Showcase</a> ·
+  <a href="https://specflow.alfifauzan897.workers.dev">Live Showcase</a> ·
   <a href="https://github.com/alfifauzan14/specflow/tree/main/docs/specflow">Docs</a> ·
   <a href="https://github.com/alfifauzan14/specflow/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>

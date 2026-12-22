@@ -27,7 +27,7 @@ Prepare a deterministic, human-approved release by auditing security and QA fini
 1. **Security Gate Verification:** Read `docs/specflow/07-security-report.md` and confirm `Critical = 0`, `High = 0`, and terminal `GATE: PASS`. If missing or `GATE: OPEN`, **abort immediately** with `GATE: OPEN (security-audit blocker)`.
 2. **QA Gate Verification:** Read `docs/specflow/08-qa-checklist.md` and confirm zero failed/skipped required tests and terminal `GATE: PASS`. If missing or `GATE: OPEN`, **abort immediately** with `GATE: OPEN (verify-qa blocker)`.
 3. **Zero Auto-Push, Zero Force-Tag, Zero Auto-Publish:** **NEVER** execute `git push`, `git push --force`, `git tag -f`, or `npm publish` autonomously. Output exact copy-ready commands for the human maintainer to audit and run manually.
-4. **Clean Package Verification:** For publishable packages, run `npm pack --dry-run` (or equivalent) to confirm required build outputs and bundled catalogs are included while tests, `.env`, and private files are excluded.
+4. **Clean Package Verification:** For publishable packages, run `npm pack --dry-run` (or equivalent) to confirm required build outputs and bundled catalogs are included while tests, `.env`, `.env.*`, `*.pem`, `*.key`, and private files are excluded.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/ship-release.md`)
 - Follow Keep a Changelog sections (`Added`, `Changed`, `Fixed`, `Security`) with semantic versioning (`major.minor.patch`).

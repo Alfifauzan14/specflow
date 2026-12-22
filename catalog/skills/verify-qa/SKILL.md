@@ -32,6 +32,7 @@ Verify the implemented repository against every locked journey, edge case, and n
 2. **Real Executed Command Evidence:** Run the repository's catalog sync-check, typecheck, production build, and unit/E2E test commands directly. Record exact command strings, exit codes, and real `passed / failed / skipped` counts.
 3. **Zero Unexplained Failures or Gaps:** Any failing test, non-zero build exit, or unverified discovery edge case MUST keep the finish gate at `GATE: OPEN`—never hide or skip failing assertions.
 4. **Non-Functional Compliance Check:** Verify locked CLI constraints (offline behavior, exit codes `0`/`1`/`2`, `--dry-run`) and Web constraints (when present: `1440px`/`820px`/`390px` zero overflow, zero console errors, keyboard navigation, `prefers-reduced-motion`).
+5. **Secret & Destructive Command Safety:** Never read `.env`, `.env.*`, `*.pem`, or `*.key` files, and never run destructive shell deletes or force-pushes during verification.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/verify-qa.md`)
 - Include reproducible commands so any maintainer or CI runner can re-verify the exact QA checklist in minutes.

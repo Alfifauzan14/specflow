@@ -39,6 +39,7 @@ Translate `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into an 
    - Unrequested CSS gradients (`linear-gradient`, `radial-gradient`, `conic-gradient`) and glassmorphism blur
 5. **Authentic Brand Marks & Monochrome Icons:** Render authentic inline SVGs for real external brands and uniform-stroke monochrome icons for UI chrome.
 6. **3-Viewport Responsive Self-Check (Max 3 Fix Rounds):** Audit layout rules and component sizing at **1440px** (desktop), **820px** (tablet), and **390px** (mobile) using `references/layout-gate.md`. Allow at most **3 bounded fix rounds**; if any clipping, overflow, or contrast violation remains after round 3, exit with `GATE: OPEN`.
+7. **Secret & Command Safety:** Never read `.env`, `.env.*`, `*.pem`, or `*.key` files, and never run destructive shell or git commands.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/ui-system.md`)
 - Tune spacing density, card radii, and accent pairings to match the repository's brand identity while honoring all Hard Gates.

@@ -91,7 +91,7 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
           <a
             href="https://github.com/alfifauzan14/specflow"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="SpecFlow on GitHub"
             className="tactile-btn inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-sm font-medium text-[#181C20] hover:border-[#181C20]"
           >

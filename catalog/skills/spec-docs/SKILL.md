@@ -29,6 +29,7 @@ Compile locked discovery answers from `docs/specflow/01-discovery.md` into trace
 3. **Testable Acceptance Criteria per Slice:** Every task checkbox in `docs/specflow/04-tasks.md` MUST represent one atomic vertical slice paired with concrete, verifiable Acceptance Criteria (exact command, test assertion, or observable behavior).
 4. **Non-Destructive `AGENTS.md` Merge:** Preserve any existing custom rules outside `<!-- specflow:start -->` and `<!-- specflow:end -->` byte-for-byte.
 5. **Zero Unresolved Placeholders & Zero Code:** Write specifications and `AGENTS.md` only—do not write feature source code or leave unresolved stubs.
+6. **Secret & Command Safety:** Never read `.env`, `.env.*`, `*.pem`, or `*.key` files, and never execute destructive shell or force-push commands.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/spec-docs.md`)
 - Size each vertical slice in `04-tasks.md` to complete cleanly in a single `build-slice` invocation.

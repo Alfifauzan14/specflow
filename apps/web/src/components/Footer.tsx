@@ -42,7 +42,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   key={link.label}
                   href={link.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex min-h-[40px] items-center whitespace-nowrap text-sm font-medium text-[#5A626A] transition-colors hover:text-[#181C20]"
                 >
                   {link.label}

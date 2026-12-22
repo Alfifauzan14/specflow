@@ -35,6 +35,7 @@ Translate `docs/specflow/02-prd.md` and `docs/specflow/03-architecture.md` into 
 4. **Idempotency & Concurrency Controls:** Add scoped `UNIQUE` `idempotency_key` columns to every write-once mutation, billing, or webhook table, plus `version INTEGER NOT NULL DEFAULT 1` (or explicit row-locking rules) where concurrent edits occur.
 5. **Query-Aligned Composite Indexes:** Order every composite index with equality columns first, followed by range/sort columns; document the exact query served by every index.
 6. **Reversible Migration & Rollback Plan:** Every schema change must specify forward expand-and-contract steps, safe backfill behavior, and concrete rollback SQL.
+7. **Secret & Production Safety:** Never inspect `.env`, `.env.*`, `*.pem`, or `*.key` credentials or run destructive shell/database commands autonomously.
 
 ### Purpose Gates (Tunable via `.specflow/overrides/db-schema.md`)
 - Choose soft-delete (`deleted_at TIMESTAMPTZ`) vs. hard-delete retention policies per entity based on audit and privacy needs.
