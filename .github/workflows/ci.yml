@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Sync Check, CLI Build & Tests, Web Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Verify canonical skill catalog sync
+        run: npm run sync:check
+
+      - name: Bundle canonical skills for CLI build
+        run: npm run sync:catalog
+
+      - name: Build CLI and run Vitest suite
+        run: npm --workspace=packages/cli run build && npm --workspace=packages/cli test
+
+      - name: Build Web showcase
+        run: npm --workspace=apps/web run build
