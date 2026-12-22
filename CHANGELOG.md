@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [0.1.1] — 2026-12-22
+
+### Security
+- **Explicit Hard Gates Across All 8 Skills:** Reinforced every canonical skill in `catalog/skills/` (bundled into `packages/cli/catalog/skills/`) with explicit prohibitions against inspecting `.env`, `.env.*`, `*.pem`, or `*.key` files and running destructive auto-commands (`rm -rf`, `git push --force`).
+- **Web Security Headers & Open Graph Metadata:** Hardened `apps/web/public/_headers` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and added full Open Graph and Twitter preview tags in `apps/web/index.html`.
+
+### Changed
+- **Live Cloudflare Showcase URL:** Updated `README.md` and `packages/cli/README.md` to link directly to `https://specflow.alfifauzan897.workers.dev`.
+
+### Added
+- **Node 22 GitHub Actions CI:** Added `.github/workflows/ci.yml` running `sync:check`, CLI build + Vitest suite, and `apps/web` production build on `ubuntu-latest` for every push to `main` and pull request.
+
 ## [0.1.0] — 2026-12-22
 
 ### Added
@@ -39,4 +51,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Opt-in `.claude/settings.json` secret read deny rules (`Read(.env)`, `Read(.env.*)`, `Read(**/*.pem)`, `Read(**/*.key)`).
 - Static Cloudflare Pages security headers (`apps/web/public/_headers`).
 
+[0.1.1]: https://github.com/alfifauzan14/specflow/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/alfifauzan14/specflow/releases/tag/v0.1.0

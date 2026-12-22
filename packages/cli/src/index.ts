@@ -34,7 +34,7 @@ export function createProgram(): Command {
     .description(
       'Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.',
     )
-    .version('0.1.0');
+    .version('0.1.1');
 
   program
     .command('init')
