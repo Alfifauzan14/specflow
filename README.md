@@ -57,6 +57,8 @@ Verify skill frontmatter, sandboxes, `@AGENTS.md` imports, and zero placeholders
 npx @alfifauzan/specflow doctor --strict
 ```
 
+For a pull-request workflow, see the [GitHub Actions guide](./docs/ci-integration.md).
+
 Start Stage 01 discovery using your agent's native trigger:
 
 ```text
