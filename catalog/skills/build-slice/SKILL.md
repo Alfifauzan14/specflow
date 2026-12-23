@@ -18,8 +18,9 @@ Deliver exactly **one** unchecked vertical slice from `docs/specflow/04-tasks.md
 ## Overrides & Prerequisites
 
 1. Check for an optional repository override file at `.specflow/overrides/build-slice.md` and apply its Purpose Gate coding conventions without weakening Hard Gates.
-2. Read root `AGENTS.md` and `docs/specflow/04-tasks.md` to select the next unchecked (`- [ ]`) task (or the specific task ID requested by the user).
-3. Read all relevant locked specifications (`01-discovery.md`, `02-prd.md`, `03-architecture.md`, `05-db-schema.md`, `06-ui-system.md`) before writing code.
+2. Read `references/slice-execution-checklist.md` before editing files and again before checking off the completed slice.
+3. Read root `AGENTS.md` and `docs/specflow/04-tasks.md` to select the next unchecked (`- [ ]`) task (or the specific task ID requested by the user).
+4. Read all relevant locked specifications (`01-discovery.md`, `02-prd.md`, `03-architecture.md`, `05-db-schema.md`, `06-ui-system.md`) before writing code.
 
 ## Hard Gates vs. Purpose Gates
 

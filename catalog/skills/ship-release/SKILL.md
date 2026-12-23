@@ -19,7 +19,8 @@ Prepare a deterministic, human-approved release by auditing security and QA fini
 ## Overrides & Manual Invocation Rule
 
 1. This skill declares `disable-model-invocation: true` and executes **only** when explicitly invoked by a human maintainer.
-2. Check for an optional repository override file at `.specflow/overrides/ship-release.md` for changelog formatting preferences—never allow overrides to bypass security, QA, or manual-push Hard Gates.
+2. Read `references/release-gate-checklist.md` before auditing upstream gates, drafting `CHANGELOG.md`, or verifying package tarballs.
+3. Check for an optional repository override file at `.specflow/overrides/ship-release.md` for changelog formatting preferences—never allow overrides to bypass security, QA, or manual-push Hard Gates.
 
 ## Hard Gates vs. Purpose Gates
 

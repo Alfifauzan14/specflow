@@ -31,7 +31,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: '02-prd.md, 03-architecture.md, 04-tasks.md, AGENTS.md',
     requiresContextFork: false,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/adr-and-slice-patterns.md'],
   },
   {
     stage: '03',
@@ -61,7 +61,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'Source code + tests + updated 04-tasks.md',
     requiresContextFork: false,
     requiresManualOnly: false,
-    requiredReferences: [],
+    requiredReferences: ['references/slice-execution-checklist.md'],
   },
   {
     stage: '06',
@@ -91,7 +91,7 @@ const CANONICAL_SKILLS = [
     outputArtifact: 'CHANGELOG.md + release checklist',
     requiresContextFork: false,
     requiresManualOnly: true,
-    requiredReferences: [],
+    requiredReferences: ['references/release-gate-checklist.md'],
   },
 ];
 

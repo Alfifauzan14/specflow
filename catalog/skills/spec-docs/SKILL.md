@@ -18,8 +18,9 @@ Compile locked discovery answers from `docs/specflow/01-discovery.md` into trace
 ## Overrides & Prerequisites
 
 1. Check for an optional repository override file at `.specflow/overrides/spec-docs.md` and apply its Purpose Gate customizations without weakening Hard Gates.
-2. Verify `docs/specflow/01-discovery.md` exists and read it completely. If absent, stop immediately with `GATE: OPEN` and direct the user to run `deep-discover`.
-3. Inspect the current workspace root to match real directory names, package managers, and existing agent configs.
+2. Read `references/adr-and-slice-patterns.md` before drafting ADRs, vertical slices, or Acceptance Criteria.
+3. Verify `docs/specflow/01-discovery.md` exists and read it completely. If absent, stop immediately with `GATE: OPEN` and direct the user to run `deep-discover`.
+4. Inspect the current workspace root to match real directory names, package managers, and existing agent configs.
 
 ## Hard Gates vs. Purpose Gates
 

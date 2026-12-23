@@ -59,6 +59,11 @@ describe('SpecFlow CLI E2E workflows', () => {
     ).toBe(true);
     expect(
       fs.existsSync(
+        path.join(dir, '.claude', 'skills', 'spec-docs', 'references', 'adr-and-slice-patterns.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
         path.join(dir, '.claude', 'skills', 'db-schema', 'references', 'schema-hard-gates.md'),
       ),
     ).toBe(true);
@@ -74,12 +79,22 @@ describe('SpecFlow CLI E2E workflows', () => {
     ).toBe(true);
     expect(
       fs.existsSync(
+        path.join(dir, '.agents', 'skills', 'build-slice', 'references', 'slice-execution-checklist.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
         path.join(dir, '.agents', 'skills', 'security-audit', 'references', 'owasp-stride.md'),
       ),
     ).toBe(true);
     expect(
       fs.existsSync(
         path.join(dir, '.agents', 'skills', 'verify-qa', 'references', 'edge-case-matrix.md'),
+      ),
+    ).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(dir, '.agents', 'skills', 'ship-release', 'references', 'release-gate-checklist.md'),
       ),
     ).toBe(true);
     expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'ship-release', 'SKILL.md'))).toBe(true);

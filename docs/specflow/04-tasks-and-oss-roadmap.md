@@ -47,7 +47,7 @@
 
 See [`docs/specflow/06-daily-maintainer-playbook.md`](./06-daily-maintainer-playbook.md) for the day-by-day execution sequence.
 
-* [ ] **T5.1 Complete Skill Reference Pack (8/8 Skills):** Add `references/adr-and-slice-patterns.md` (`spec-docs`), `references/slice-execution-checklist.md` (`build-slice`), and `references/release-gate-checklist.md` (`ship-release`), and update `scripts/sync-catalog.mjs` to enforce all 8 skills' required references.
+* [x] **T5.1 Complete Skill Reference Pack (8/8 Skills):** Add `references/adr-and-slice-patterns.md` (`spec-docs`), `references/slice-execution-checklist.md` (`build-slice`), and `references/release-gate-checklist.md` (`ship-release`), and update `scripts/sync-catalog.mjs` to enforce all 8 skills' required references.
 * [ ] **T5.2 Deepen Existing Skill References:** Expand `deep-discover/references/question-bank.md` (multi-tenancy, rate limiting, PII retention, background retries, API versioning) and `security-audit/references/owasp-stride.md` (prompt injection, SSRF, mass assignment, supply-chain lockfiles).
 * [ ] **T5.3 Add Golden Reference Artifacts:** Author `examples/reference-output/05-db-schema.md` and `examples/reference-output/08-qa-checklist.md` (both ending in `GATE: PASS`) and link them from `README.md`.
 * [ ] **T5.4 Implement `specflow status [--json]`:** Add `packages/cli/src/commands/status.ts` parsing `docs/specflow/01`–`08` artifacts, Finish Gates (`GATE: PASS` / `GATE: OPEN` / `MISSING`), remaining unchecked tasks in `04-tasks.md`, and recommended next skill command — with full Vitest coverage.
