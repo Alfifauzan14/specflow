@@ -73,6 +73,8 @@
 
 ### 5.1 Community Traction & OSS Hygiene
 
+See [`docs/specflow/06-daily-maintainer-playbook.md`](./06-daily-maintainer-playbook.md) for the concrete 14-day daily execution checklist.
+
 * \[x\] Open well-scoped `good first issue` tickets (`#1`–`#6` completed and closed, including first external contributor PRs `#7`–`#10`).
 * \[ \] Ship regular, meaningful minor releases (`v0.1.1` shipped; next `v0.2.0`, `v0.3.0`) with clean `CHANGELOG.md` entries and CI green on `main`.
 * \[ \] Share authentic engineering write-ups (not spam) on Hacker News (`Show HN`), Reddit (`r/ClaudeAI`, `r/OpenAI`, `r/programming`), X/Twitter, and Dev.to showing real before/after specs.
