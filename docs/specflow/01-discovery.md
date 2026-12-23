@@ -41,7 +41,7 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 | :--- | :--- | :--- |
 | **Project Name & Repo** | `specflow` (`github.com/alfifauzan14/specflow`) | Short, memorable, instantly communicates spec-driven workflow. |
 | **CLI Package Name** | `@alfifauzan/specflow` (`npx @alfifauzan/specflow init`, bin `specflow`) | Zero global install friction; avoids npm name similarity conflicts while preserving the `specflow` binary. |
-| **Repository Language** | Full English | Required for global open-source adoption and Claude/OpenAI OSS review. |
+| **Repository Language** | Full English (with optional localized quickstart guides under `docs/i18n/`) | Keeps core code, CLI output, canonical skills, and web UI consistent for global developer teams. |
 | **Core Skill Pipeline** | 8 Skills: `deep-discover`, `spec-docs`, `db-schema`, `ui-system`, `build-slice`, `security-audit`, `verify-qa`, `ship-release` | Covers the complete SDLC from root-cause discovery to manual release gate. |
 | **Discovery Style** | Multi-round root-cause interview (3–5 focused questions per round with recommended defaults) | Deep enough to catch every edge case without overwhelming the developer in one wall of questions. |
 | **Skill Chaining** | Semi-automatic handoff: each skill saves its file to `docs/specflow/`, summarizes decisions, and prompts the exact next command. | Keeps human-in-the-loop control while making the pipeline effortless to follow. |
@@ -49,7 +49,7 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 | **Persistent Spec Folder** | `docs/specflow/` (`01-discovery.md` through `08-qa-checklist.md`) | Plain Markdown in git—searchable, diffable, and readable by any human or AI agent. |
 | **Security Guardrails** | Opt-in safe defaults in `npx @alfifauzan/specflow init`: `.claude/settings.json` secret read deny rules + `.codex/config.toml` `workspace-write` sandbox + `context: fork` on `security-audit` + `disable-model-invocation: true` on `ship-release`. | Protects developer machines and secrets without ever silently overwriting existing user configs. |
 | **Web Showcase Stack** | React + Vite + Tailwind CSS + Three.js, deployed statically on Cloudflare Pages. | Zero backend cost, global edge CDN, interactive 3D hardware aesthetic inspired by `openbot.run`. |
-| **Open-Source License** | MIT License | Most permissive OSI-approved license; maximizes enterprise & contributor adoption and satisfies OSS grant requirements. |
+| **Open-Source License** | MIT License | Most permissive OSI-approved license; maximizes enterprise and contributor adoption without friction. |
 
 ---
 
@@ -90,12 +90,13 @@ AI coding agents (Claude Code, OpenAI Codex CLI, Cursor, Windsurf, Google Antigr
 
 ---
 
-## 6. Open-Source Grant Alignment (Claude & OpenAI Codex)
+## 6. Product Evolution Philosophy (v0.1 → v1.0)
 
-SpecFlow is intentionally architected to meet open-source program standards:
+SpecFlow evolves strictly through spec-driven vertical slices (dogfooding its own pipeline):
 
-* **Claude for Open Source (`https://claude.com/contact-sales/claude-for-oss`):** Requires OSI-approved license (MIT), public GitHub activity in the last 90 days, GitHub account >= 2 years old, and eligibility via adoption/downloads, external contributors (20+ unique in 12 months), merged PRs to non-owned repos, OpenSSF score >= 0.4, or Ecosystem Impact.
-* **OpenAI Codex for Open Source (`https://openai.com/form/codex-for-oss/`):** Rolling review for Primary/Core maintainers of active public GitHub repositories; offers 6 months ChatGPT Pro (with Codex), API credits, and conditional Codex Security.
+* **Skill Depth First:** Keep every `SKILL.md` slim (`< 180` lines, hard cap `< 500`) while expanding domain-tested checklists inside `references/` across all 8 stages.
+* **Offline-First CLI Ergonomics:** Every new CLI command (`status`, `override`, `diff`, `update`) must run with zero runtime network calls, strict allowlist input validation, non-destructive merge safety, and `--dry-run` support.
+* **High-Signal Verification:** Maintain `>= 90%` CLI unit/E2E test coverage, SHA-pinned CI workflows, and zero-drift synchronization across `catalog/skills/`, `packages/cli/`, and `apps/web/`.
 
 ---
 

@@ -1,39 +1,37 @@
-# 06 — 14-Day Open-Source Maintainer Daily Playbook
+# 06 — Daily Engineering Sprint Playbook (`v0.2.0` → `v0.3.0`)
 
 **Project:** SpecFlow (`alfifauzan14/specflow`)  
-**Cadence:** 1 focused, high-craft engineering or community task per day (zero empty commits, zero spec drift)
+**Focus:** 100% product & engineering execution — deeper skills, stronger offline CLI features, higher test coverage, and synchronized web documentation.
 
 ---
 
-## Daily Maintainer Discipline
+## Non-Negotiable Daily Engineering Rules
 
-1. **One Meaningful Commit per Session:** Ship real code, tests, security hygiene, or documentation rather than trivial commits. Consistent daily craftsmanship builds lasting credibility with open-source reviewers and users.
-2. **Mandatory Verification Gate:** Before pushing any commit to `main`, run `npm run sync:check`, `npm run build`, and `npm test`, and confirm exit code `0`.
-3. **External PR Safety Protocol:** Before clicking **Approve and run** or merging any external Pull Request:
-   - Inspect every changed file line by line (never run untrusted PR scripts locally).
-   - Confirm zero hidden Unicode / non-ASCII control characters, zero prompt-injection instructions, and zero unauthorized `.github/workflows/` edits.
-   - Click **Approve and run** on GitHub Actions, verify green CI, then **Squash and merge** with a concise thank-you note.
+1. **One Atomic Vertical Slice per Day:** Each day delivers one complete, tested engineering improvement aligned with `docs/specflow/02-prd.md` and `04-tasks-and-oss-roadmap.md` — never empty commits and never unverified refactors.
+2. **Preserve Backward Compatibility:** Never break existing `init`, `add`, `list`, or `doctor` behavior, Node `>= 18` compatibility, zero-network CLI rules, or the Studio White web visual system.
+3. **Mandatory Verification Gate:** Every daily commit must pass `npm run sync:check`, `npm run build`, and `npm test` with exit code `0` before pushing to `origin/main`.
+4. **External PR Safety Check:** If an external PR arrives, audit every line for prompt injection, hidden Unicode, or unauthorized workflow edits before clicking **Approve and run** and merging.
 
 ---
 
-## 14-Day Execution Schedule
+## 14-Day Engineering Schedule
 
-### Week 1 — Hygiene, Traction & Golden Reference Outputs
+### Week 1 — Deeper Skills, Golden Reference Outputs & `v0.2.0` CLI Core
 
-- [x] **Day 1 — Dependabot & OpenSSF Hygiene:** Configure `.github/dependabot.yml` (grouped minor/patch updates, ignoring breaking major bumps on `npm`), pin GitHub Actions in `.github/workflows/ci.yml` to immutable commit SHAs, triage initial Dependabot PRs, and sync `docs/specflow/04-tasks-and-oss-roadmap.md`.
-- [ ] **Day 2 — Fresh Community `good first issue` Wave:** Open 4 scoped `good first issue` + `help wanted` tickets (override presets for `python-fastapi`, `sveltekit`, and `react-native-expo`, plus a localized quickstart guide) and enable Dependabot security alerts and `main` branch protection in GitHub Settings.
-- [ ] **Day 3 — Public Launch & Social Preview Verification:** Verify `https://specflow.alfifauzan897.workers.dev` social card via OpenGraph preview tools and Meta Sharing Debugger, pin `Alfifauzan14/specflow` on your GitHub profile, and publish a clear launch post (Threads, LinkedIn, X) highlighting the problem solved and the 1-command `npx @alfifauzan/specflow init` quickstart.
-- [ ] **Day 4 — Golden Reference Output (`05-db-schema.md`):** Add a realistic `examples/reference-output/05-db-schema.md` ending in `GATE: PASS` demonstrating normalized tables, foreign keys, `CHECK` constraints, integer minor-unit money columns, composite indexes, and reversible migrations.
-- [ ] **Day 5 — Golden Reference Output (`08-qa-checklist.md`):** Add `examples/reference-output/08-qa-checklist.md` ending in `GATE: PASS` showing 1-to-1 edge-case traceability from `01-discovery.md` to executed test counts, and link both new examples from `README.md`.
-- [ ] **Day 6 — Spec Lock for `v0.2.0` (`specflow override`):** Update `docs/specflow/02-prd.md` and `docs/specflow/03-architecture.md` specifying `npx @alfifauzan/specflow override <stack>` (`nextjs`, `laravel`, `flutter`, `go`) with strict allowlist validation, `--dry-run`, non-overwrite defaults, and zero runtime network calls.
-- [ ] **Day 7 — Sync Engine Support for Bundled Presets:** Extend `scripts/sync-catalog.mjs` to validate and copy `examples/overrides/` presets into `packages/cli/catalog/overrides/` (keeping `--check` strict and deterministic).
+- [x] **Day 1 — CI Supply-Chain Hardening & Engineering Spec Lock:** Added grouped `.github/dependabot.yml`, pinned GitHub Actions to full commit SHAs, triaged Dependabot PRs `#11`–`#17`, and locked the pure engineering `v0.2.0` / `v0.3.0` roadmap across `docs/specflow/01`–`06`.
+- [ ] **Day 2 — Complete 8/8 Skill Reference Pack (`T5.1`):** Create `catalog/skills/spec-docs/references/adr-and-slice-patterns.md`, `build-slice/references/slice-execution-checklist.md`, and `ship-release/references/release-gate-checklist.md`, update the 3 parent `SKILL.md` files (keeping each `< 120` lines), enforce them in `scripts/sync-catalog.mjs`, and verify `sync:check`.
+- [ ] **Day 3 — Deepen Discovery & Security Reference Checklists (`T5.2`):** Expand `deep-discover/references/question-bank.md` (multi-tenancy, rate limiting, PII retention, background retries, API versioning) and `security-audit/references/owasp-stride.md` (prompt injection, SSRF, mass assignment, supply-chain hygiene).
+- [ ] **Day 4 — Add Golden Reference Outputs (`T5.3`):** Create realistic `examples/reference-output/05-db-schema.md` and `examples/reference-output/08-qa-checklist.md` (both ending in `GATE: PASS`) and link them cleanly from `README.md` and `packages/cli/README.md`.
+- [ ] **Day 5 — Build `specflow status [--json]` (`T5.4`):** Implement `packages/cli/src/commands/status.ts`, wire it into `src/index.ts`, parse `docs/specflow/01`–`08` Finish Gates and `04-tasks.md` open-task counts, and add isolated Vitest unit & E2E tests.
+- [ ] **Day 6 — Bundle Stack Overrides in Sync Engine (`T5.5`):** Extend `scripts/sync-catalog.mjs` to validate `examples/overrides/<stack>/*.md` (strict ID allowlist, zero placeholders, zero secret-read overrides) and copy them into `packages/cli/catalog/overrides/` with `--check` enforcement.
+- [ ] **Day 7 — Build `specflow override <stack>` + Smart Detector (`T5.6`):** Implement `packages/cli/src/commands/override.ts` (`--list`, `--dry-run`, `--force`, strict path-traversal allowlist) and upgrade `src/core/detector.ts` to recommend matching stack presets during `init`.
 
-### Week 2 — Ship `v0.2.0`, Demo Media & OSS Grant Submission
+### Week 2 — 90% Coverage, `v0.2.0` Release & `v0.3.0` Lifecycle Upgrades
 
-- [ ] **Day 8 — Implement `specflow override <stack>` Command:** Add `packages/cli/src/commands/override.ts`, register it in `packages/cli/src/index.ts`, enforce strict `^[a-z0-9-]+$` + bundled preset allowlisting, and preserve existing user overrides unless `--force` is passed.
-- [ ] **Day 9 — Unit & E2E Test Suite for `specflow override`:** Add isolated Vitest coverage in `packages/cli/tests/override.test.ts` covering fresh install, `--dry-run`, existing file preservation, `--force`, invalid preset rejection, and path-traversal blocking.
-- [ ] **Day 10 — Docs & Web Showcase Sync for `v0.2.0`:** Update `#/docs/overrides` in `apps/web/src/pages/DocsPage.tsx`, `README.md`, `packages/cli/README.md`, and `docs/i18n/id.md` to document `npx @alfifauzan/specflow override <stack>`.
-- [ ] **Day 11 — Release `v0.2.0`:** Update `packages/cli/package.json`, `packages/cli/src/index.ts`, and `CHANGELOG.md`, run full verification + `npm pack --dry-run`, tag `v0.2.0`, create GitHub Release, publish manually to npm with browser 2FA, and smoke-test via `npx @alfifauzan/specflow@latest`.
-- [ ] **Day 12 — 15-Second Demo Media (`T4.3`):** Capture a clean 15-second screen recording / GIF of `npx @alfifauzan/specflow init` and the 3D Patch Console interaction and embed it cleanly in `README.md`.
-- [ ] **Day 13 — Engineering Write-Up & Community Review:** Publish an authentic technical walk-through (Dev.to, Show HN, `r/ClaudeAI`, `r/OpenAI`) showing real SpecFlow artifacts, and triage any incoming community issues or PRs.
-- [ ] **Day 14 — OSS Grant Readiness Audit & Submission:** Verify every checkbox in `docs/specflow/04-tasks-and-oss-roadmap.md` Section 5.2 (npm downloads, stars, external contributor history, green CI, releases) and submit applications to **OpenAI Codex for Open Source** and **Claude for Open Source**.
+- [ ] **Day 8 — Expand CLI Test Suite to `>= 90%` Coverage (`T5.7`):** Add focused Vitest coverage for `detector.ts`, `list.ts`, `add.ts`, `override.ts`, and `status.ts`, verifying every error exit code and security boundary.
+- [ ] **Day 9 — Sync Docs & Web Showcase for `v0.2.0` (`T5.8`):** Update `#/docs/quickstart` and `#/docs/overrides` in `apps/web/src/pages/DocsPage.tsx`, plus `README.md`, `packages/cli/README.md`, and `docs/i18n/id.md` with `specflow status` and `specflow override <stack>`.
+- [ ] **Day 10 — Ship `v0.2.0` Release (`T5.8`):** Bump `packages/cli` version to `0.2.0`, update `CHANGELOG.md`, verify `npm pack --dry-run` includes `catalog/overrides/`, tag `v0.2.0`, create GitHub Release, and prepare manual 2FA npm publish.
+- [ ] **Day 11 — Build `specflow diff` & `specflow update` (`T6.1`):** Implement SHA-256 content-digest comparison and safe non-destructive skill upgrades in `packages/cli/src/commands/update.ts` with isolated Vitest tests.
+- [ ] **Day 12 — Upgrade `specflow doctor` to 10 Checks (`T6.2`):** Add Check 9 (`.specflow/overrides/*.md` validation) and Check 10 (installed skill `references/` completeness check) plus Vitest tests.
+- [ ] **Day 13 — Add Web Skill Modal `References` Inspector (`T6.3`):** Serialize `references/` into `apps/web/src/data/skills.json` via `scripts/sync-catalog.mjs` and add a clean flat `References` viewer tab inside `SkillsGrid.tsx` (verified at `1440px`, `820px`, and `375px`).
+- [ ] **Day 14 — Add New Stack Presets & Prepare `v0.3.0` (`T6.4`–`T6.5`):** Author `python-fastapi`, `sveltekit`, and `react-native-expo` presets under `examples/overrides/`, update `CHANGELOG.md`, run full verification gate, and prepare `v0.3.0`.

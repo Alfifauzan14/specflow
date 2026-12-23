@@ -1,30 +1,30 @@
 # 02 — Product Requirements Document (PRD)
 
-**Product:** SpecFlow (`alfifauzan14/specflow`)\
-**Package:** `@alfifauzan/specflow` (npm, bin `specflow`)\
-**Version:** 1.0.0\
+**Product:** SpecFlow (`alfifauzan14/specflow`)  
+**Package:** `@alfifauzan/specflow` (npm, bin `specflow`)  
+**Version:** 1.1 (Baseline v0.1.x Shipped + v0.2.0 / v0.3.0 Engineering Spec)  
 **Status:** Approved for Implementation
 
 ---
 
-## 1. Executive Summary & Success Metrics
+## 1. Executive Summary & Engineering Metrics
 
 SpecFlow is an open-source, spec-driven workflow toolkit consisting of three tightly integrated surfaces:
 
-1. **Canonical 8-Skill Catalog (`catalog/skills/`)** — Agent-agnostic Markdown skills adhering to the Agent Skills open standard (`SKILL.md` with YAML frontmatter + optional `references/`).
-2. **Interactive CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx @alfifauzan/specflow init | add | list | doctor`) that installs skills natively across Claude Code, OpenAI Codex CLI, and universal `AGENTS.md` tools with safe config merging and opt-in security guardrails.
-3. **Interactive 3D Web Showcase (`apps/web`)** — Static React + Vite + Tailwind CSS + Three.js site deployed on Cloudflare Pages demonstrating the 3D Spec Machine, sleek light-mode 4-Step Animated Workflow Showcase (`WorkflowFlow.tsx`), and browsable skill inspector.
+1. **Canonical 8-Skill Catalog (`catalog/skills/`)** — Agent-agnostic Markdown skills adhering to the Agent Skills open standard (`SKILL.md` with YAML frontmatter + structured `references/`).
+2. **Interactive Offline CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx @alfifauzan/specflow`) that installs, audits, inspects, and updates skills and repository overrides cleanly across Claude Code, OpenAI Codex CLI, and universal `AGENTS.md` agents.
+3. **Interactive 3D Web Showcase & Multi-Page Docs (`apps/web`)** — Static React + Vite + Tailwind CSS + Three.js site deployed on Cloudflare (`https://specflow.alfifauzan897.workers.dev`) featuring the 3D Patch Console, 4-stage animated workflow, interactive skill explorer, and 6-page technical documentation.
 
-### v1.0 Key Performance Indicators (KPIs)
+### Core Engineering KPIs
 
-| Metric | 30-Day Target | 90-Day Target | Measurement |
+| Metric | v0.1.x Baseline | v0.2.0 / v0.3.0 Target | Measurement |
 | :--- | :--- | :--- | :--- |
-| **CLI `init` Completion Time** | `< 20 seconds` | `< 15 seconds` | Local benchmark (cold `npx`) |
-| **CLI Unit Test Coverage** | `>= 85%` | `>= 90%` | Vitest coverage report in CI |
-| **npm Monthly Downloads** | `500+` | `5,000+` | npm registry stats |
-| **GitHub Stars & Forks** | `100+ stars` | `500+ stars` | GitHub Insights |
-| **External Contributors** | `3+ PRs` | `20+ unique contributors` | GitHub Contributors graph |
-| **Web Lighthouse Performance** | `>= 90` | `>= 95` | Cloudflare Pages production URL |
+| **CLI Cold Start (Local)** | `< 300 ms` | `< 250 ms` | Local binary execution benchmark |
+| **CLI Unit & E2E Test Coverage** | `25 tests` | `>= 90% line coverage` | Vitest coverage report in CI |
+| **Skill Progressive Disclosure** | `5/8` skills with `references/` | `8/8` skills with `references/` | `scripts/sync-catalog.mjs --check` |
+| **Catalog Sync & Drift Rate** | `0%` drift | `0%` drift (skills + overrides) | CI `sync:check` gate |
+| **CLI Runtime Network Calls** | `0` | `0` (strictly offline) | Static source audit & offline tests |
+| **Web Lighthouse Performance** | `>= 90` | `>= 95` | Static production audit |
 
 ---
 
@@ -34,62 +34,73 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 
 * Valid YAML frontmatter containing `name` (lowercase kebab-case, `< 64` chars) and `description` (`< 1024` chars).
 * Explicit negative trigger sentence in `description`: `"Do not use for ..."` to prevent misfiring.
-* Markdown body strictly `< 500` lines (overflow detail belongs in `references/`).
-* Standardized **Semi-Automatic Handoff Footer**: summarizes the artifact written to `docs/specflow/` and instructs the user on the exact next command.
+* Markdown body strictly `< 500` lines (target `60–150` lines; deep checklists belong in `references/`).
+* Explicit Hard Gates blocking `.env`/`.env.*`/`*.pem`/`*.key` secret reads and destructive commands (`rm -rf`, `git push --force`), plus optional `.specflow/overrides/<skill>.md` Purpose Gate loading.
+* Deterministic Finish Gate (`GATE: PASS` or `GATE: OPEN (<blocking items>)`) followed by the exact next skill command.
 
 ### Skill Specifications Matrix
 
-| \# | Skill Name | Trigger Examples | Primary Input | Required Output Artifact | Special Frontmatter / Rules |
+| # | Skill Name | Trigger Examples | Primary Input | Required Output Artifact | Reference Pack & Special Rules |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **01** | `deep-discover` | `/deep-discover`, `$deep-discover`, `@deep-discover` | Raw user idea / prompt | `docs/specflow/01-discovery.md` | Uses `references/question-bank.md`. Asks 3–5 targeted questions per round with recommended defaults until actors, flows, data rules, failure modes, and non-goals are locked. Never writes code. |
-| **02** | `spec-docs` | `/spec-docs`, `$spec-docs`, `@spec-docs` | `01-discovery.md` | `docs/specflow/02-prd.md`, `03-architecture.md`, `04-tasks.md`, root `AGENTS.md` | Converts discovery answers into formal PRD, technical architecture, atomic vertical-slice task checklist, and project rules. |
-| **03** | `db-schema` | `/db-schema`, `$db-schema`, `@db-schema` | `02-prd.md`, `03-architecture.md` | `docs/specflow/05-db-schema.md` | Produces normalized tables, primary/foreign keys, composite indexes, `CHECK` constraints, integer-cent money rules, idempotency keys, and migration/rollback strategy. |
-| **04** | `ui-system` | `/ui-system`, `$ui-system`, `@ui-system` | `02-prd.md`, `01-discovery.md` | `docs/specflow/06-ui-system.md` | Defines visual tokens, typography hierarchy, responsive breakpoints, screen map, component states (default, loading, empty, error), and WCAG 2.1 AA contrast rules. |
-| **05** | `build-slice` | `/build-slice`, `$build-slice`, `@build-slice` | `04-tasks.md` + all prior specs | Working source code + tests + updated `04-tasks.md` | Implements strictly ONE unchecked vertical slice at a time. Checks off task only after lint + unit tests pass. Never refactors unrelated modules. |
-| **06** | `security-audit` | `/security-audit`, `$security-audit`, `@security-audit` | Codebase + `05-db-schema.md` | `docs/specflow/07-security-report.md` | Declares `context: fork` for isolated review. Audits auth/RBAC, input validation, injection vectors, secret leakage, and dependency hygiene with severity ratings (Critical/High/Medium/Low). |
-| **07** | `verify-qa` | `/verify-qa`, `$verify-qa`, `@verify-qa` | Codebase + `01-discovery.md` + `02-prd.md` | `docs/specflow/08-qa-checklist.md` | Maps every happy path and edge case from `01-discovery.md` to automated test runs and build checks. Reports exact pass/fail counts. |
-| **08** | `ship-release` | `/ship-release` (manual only) | `07-security-report.md`, `08-qa-checklist.md` | `CHANGELOG.md` + release checklist | Declares `disable-model-invocation: true`. Verifies zero unresolved Critical/High security findings and passing QA before drafting release notes. Never auto-pushes or force-tags. |
+| **01** | `deep-discover` | `/deep-discover`, `$deep-discover`, `@deep-discover` | Raw user idea / prompt | `docs/specflow/01-discovery.md` | `references/question-bank.md`. Multi-round interview locking actors, RBAC, data invariants, idempotency, offline/failure modes, and non-goals. Zero code written. |
+| **02** | `spec-docs` | `/spec-docs`, `$spec-docs`, `@spec-docs` | `01-discovery.md` | `docs/specflow/02-prd.md`, `03-architecture.md`, `04-tasks.md`, root `AGENTS.md` | `references/adr-and-slice-patterns.md` (v0.2.0). Mandatory ADR trade-off table and testable vertical-slice acceptance criteria. |
+| **03** | `db-schema` | `/db-schema`, `$db-schema`, `@db-schema` | `02-prd.md`, `03-architecture.md` | `docs/specflow/05-db-schema.md` | `references/schema-hard-gates.md`. Normalized tables, foreign keys, composite indexes, `CHECK` constraints, integer minor-unit currency, idempotency keys, reversible migrations. |
+| **04** | `ui-system` | `/ui-system`, `$ui-system`, `@ui-system` | `02-prd.md`, `01-discovery.md` | `docs/specflow/06-ui-system.md` | `references/anti-slop-ui.md` & `references/layout-gate.md`. Flat WCAG 2.1 AA+ tokens, component states (default, loading, empty, error), `1440px` / `820px` / `390px` layout gate. |
+| **05** | `build-slice` | `/build-slice`, `$build-slice`, `@build-slice` | `04-tasks.md` + prior specs | Working source code + tests + updated `04-tasks.md` | `references/slice-execution-checklist.md` (v0.2.0). Strictly ONE unchecked vertical slice per run; build and tests pass before ticking. |
+| **06** | `security-audit` | `/security-audit`, `$security-audit`, `@security-audit` | Codebase + `05-db-schema.md` | `docs/specflow/07-security-report.md` | `context: fork` + `references/owasp-stride.md`. Isolated STRIDE-lite audit with `file:line`, severity, and concrete patches. |
+| **07** | `verify-qa` | `/verify-qa`, `$verify-qa`, `@verify-qa` | Codebase + `01-discovery.md` + `02-prd.md` | `docs/specflow/08-qa-checklist.md` | `references/edge-case-matrix.md`. 1-to-1 discovery edge-case traceability with real executed pass/fail counts. |
+| **08** | `ship-release` | `/ship-release` (manual only) | `07-security-report.md`, `08-qa-checklist.md` | `CHANGELOG.md` + release checklist | `disable-model-invocation: true` + `references/release-gate-checklist.md` (v0.2.0). Blocks on unresolved Critical/High findings; never auto-pushes. |
 
 ---
 
 ## 3. Functional Requirements — CLI (`packages/cli`)
 
-### 3.1 Command Reference
+### 3.1 Baseline Commands (Shipped in `v0.1.x`)
 
 | Command | Synopsis | Behavior & Flags | Exit Codes |
 | :--- | :--- | :--- | :--- |
-| **`init`** | `npx @alfifauzan/specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` | Launches interactive `@clack/prompts` wizard (or non-interactive with `--yes`). Detects stack, copies selected skills into target agent directories, generates/merges `AGENTS.md` & `CLAUDE.md`, and optionally applies security guardrails. `--dry-run` prints planned file diff without writing. | `0` Success, `1` Error, `2` User cancelled |
-| **`add`** | `npx @alfifauzan/specflow add <skill-name> [--force]` | Installs or updates a single skill from the bundled catalog into all configured agent directories in the current repo. Prompts before overwriting modified local skills unless `--force` is passed. | `0` Success, `1` Unknown skill or IO error |
-| **`list`** | `npx @alfifauzan/specflow list [--installed] [--json]` | Prints a formatted table of all 8 canonical skills showing name, installed status, native triggers (`/`, `$`, `@`), output file, and special flags (`context: fork`, `manual-only`). | `0` Success |
-| **`doctor`** | `npx @alfifauzan/specflow doctor [--strict] [--json]` | Audits the workspace and reports PASS/WARN/FAIL for 8 checks: (1) valid YAML frontmatter, (2) negative triggers present, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock, (8) `docs/specflow/` unresolved placeholder & anti-slop quality scan. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
+| **`init`** | `npx @alfifauzan/specflow init [--yes] [--agents <list>] [--no-guardrails] [--dry-run]` | Interactive `@clack/prompts` wizard (or non-interactive `--yes`). Detects stack, installs skills into selected agent directories, safely merges `AGENTS.md` & `CLAUDE.md`, and configures opt-in security guardrails. | `0` Success, `1` Error, `2` User cancelled |
+| **`add`** | `npx @alfifauzan/specflow add <skill-name> [--force]` | Installs or updates a single allowlisted skill from the bundled catalog into configured agent directories without overwriting modified local files unless `--force` is set. | `0` Success, `1` Unknown skill or IO error |
+| **`list`** | `npx @alfifauzan/specflow list [--installed] [--json]` | Prints all 8 canonical skills with installation status, native triggers (`/`, `$`, `@`), output artifact, and special flags. | `0` Success |
+| **`doctor`** | `npx @alfifauzan/specflow doctor [--strict] [--json]` | Runs 8 deterministic checks: (1) valid YAML frontmatter, (2) negative triggers, (3) `< 500` line limit, (4) `CLAUDE.md` imports `@AGENTS.md`, (5) `.claude/settings.json` secret deny rules, (6) `.codex/config.toml` sandbox mode, (7) `ship-release` manual lock, (8) `docs/specflow/` unresolved placeholder and anti-slop quality scan. | `0` All pass, `1` Any FAIL (or WARN under `--strict`) |
 
-### 3.2 Safe Config Merging Rules (Non-Destructive Guarantee)
+### 3.2 Planned CLI Expansion (`v0.2.0` & `v0.3.0` Locked Scope)
 
-1. **`AGENTS.md`**: If absent, create with SpecFlow workflow rules. If present and missing the `<!-- specflow:start -->` marker, append the SpecFlow section cleanly at the end without touching existing lines. If marker exists, replace only the block between `<!-- specflow:start -->` and `<!-- specflow:end -->`.
-2. **`CLAUDE.md`**: If absent, create containing `@AGENTS.md` plus a concise Claude Code pointer. If present and does not reference `@AGENTS.md`, prepend `@AGENTS.md` after user confirmation (or `--yes`).
-3. **`.claude/settings.json`**: Parse existing JSON; deep-merge only missing `permissions.deny` entries (`Read(.env)`, `Read(.env.*)`, `Read(**/*.pem)`, `Read(**/*.key)`). Never delete existing user permissions or hooks.
-4. **`.codex/config.toml`**: If absent, create with `sandbox_mode = "workspace-write"`. If present and `sandbox_mode` is already defined, preserve the user's setting and print an info notice.
+| Milestone | Command | Synopsis | Specification & Safety Constraints |
+| :--- | :--- | :--- | :--- |
+| **`v0.2.0`** | **`status`** | `npx @alfifauzan/specflow status [--json]` | Inspects `docs/specflow/` offline and prints stage-by-stage completion (`01`–`08`), parsed Finish Gate (`GATE: PASS` / `GATE: OPEN` / `MISSING`), remaining unchecked tasks in `04-tasks.md`, and the exact next skill command to run. |
+| **`v0.2.0`** | **`override`** | `npx @alfifauzan/specflow override <stack> [--list] [--dry-run] [--force]` | Copies validated bundled stack override presets (`nextjs-app-router`, `laravel-inertia`, `flutter`, `go-rest-api`, etc.) into `.specflow/overrides/` using strict `^[a-z0-9-]+$` + bundled allowlist checks. Never overwrites existing user overrides unless `--force` is passed. `detector.ts` suggests matching presets during `init`. |
+| **`v0.3.0`** | **`diff`** | `npx @alfifauzan/specflow diff [--json]` | Compares installed skills (`.claude/skills/`, `.agents/skills/`) against bundled canonical skills and classifies each as `CURRENT`, `OUTDATED`, `MISSING`, or `MODIFIED`. |
+| **`v0.3.0`** | **`update`** | `npx @alfifauzan/specflow update [--dry-run] [--force]` | Safely upgrades `OUTDATED` installed skills (plus `references/`) from the bundled catalog while preserving `MODIFIED` local skills unless `--force` is passed and leaving `.specflow/overrides/` untouched. |
+| **`v0.3.0`** | **`doctor` (Checks 9–10)** | `npx @alfifauzan/specflow doctor [--strict] [--json]` | Adds Check 9 (validates `.specflow/overrides/*.md` filenames against valid skill IDs and scans for unresolved placeholders or unsafe secret-read directives) and Check 10 (verifies required `references/` files exist for installed skills). |
+
+### 3.3 Safe Config Merging Rules (Non-Destructive Guarantee)
+
+1. **`AGENTS.md`**: Create if absent; if present without sentinels, append cleanly; if `<!-- specflow:start -->` / `<!-- specflow:end -->` exist, replace only the bounded block.
+2. **`CLAUDE.md`**: Create importing `@AGENTS.md`; if present without `@AGENTS.md`, prepend cleanly without deleting custom sections.
+3. **`.claude/settings.json`**: Strict `JSON.parse`; union-merge missing `permissions.deny` rules (`Read(.env)`, `Read(.env.*)`, `Read(**/*.pem)`, `Read(**/*.key)`). On malformed JSON, preserve the file untouched and emit `.claude/settings.specflow-suggested.json`.
+4. **`.codex/config.toml`**: Create with `sandbox_mode = "workspace-write"` if absent; preserve existing top-level `sandbox_mode` values.
 
 ---
 
-## 4. Functional Requirements — Web Showcase (`apps/web`)
+## 4. Functional Requirements — Web Showcase & Docs (`apps/web`)
 
-The static web showcase uses lightweight client-side hash routing (zero external router libraries) split into two focused views:
+The static web showcase uses lightweight client-side hash routing (zero external router libraries):
 
 1. **Minimal Visual Landing Page (`#/`):**
-   * **Hero & Brand Strip:** Displays the seamless SpecFlow mascot (`public/logo.png` with `mix-blend-multiply`, zero border box), crisp 3-second headline, one-click `npx @alfifauzan/specflow init` copy button, `Read Docs` (`#/docs`) CTA, and authentic inline SVG brand logos (Claude, OpenAI Codex, Cursor, Antigravity, npm, Cloudflare). Zero uppercase eyebrow clutter.
-   * **Interactive 3D Spec Machine (Three.js):** Floating matte white hardware console on `#F6F7F8` studio stage with mouse-tilt parallax, pulsing LED, live `CanvasTexture` OLED screen, 4 clickable 3D agent keys (`CLAUDE`, `CODEX`, `CURSOR`, `AGY`, mapped to keyboard `1–4` with authentic brand SVG buttons), rotatable 3D coral dial (`Space` shortcut), and repluggable 3D `TubeGeometry` patch cable switching between `SPEC PIPELINE`, `FORKED AUDIT`, and `MANUAL RELEASE`.
-   * **Light-Mode 4-Step Animated Workflow (`WorkflowFlow.tsx`):** Clean `#FFFFFF` + `#F6F7F8` interactive timeline (`01 Discover` → `02 Specify` → `03 Build` → `04 Verify & Ship`) with `grid-cols-2 sm:flex` adapter & auto-play controls, animated progress bar, dashed SVG signal flow, concise 3-bullet summary, and one-click command copy.
-   * **Bento Grid & 8 Skill Cards:** Hover-pausable two-row marquee, safe-by-default (`ON` / `READY`, toggleable to `BLOCKED`) Guardrails card, Single Source of Truth card, 8 clickable skill cards with complete 1-line summaries, subtle inline metadata, authentic brand SVG marks, flat `SKILL.md` Inspector Modal, and compact FAQ linking to `#/docs`.
-2. **Dedicated Documentation Guide (`#/docs` — `DocsPage.tsx`):**
-   * Sticky left sidebar on desktop and horizontal scrollable jump bar on mobile (`375px` / `820px`).
-   * Covers Quickstart, 8-Skill Pipeline Deep Dive, Cross-Agent Usage (`/`, `$`, `@`), Safety & Non-Destructive Merge Guarantees, `.specflow/overrides/` customization, `specflow doctor --strict` CI integration, and full FAQ, with 1-click Copy buttons on every code block.
+   * **Hero & Brand Strip:** Seamless `public/logo.png` (`mix-blend-multiply`, zero border box), crisp headline, one-click `npx @alfifauzan/specflow init` copy bar, `Read Docs` (`#/docs/quickstart`) CTA, and authentic inline brand SVGs (Claude, OpenAI Codex, Cursor, Antigravity, npm, Cloudflare).
+   * **Interactive 3D Patch Console (`SpecMachine3D.tsx`):** High-resolution Three.js matte hardware console on `#F6F7F8` stage (`ACESFilmicToneMapping`, `SRGBColorSpace`, 3-point lighting, `2048x1024` OLED texture), 4 clickable 3D keys (`1–4`: `CLAUDE`, `CODEX`, `CURSOR`, `AGY`), rotatable soft coral dial (`Space`) with dedicated non-overlapping deck gutter, and repluggable `TubeGeometry` patch cable.
+   * **Animated 4-Stage Workflow (`WorkflowFlow.tsx`):** Responsive 3-card pipeline (horizontal on desktop, full-width vertical stack on mobile) with animated SVG flow beams, 4-agent switcher, auto-play/pause toggle, and one-click command copy.
+   * **Safety Guardrails, 8 Skill Cards & FAQ:** Tactile `role="switch"` guardrail toggles defaulted to `ON` (`READY`), Stripe/Linear-style 4-row architecture card, 8 skill cards opening a human-readable Skill Overview Modal (with optional `View raw SKILL.md` toggle and planned `v0.3.0` `References` tab), and a collapsible FAQ accordion living exclusively on `#/`.
+2. **Multi-Page Technical Documentation (`#/docs/<slug>` — `DocsPage.tsx`):**
+   * 6 hash-routed pages (`quickstart`, `skills`, `agents`, `safety`, `overrides`, `doctor` — expandable cleanly for `v0.2.0`/`v0.3.0` CLI commands).
+   * Left sticky sidebar on desktop (`overflow-x-clip` root), sticky sub-header + right-side slide-over Menu drawer on mobile (`375px–390px`), minimal `← Prev` / `Next →` text links, and 1-click Copy on every code block.
 
 ---
 
 ## 5. Non-Functional Requirements
 
 * **Performance:** CLI cold start `< 300ms` (excluding npm download); Web bundle `< 250KB` gzipped (excluding lazy-loaded Three.js); 60fps 3D render with `devicePixelRatio` capped at `2` and `prefers-reduced-motion` respected.
-* **Accessibility:** WCAG 2.1 AA contrast (`>= 4.5:1` body text, `>= 3:1` UI components), full keyboard navigation on 3D keys (`1–4`, `Space`), modal `Escape` close, and `aria-pressed` states on hardware switches.
-* **Security:** Zero runtime network requests in CLI; zero `eval()` or unsafe HTML injection in Web; strict dependency minimalism (`commander`, `@clack/prompts`, `picocolors`).
-* **Visual Discipline:** 100% solid flat colors (Pure White `#FFFFFF` canvas, Cool Studio Gray `#F6F7F8` stage, Crisp Hairline `#E5E7EB`, Deep Ink `#181C20`, Muted `#5A626A`, Sage Teal `#2A8C6A`, Soft Coral `#E86A4A`), zero CSS gradients, zero rounded pill badges, zero eyebrow spam, `1.5px` monochrome Lucide icons, authentic brand SVGs.
+* **Accessibility:** WCAG 2.1 AA contrast (`>= 4.5:1` body text, `>= 3:1` UI components), full keyboard navigation on 3D keys (`1–4`, `Space`), modal `Escape` close, and `aria-checked` / `aria-expanded` interactive states.
+* **Security:** Zero runtime network requests and zero telemetry in CLI; strict `^[a-z0-9-]+$` allowlist validation on every user-supplied skill or preset ID; zero `eval()` or unsafe HTML injection in Web; static `_headers` security policy; minimal 3-package CLI dependency tree (`commander`, `@clack/prompts`, `picocolors`).
+* **Visual Discipline:** 100% solid flat colors (`#FFFFFF`, `#F6F7F8`, `#E5E7EB`, `#181C20`, `#5A626A`, `#2A8C6A`, `#E86A4A`), zero CSS gradients, zero rounded pill badges, zero eyebrow spam, `1.5px` monochrome Lucide icons, authentic brand SVGs.

@@ -11,7 +11,7 @@
 2. **ZERO Rounded Pill Badges & ZERO Eyebrow Spam:** No decorative `rounded-full` status pills, marketing tags, or stacked uppercase eyebrow lines above every section heading. Use clean typographic hierarchy and subtle inline metadata instead.
 3. **Anti-AI-Slop Discipline:** No neon purple/cyan glow, no glassmorphism blur, no floating 3D blobs, no filler 3-card feature trios. Every visual element serves a tactile hardware or engineering purpose.
 4. **Authentic Brand Marks Only:** Render authentic inline SVGs for Claude, OpenAI Codex, Cursor, Antigravity, GitHub, npm, and Cloudflare—never placeholder icons.
-5. **Mobile-First Precision (`375px` / `390px` / `820px` / `1440px`):** Zero horizontal overflow (`overflow-x-hidden`), comfortable touch targets (`min-h-[44px]`), uniform single-line button rhythm (`whitespace-nowrap`), and wrapped code blocks (`whitespace-pre-wrap break-words`).
+5. **Mobile-First Precision (`375px` / `390px` / `820px` / `1440px`):** Zero horizontal overflow (`overflow-x-clip` so sticky sidebars remain pinned), comfortable touch targets (`min-h-[44px]`), uniform single-line button rhythm (`whitespace-nowrap`), and wrapped code blocks (`whitespace-pre-wrap break-words`).
 
 ---
 
@@ -64,6 +64,7 @@
   * Hero focal mascot: `96x96` (`h-24 w-24 object-contain mix-blend-multiply` with subtle 4s idle float)
   * Footer mark: `56x56` (`h-14 w-14 object-contain mix-blend-multiply`)
   * Favicon & Apple Touch Icon: `public/favicon.png` (`128x128`).
+  * Social / Open Graph Preview: `public/og-preview.png` (`1200x630`, clean Hero-only desktop capture with zero scrollbars).
 
 ### 5.2 Authentic Inline Brand SVG Catalog (`apps/web/src/components/BrandLogos.tsx`)
 
@@ -100,4 +101,4 @@
 
 * **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row Stripe/Linear architecture list and dark `#181C20` `npx @alfifauzan/specflow doctor --strict` command bar.
 * **Collapsible FAQ Accordion (`FaqSection.tsx`):** Clean `#FFFFFF` accordion living exclusively on `#/` with `1px solid #E5E7EB` dividers and rotating `ChevronDown` indicators (`180deg`).
-* **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 skill cards opens a human-readable overview modal (plain-English 2–3 sentence explanation, Input, Locked Output, Key Hard Gate, and 1-click Copy invocation triggers) with an optional secondary `View raw SKILL.md` toggle in the modal footer.
+* **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 skill cards opens a human-readable overview modal (plain-English 2–3 sentence explanation, Input, Locked Output, Key Hard Gate, and 1-click Copy invocation triggers) with an optional secondary `View raw SKILL.md` toggle in the modal footer (plus a flat `References` viewer tab planned for `v0.3.0` backed by `skills.json`).
