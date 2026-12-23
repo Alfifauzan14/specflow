@@ -98,7 +98,7 @@ Cursor / Universal: @deep-discover
 ### Overrides & Golden Reference Outputs
 
 - **Repository Overrides (`.specflow/overrides/`):** Create optional `.specflow/overrides/<skill-name>.md` files to tune Purpose Gates per repository without forking canonical skills or weakening Hard Gates. Browse ready-to-copy stack presets in [`examples/overrides/`](https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md) (Next.js App Router, Laravel + Blade/Inertia, Flutter, Go REST API).
-- **Golden Reference Outputs ([`examples/reference-output/`](https://github.com/alfifauzan14/specflow/tree/main/examples/reference-output)):** Inspect real end-to-end SpecFlow artifacts ([`01-discovery.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/01-discovery.md) and [`07-security-report.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/07-security-report.md)) ending in deterministic `GATE: PASS` finish gates.
+- **Golden Reference Outputs ([`examples/reference-output/`](https://github.com/alfifauzan14/specflow/tree/main/examples/reference-output)):** Inspect real end-to-end `invoice-ledger` SpecFlow artifacts ([`01-discovery.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/01-discovery.md), [`05-db-schema.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/05-db-schema.md), [`07-security-report.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/07-security-report.md), and [`08-qa-checklist.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/08-qa-checklist.md)) ending in deterministic `GATE: PASS` finish gates.
 
 ---
 
