@@ -1,68 +1,14 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Copy, Menu, Terminal, X } from 'lucide-react';
 import rawSkillsData from '../data/skills.json';
+import { DOC_PAGES, STACK_PRESET_LINKS, isValidDocSlug, type DocSlug } from '../data/docs';
 import type { SkillRecord } from '../types/skill';
 import { AntigravityLogo, ClaudeLogo, CodexLogo, CursorLogo } from '../components/BrandLogos';
+import { Reveal } from '../components/Reveal';
+
+export { isValidDocSlug, type DocSlug };
 
 const SKILLS: readonly SkillRecord[] = rawSkillsData as SkillRecord[];
-
-export type DocSlug =
-  | 'quickstart'
-  | 'skills'
-  | 'agents'
-  | 'safety'
-  | 'overrides'
-  | 'doctor';
-
-export interface DocPageMeta {
-  slug: DocSlug;
-  title: string;
-  shortTitle: string;
-  summary: string;
-}
-
-export const DOC_PAGES: readonly DocPageMeta[] = [
-  {
-    slug: 'quickstart',
-    title: 'Quickstart & Installation',
-    shortTitle: 'Quickstart',
-    summary: 'Initialize SpecFlow in any git repository in under 20 seconds with zero global installs.',
-  },
-  {
-    slug: 'skills',
-    title: '8-Skill Pipeline Deep Dive',
-    shortTitle: '8-Skill Pipeline',
-    summary: 'Explore every canonical stage, input/output contract, Hard Gate, and finish gate.',
-  },
-  {
-    slug: 'agents',
-    title: 'Cross-Agent Usage',
-    shortTitle: 'Cross-Agent Usage',
-    summary: 'Invoke identical canonical skills across Claude Code (/), Codex CLI ($), Cursor, and Antigravity (@).',
-  },
-  {
-    slug: 'safety',
-    title: 'Safety & Non-Destructive Merging',
-    shortTitle: 'Safety & Merging',
-    summary: 'How sentinel blocks, JSON union merges, malformed-config fallbacks, and traversal whitelists protect your repo.',
-  },
-  {
-    slug: 'overrides',
-    title: 'Project Overrides (.specflow/overrides/)',
-    shortTitle: 'Overrides',
-    summary: 'Tune Purpose Gates per repository without forking canonical skills or relaxing Hard Gates.',
-  },
-  {
-    slug: 'doctor',
-    title: 'CLI Doctor & CI Integration',
-    shortTitle: 'Doctor & CI',
-    summary: 'Run all 8 deterministic SpecFlow audits locally and in GitHub Actions with --strict.',
-  },
-] as const;
-
-export function isValidDocSlug(candidate: string): candidate is DocSlug {
-  return DOC_PAGES.some((page) => page.slug === candidate);
-}
 
 interface CopyBlockProps {
   title: string;
@@ -180,40 +126,39 @@ function SkillsContent() {
       </p>
 
       <div className="space-y-3">
-        {SKILLS.map((skill) => (
-          <div
-            key={skill.name}
-            className="w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
-                <span className="font-bold text-[#2A8C6A]">{skill.stage}</span>
-                <span className="font-semibold text-[#181C20]">{skill.name}</span>
-                {skill.context === 'fork' && (
-                  <span className="text-xs font-medium text-[#E86A4A]">context: fork</span>
-                )}
-                {skill.disableModelInvocation && (
-                  <span className="text-xs font-medium text-[#E86A4A]">
-                    disable-model-invocation: true
-                  </span>
-                )}
+        {SKILLS.map((skill, idx) => (
+          <Reveal key={skill.name} delayMs={Math.min(idx * 55, 330)}>
+            <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 hover:border-[#2A8C6A] sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
+                  <span className="font-bold text-[#2A8C6A]">{skill.stage}</span>
+                  <span className="font-semibold text-[#181C20]">{skill.name}</span>
+                  {skill.context === 'fork' && (
+                    <span className="text-xs font-medium text-[#E86A4A]">context: fork</span>
+                  )}
+                  {skill.disableModelInvocation && (
+                    <span className="text-xs font-medium text-[#E86A4A]">
+                      disable-model-invocation: true
+                    </span>
+                  )}
+                </div>
+                <span className="font-mono text-xs text-[#5A626A]">
+                  {skill.references.length > 0
+                    ? `${skill.references.length} ${skill.references.length === 1 ? 'reference' : 'references'}`
+                    : 'standalone'}
+                </span>
               </div>
-              <span className="font-mono text-xs text-[#5A626A]">
-                {skill.references.length > 0
-                  ? `${skill.references.length} ${skill.references.length === 1 ? 'reference' : 'references'}`
-                  : 'standalone'}
-              </span>
+              <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">{skill.description}</p>
+              <div className="mt-3 flex flex-col gap-1 font-mono text-xs text-[#5A626A] sm:flex-row sm:flex-wrap sm:gap-x-6">
+                <span className="break-words">
+                  IN: <span className="text-[#181C20]">{skill.primaryInput}</span>
+                </span>
+                <span className="break-words">
+                  OUT: <span className="text-[#181C20]">{skill.outputArtifact}</span>
+                </span>
+              </div>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">{skill.description}</p>
-            <div className="mt-3 flex flex-col gap-1 font-mono text-xs text-[#5A626A] sm:flex-row sm:flex-wrap sm:gap-x-6">
-              <span className="break-words">
-                IN: <span className="text-[#181C20]">{skill.primaryInput}</span>
-              </span>
-              <span className="break-words">
-                OUT: <span className="text-[#181C20]">{skill.outputArtifact}</span>
-              </span>
-            </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </div>
@@ -230,59 +175,67 @@ function AgentsContent() {
       </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-        <div className="w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
-            <ClaudeLogo className="h-4 w-4 shrink-0" />
-            <span>Claude Code</span>
+        <Reveal delayMs={0} className="flex">
+          <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 hover:border-[#181C20] sm:p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
+              <ClaudeLogo className="h-4 w-4 shrink-0" />
+              <span>Claude Code</span>
+            </div>
+            <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">/deep-discover</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
+              Installs skills to <code className="font-mono text-[#181C20]">.claude/skills/</code>,
+              wires <code className="font-mono text-[#181C20]">CLAUDE.md</code> to import{' '}
+              <code className="font-mono text-[#181C20]">@AGENTS.md</code>, and adds secret read deny
+              rules in <code className="font-mono text-[#181C20]">.claude/settings.json</code>.
+            </p>
           </div>
-          <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">/deep-discover</p>
-          <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-            Installs skills to <code className="font-mono text-[#181C20]">.claude/skills/</code>,
-            wires <code className="font-mono text-[#181C20]">CLAUDE.md</code> to import{' '}
-            <code className="font-mono text-[#181C20]">@AGENTS.md</code>, and adds secret read deny
-            rules in <code className="font-mono text-[#181C20]">.claude/settings.json</code>.
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
-            <CodexLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
-            <span>OpenAI Codex CLI</span>
+        <Reveal delayMs={70} className="flex">
+          <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 hover:border-[#181C20] sm:p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
+              <CodexLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+              <span>OpenAI Codex CLI</span>
+            </div>
+            <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">$deep-discover</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
+              Installs skills to <code className="font-mono text-[#181C20]">.agents/skills/</code>,
+              merges root <code className="font-mono text-[#181C20]">AGENTS.md</code>, and configures{' '}
+              <code className="font-mono text-[#181C20]">sandbox_mode = &quot;workspace-write&quot;</code>{' '}
+              in <code className="font-mono text-[#181C20]">.codex/config.toml</code>.
+            </p>
           </div>
-          <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">$deep-discover</p>
-          <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-            Installs skills to <code className="font-mono text-[#181C20]">.agents/skills/</code>,
-            merges root <code className="font-mono text-[#181C20]">AGENTS.md</code>, and configures{' '}
-            <code className="font-mono text-[#181C20]">sandbox_mode = &quot;workspace-write&quot;</code>{' '}
-            in <code className="font-mono text-[#181C20]">.codex/config.toml</code>.
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
-            <CursorLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
-            <span>Cursor &amp; Windsurf</span>
+        <Reveal delayMs={140} className="flex">
+          <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 hover:border-[#181C20] sm:p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
+              <CursorLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+              <span>Cursor &amp; Windsurf</span>
+            </div>
+            <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
+              Reads root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
+              <code className="font-mono text-[#181C20]">.agents/skills/</code> natively with zero
+              duplicated rule files.
+            </p>
           </div>
-          <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
-          <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-            Reads root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
-            <code className="font-mono text-[#181C20]">.agents/skills/</code> natively with zero
-            duplicated rule files.
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
-            <AntigravityLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
-            <span>Google Antigravity</span>
+        <Reveal delayMs={210} className="flex">
+          <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 hover:border-[#181C20] sm:p-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
+              <AntigravityLogo className="h-4 w-4 shrink-0 text-[#181C20]" />
+              <span>Google Antigravity</span>
+            </div>
+            <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
+              Discovers root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
+              <code className="font-mono text-[#181C20]">.agents/skills/</code> automatically across
+              agentic workflows.
+            </p>
           </div>
-          <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
-          <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-            Discovers root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
-            <code className="font-mono text-[#181C20]">.agents/skills/</code> automatically across
-            agentic workflows.
-          </p>
-        </div>
+        </Reveal>
       </div>
 
       <CopyBlock
@@ -413,34 +366,13 @@ function OverridesContent() {
           stack-specific conventions without weakening Hard Gates:
         </p>
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {[
-            {
-              name: 'Next.js App Router',
-              files: 'ui-system.md · build-slice.md',
-              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/nextjs-app-router',
-            },
-            {
-              name: 'Laravel + Blade/Inertia',
-              files: 'db-schema.md · build-slice.md',
-              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/laravel-inertia',
-            },
-            {
-              name: 'Flutter',
-              files: 'ui-system.md · verify-qa.md',
-              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/flutter',
-            },
-            {
-              name: 'Go REST API',
-              files: 'db-schema.md · build-slice.md',
-              href: 'https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/go-rest-api',
-            },
-          ].map((preset) => (
+          {STACK_PRESET_LINKS.map((preset) => (
             <a
               key={preset.name}
               href={preset.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-[#F6F7F8] px-3.5 py-2.5 transition-colors hover:border-[#2A8C6A] hover:bg-[#FFFFFF]"
+              className="surface-card flex items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-[#F6F7F8] px-3.5 py-2.5 transition-colors hover:border-[#2A8C6A] hover:bg-[#FFFFFF]"
             >
               <div className="min-w-0">
                 <p className="truncate text-xs font-semibold text-[#181C20]">{preset.name}</p>
@@ -702,12 +634,16 @@ export function DocsPage({ slug, onNavigate }: DocsPageProps) {
         {/* Single Active Documentation Page */}
         <article key={slug} className="step-fade-in min-w-0 flex-1">
           <header className="mb-8 border-b border-[#E5E7EB] pb-6">
-            <h1 className="text-3xl font-bold tracking-tight text-[#181C20] sm:text-4xl">
-              {currentPage.title}
-            </h1>
-            <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-[#5A626A]">
-              {currentPage.summary}
-            </p>
+            <Reveal key={`${slug}-title`} variant="masked-heading" immediate>
+              <h1 className="text-3xl font-bold tracking-tight text-[#181C20] sm:text-4xl">
+                {currentPage.title}
+              </h1>
+            </Reveal>
+            <Reveal key={`${slug}-summary`} immediate delayMs={60}>
+              <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-[#5A626A]">
+                {currentPage.summary}
+              </p>
+            </Reveal>
           </header>
 
           {renderPageContent()}

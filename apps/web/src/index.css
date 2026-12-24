@@ -42,14 +42,74 @@
 
 .tactile-btn {
   transition:
-    transform 120ms ease,
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;
 }
 
+.tactile-btn:hover {
+  transform: translateY(-1px);
+}
+
 .tactile-btn:active {
   transform: translateY(1px) scale(0.985);
+}
+
+.surface-card {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Scroll reveal primitives (GPU transform + opacity only) */
+.reveal-masked-inner {
+  transform: translateY(100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 400ms ease;
+}
+
+.reveal-masked-inner.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.reveal-fade-up {
+  transform: translateY(12px);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 440ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 360ms ease;
+}
+
+.reveal-fade-up.is-visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Dynamic CLI command readout text-swap */
+@keyframes cmdSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cmd-swap {
+  display: inline-block;
+  animation: cmdSwap 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes mascotFloat {
@@ -66,46 +126,73 @@
   animation: mascotFloat 4s ease-in-out infinite;
 }
 
-@keyframes beamSlideX {
+/* Flowing dashed SVG connectors + subtle signal dot */
+@keyframes dashFlowX {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dash-flow-x {
+  animation: dashFlowX 0.9s linear infinite;
+}
+
+@keyframes dashFlowY {
+  from {
+    stroke-dashoffset: 16;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dash-flow-y {
+  animation: dashFlowY 0.9s linear infinite;
+}
+
+@keyframes signalDotX {
   0% {
-    transform: translateX(-18px);
+    transform: translateX(4px);
     opacity: 0;
   }
-  18% {
+  15% {
     opacity: 1;
   }
-  82% {
+  85% {
     opacity: 1;
   }
   100% {
-    transform: translateX(58px);
+    transform: translateX(42px);
     opacity: 0;
   }
 }
 
-.flow-beam-x {
-  animation: beamSlideX 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.signal-dot-x {
+  animation: signalDotX 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-@keyframes beamSlideY {
+@keyframes signalDotY {
   0% {
-    transform: translateY(-14px);
+    transform: translateY(3px);
     opacity: 0;
   }
-  18% {
+  15% {
     opacity: 1;
   }
-  82% {
+  85% {
     opacity: 1;
   }
   100% {
-    transform: translateY(42px);
+    transform: translateY(23px);
     opacity: 0;
   }
 }
 
-.flow-beam-y {
-  animation: beamSlideY 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.signal-dot-y {
+  animation: signalDotY 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes statusPulse {
@@ -136,7 +223,7 @@
 }
 
 .step-fade-in {
-  animation: stepFadeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: stepFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes marqueeLeft {
@@ -179,9 +266,25 @@
     scroll-behavior: auto;
   }
 
+  .reveal-masked-inner,
+  .reveal-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tactile-btn:hover,
+  .tactile-btn:active,
+  .surface-card:hover {
+    transform: none !important;
+  }
+
+  .cmd-swap,
   .mascot-float,
-  .flow-beam-x,
-  .flow-beam-y,
+  .dash-flow-x,
+  .dash-flow-y,
+  .signal-dot-x,
+  .signal-dot-y,
   .status-dot-pulse,
   .step-fade-in,
   .marquee-track-left,

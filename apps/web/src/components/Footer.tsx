@@ -1,20 +1,13 @@
+import { FOOTER_LINKS } from '../data/landing';
+
 interface FooterProps {
   onNavigate: (hash: string) => void;
 }
-
-const FOOTER_LINKS = [
-  { label: 'Docs', href: '#/docs/quickstart', external: false },
-  { label: 'GitHub', href: 'https://github.com/alfifauzan14/specflow', external: true },
-  { label: 'npm', href: 'https://www.npmjs.com/package/@alfifauzan/specflow', external: true },
-  { label: 'Security', href: 'https://github.com/alfifauzan14/specflow/blob/main/SECURITY.md', external: true },
-  { label: 'License', href: 'https://github.com/alfifauzan14/specflow/blob/main/LICENSE', external: true },
-] as const;
 
 export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer className="bg-[#FFFFFF]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        {/* Top Row: Mascot + 1-line Tagline left, Horizontal OSS Links right */}
         <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-3.5">
             <img
@@ -64,7 +57,6 @@ export function Footer({ onNavigate }: FooterProps) {
           </nav>
         </div>
 
-        {/* Bottom Hairline Divider — 3 crisp centered single lines on mobile, clean left/right row on desktop */}
         <div className="mt-8 flex flex-col items-center gap-1 border-t border-[#E5E7EB] pt-6 text-center text-xs leading-relaxed text-[#5A626A] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
           <p className="whitespace-nowrap">MIT License · © 2026 Alfi Fauzan (@alfifauzan14)</p>
           <p className="flex flex-col items-center gap-1 sm:block">

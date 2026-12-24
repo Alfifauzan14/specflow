@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BookOpen } from 'lucide-react';
 import { GitHubLogo } from './BrandLogos';
 
@@ -9,8 +10,48 @@ interface NavbarProps {
 }
 
 export function Navbar({ route, onNavigate }: NavbarProps) {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const next = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      setScrollProgress(next);
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
+  }, [route]);
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-[#FFFFFF]">
+      {/* Subtle 2px Sage Teal scroll-progress hairline pinned at top edge */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-transparent" aria-hidden="true">
+        <div
+          className="h-full w-full origin-left bg-[#2A8C6A] will-change-transform"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a
           href="#/"
