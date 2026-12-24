@@ -27,38 +27,38 @@ function FlowConnector({ accent }: { accent: string }) {
   return (
     <>
       {/* Desktop horizontal flowing dashed SVG connector + moving signal dot */}
-      <div className="hidden w-12 shrink-0 items-center justify-center self-center md:flex" aria-hidden="true">
-        <svg viewBox="0 0 56 24" className="h-6 w-12 overflow-visible">
+      <div className="hidden w-14 shrink-0 items-center justify-center self-center md:flex" aria-hidden="true">
+        <svg viewBox="0 0 64 24" className="h-6 w-14 overflow-visible">
           <line
-            x1="2"
+            x1="4"
             y1="12"
-            x2="45"
+            x2="48"
             y2="12"
             stroke="#C9D0D8"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             className="dash-flow-x"
           />
-          <circle cx="0" cy="12" r="3.2" fill={accent} className="signal-dot-x" />
-          <polygon points="54,12 45,7.5 45,16.5" fill={accent} />
+          <circle cx="0" cy="12" r="2.8" fill={accent} className="signal-dot-x" />
+          <polygon points="58,12 49,7.5 49,16.5" fill={accent} />
         </svg>
       </div>
 
       {/* Mobile vertical downward flowing dashed SVG connector + moving signal dot */}
-      <div className="flex h-8 w-full items-center justify-center md:hidden" aria-hidden="true">
-        <svg viewBox="0 0 24 36" className="h-8 w-6 overflow-visible">
+      <div className="flex h-9 w-full items-center justify-center md:hidden" aria-hidden="true">
+        <svg viewBox="0 0 24 36" className="h-9 w-6 overflow-visible">
           <line
             x1="12"
-            y1="2"
+            y1="3"
             x2="12"
-            y2="25"
+            y2="24"
             stroke="#C9D0D8"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             className="dash-flow-y"
           />
-          <circle cx="12" cy="0" r="3" fill={accent} className="signal-dot-y" />
-          <polygon points="12,34 7.5,25 16.5,25" fill={accent} />
+          <circle cx="12" cy="0" r="2.6" fill={accent} className="signal-dot-y" />
+          <polygon points="12,33 7.5,24 16.5,24" fill={accent} />
         </svg>
       </div>
     </>
@@ -248,14 +248,14 @@ export function WorkflowFlow() {
                 className="step-fade-in flex flex-col items-stretch gap-1 md:flex-row md:items-stretch md:gap-0"
               >
                 {/* Node 1: Input */}
-                <div className="surface-card flex min-w-0 w-full flex-1 flex-col justify-between overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-5 hover:border-[#181C20]">
+                <div className="surface-card flex min-w-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-[#D1D5DB] bg-[#FFFFFF] p-5 hover:border-[#181C20]">
                   <div>
                     <p className="font-mono text-[11px] font-medium text-[#5A626A]">Input</p>
                     <p className="mt-1 text-base font-semibold text-[#181C20]">
                       {currentStep.inputTitle}
                     </p>
                   </div>
-                  <div className="mt-4 space-y-1.5">
+                  <div className="mt-4 space-y-2">
                     {currentStep.inputFiles.map((file) => (
                       <div
                         key={file}
@@ -310,7 +310,7 @@ export function WorkflowFlow() {
                 <FlowConnector accent={currentStep.accent} />
 
                 {/* Node 3: Locked Output Artifact */}
-                <div className="surface-card flex min-w-0 w-full flex-1 flex-col justify-between overflow-hidden rounded-xl border border-[#181C20] bg-[#FFFFFF] p-5">
+                <div className="surface-card flex min-w-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-[#181C20] bg-[#FFFFFF] p-5">
                   <div>
                     <p className="font-mono text-[11px] font-semibold text-[#2A8C6A]">
                       Locked Artifact
@@ -319,7 +319,7 @@ export function WorkflowFlow() {
                       {currentStep.outputTitle}
                     </p>
                   </div>
-                  <div className="mt-4 space-y-1.5">
+                  <div className="mt-4 space-y-2">
                     {currentStep.outputFiles.map((file) => (
                       <div
                         key={file}

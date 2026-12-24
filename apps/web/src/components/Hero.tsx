@@ -43,7 +43,7 @@ export function Hero({ onOpenDocs }: HeroProps) {
           </Reveal>
 
           <Reveal variant="masked-heading" immediate delayMs={40}>
-            <h1 className="text-4xl font-bold tracking-[-0.025em] text-[#181C20] sm:text-6xl sm:leading-[1.06]">
+            <h1 className="text-4xl font-bold tracking-[-0.025em] text-[#181C20] sm:text-6xl sm:leading-[1.12]">
               Lock the spec before the agent writes code.
             </h1>
           </Reveal>

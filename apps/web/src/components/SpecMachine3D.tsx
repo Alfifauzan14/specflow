@@ -439,8 +439,8 @@ export default function SpecMachine3D() {
     scene.background = new THREE.Color('#F6F7F8');
 
     const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.1, 100);
-    camera.position.set(0, 4.1, 5.95);
-    camera.lookAt(0, 0.04, 0);
+    camera.position.set(0, 5.55, 4.65);
+    camera.lookAt(0, -0.02, 0.08);
 
     // Studio 3-point lighting with soft directional contact shadows
     const hemiLight = new THREE.HemisphereLight('#FFFFFF', '#DDE3EA', 1.0);
@@ -837,10 +837,10 @@ export default function SpecMachine3D() {
       const width = Math.max(container.clientWidth, 1);
       const height = Math.max(container.clientHeight, 1);
       camera.aspect = width / height;
-      const responsiveZ = width < 480 ? 8.15 : width < 768 ? 6.85 : 5.95;
-      const responsiveY = width < 480 ? 5.1 : width < 768 ? 4.45 : 4.05;
+      const responsiveZ = width < 480 ? 6.1 : width < 768 ? 5.2 : 4.65;
+      const responsiveY = width < 480 ? 7.25 : width < 768 ? 6.2 : 5.55;
       camera.position.set(0, responsiveY, responsiveZ);
-      camera.lookAt(0, 0.04, 0);
+      camera.lookAt(0, -0.02, 0.08);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
     };

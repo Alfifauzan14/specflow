@@ -82,7 +82,7 @@ export function Reveal({
 
   if (variant === 'masked-heading') {
     return (
-      <div ref={ref} className={`overflow-hidden ${className}`}>
+      <div ref={ref} className={`overflow-hidden pb-2 -mb-2 pt-0.5 -mt-0.5 ${className}`}>
         <div
           className={`reveal-masked-inner ${visible ? 'is-visible' : ''}`}
           style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
