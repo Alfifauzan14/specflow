@@ -4,6 +4,7 @@ import { runInit } from './commands/init.js';
 import { runAdd } from './commands/add.js';
 import { runList } from './commands/list.js';
 import { runDoctor } from './commands/doctor.js';
+import { runStatus } from './commands/status.js';
 
 interface RawInitFlags {
   yes?: boolean;
@@ -23,6 +24,10 @@ interface RawListFlags {
 
 interface RawDoctorFlags {
   strict?: boolean;
+  json?: boolean;
+}
+
+interface RawStatusFlags {
   json?: boolean;
 }
 
@@ -85,6 +90,17 @@ export function createProgram(): Command {
     .action(async (flags: RawDoctorFlags) => {
       const code = await runDoctor({
         strict: flags.strict,
+        json: flags.json,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command('status')
+    .description('Inspect docs/specflow/ artifacts, Finish Gates, open tasks, and recommended next command')
+    .option('--json', 'Output structured JSON')
+    .action(async (flags: RawStatusFlags) => {
+      const code = await runStatus({
         json: flags.json,
       });
       process.exitCode = code;
