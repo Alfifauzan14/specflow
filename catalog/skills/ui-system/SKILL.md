@@ -12,7 +12,7 @@ Translate `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into an 
 - **C-1 Intentionality:** Every color token, border, shadow, and motion rule must reflect a coherent material and light direction—never decorative noise.
 - **C-2 Functional Completeness:** Specify all four states (**Default**, **Loading**, **Empty**, **Error**) plus keyboard navigation and reduced-motion fallbacks for every interactive module.
 - **C-3 Content-Driven Composition:** Let real product content dictate layout geometry; reject cookie-cutter SaaS hero/3-card templates.
-- **C-4 Resilience:** Guarantee zero horizontal overflow, clean text wrapping, and graceful fallbacks (e.g., static SVG if WebGL fails) across desktop, tablet, and mobile viewports.
+- **C-4 Resilience:** Guarantee zero horizontal overflow, clean text wrapping, and graceful fallbacks (e.g., non-crashing error state or static fallback when media, hardware devices, or APIs fail) across desktop, tablet, and mobile viewports.
 - **C-5 Evidence Over Claims:** Verify WCAG 2.1 AA+ contrast ratios numerically and pass the responsive self-check across `1440px`, `820px`, and `390px` before locking.
 
 ## Overrides & Progressive Disclosure

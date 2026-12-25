@@ -28,14 +28,14 @@ Select only the **3 to 5 highest-leverage questions per round** relevant to the 
 - **Inbound Webhook Verification:** If receiving third-party webhooks, how are authenticity and replay attacks prevented? *(Default: verify HMAC signature in constant time, enforce `<= 5 minute` timestamp window, and deduplicate by provider event ID.)*
 
 ## 5. Offline Behavior, Abuse Limits & Malformed Inputs
-- **Offline / Air-Gapped Operation:** Must the tool or client work with zero runtime network connectivity? *(Default for local CLIs: zero runtime network calls; bundle all templates/skills at build time.)*
+- **Offline / Air-Gapped & LAN Operation:** Must the app or tool work offline or over a local LAN (`http://192.168.x.x` without HTTPS)? Does it depend on local printers/scanners (`@media print`, thermal paper widths) or secure-context browser APIs? *(Default: avoid secure-context-only APIs like `crypto.randomUUID()` when LAN HTTP access is required, and lock print/offline behavior explicitly.)*
 - **Rate Limiting, Quotas & Payload Caps:** Which endpoints or commands are exposed to untrusted input (auth, search, uploads, webhooks), and what rate/size caps apply? *(Default: per-IP and per-account rate limits, strict JSON body/upload byte ceilings, and explicit `429 Too Many Requests` responses.)*
 - **Corrupt User Configs & Untrusted Paths:** What happens when existing JSON/TOML/YAML is malformed or user input contains `../`, `/`, or `\`? *(Default: reject traversal against a strict regex allowlist; never overwrite malformed user configs—emit a `.suggested` preview file with parse hints.)*
 - **Partial Failures & Timeouts:** What timeout ceilings, bounded retries (idempotent reads only), and fallback UI states apply when dependencies fail? *(Default: explicit Loading, Empty, and Error states with actionable recovery.)*
 - **Performance & Size Budgets:** What are the measurable v1.0 latency, bundle-size, or cold-start ceilings? *(Default: lock concrete numeric targets in `02-prd.md`.)*
 
 ## 6. Security, PII Retention & Supply Chain Hygiene
-- **Secret Exclusion Boundaries:** Which files or environment keys (`.env`, `.env.*`, `*.pem`, `*.key`) must be blocked from agent reads, logs, and build outputs? *(Default: opt-in `.claude/settings.json` deny rules + `.gitignore` + zero secret logging.)*
+- **Secret Exclusion Boundaries:** Which files or environment keys (`.env`, `.env.*`, `*.pem`, `*.key`) must be blocked from agent reads, logs, and build outputs? *(Default: `.gitignore` exclusions + agent secret-read deny rules + zero secret logging.)*
 - **PII Retention & Deletion Semantics:** Which fields contain personally identifiable information (email, phone, IP, billing address), what is the retention period, and does deletion require hard delete or anonymization? *(Default: minimize collected PII, redact PII from logs, and define explicit hard-delete vs. anonymized-ledger retention rules.)*
 - **Injection, SSRF & Rendering Surfaces:** Where does external input reach SQL, shell commands, outbound URL fetches, filesystem joins, or DOM rendering? *(Default: parameterized queries, allowlisted paths, no shell string interpolation, SSRF private-IP blocking on server fetches, and no `eval` or unsanitized HTML injection.)*
 

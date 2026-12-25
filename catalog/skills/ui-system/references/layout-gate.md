@@ -28,11 +28,11 @@ When validating a UI spec or live build against `1440px`, `820px`, and `390px`:
 
 ## 3. Four-State Component Contract
 
-Every data-driven, interactive, or hardware-rendered component in `06-ui-system.md` must specify:
+Every data-driven or interactive component in `06-ui-system.md` must specify:
 
 | State | Required Behavior |
 | :--- | :--- |
 | **Default** | High-contrast steady state with clear affordances and keyboard shortcuts (`aria-pressed`, `aria-expanded`). |
 | **Loading** | Fixed-height flat surface placeholder matching final geometry to prevent Cumulative Layout Shift (CLS). |
-| **Empty** | Plain human guidance stating why nothing is shown and the exact single command/action to populate it. |
-| **Error / Fallback** | Non-crashing recovery surface (e.g., static SVG diagram if WebGL fails, actionable message on clipboard/API error). |
+| **Empty** | Plain human guidance stating why nothing is shown and the exact single action to populate it. |
+| **Error / Fallback** | Non-crashing recovery surface (e.g., inline retry banner or static fallback when an API, media, or hardware device fails). |

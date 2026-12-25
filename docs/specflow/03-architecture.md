@@ -20,13 +20,13 @@ specflow/
 │   └── workflows/
 │       └── ci.yml                      # SHA-pinned Node 22 CI: sync:check, CLI, Web
 ├── catalog/
-│   └── skills/                         # SINGLE SOURCE OF TRUTH for all 8 skills + references/
+│   └── skills/                         # SINGLE SOURCE OF TRUTH for 8 core skills + companion + references/
 │       ├── deep-discover/
 │       │   ├── SKILL.md
 │       │   └── references/question-bank.md
 │       ├── spec-docs/
 │       │   ├── SKILL.md
-│       │   └── references/adr-and-slice-patterns.md      # Planned v0.2.0
+│       │   └── references/adr-and-slice-patterns.md
 │       ├── db-schema/
 │       │   ├── SKILL.md
 │       │   └── references/schema-hard-gates.md
@@ -35,16 +35,19 @@ specflow/
 │       │   └── references/{anti-slop-ui,layout-gate}.md
 │       ├── build-slice/
 │       │   ├── SKILL.md
-│       │   └── references/slice-execution-checklist.md   # Planned v0.2.0
+│       │   └── references/slice-execution-checklist.md
 │       ├── security-audit/
 │       │   ├── SKILL.md
 │       │   └── references/owasp-stride.md
 │       ├── verify-qa/
 │       │   ├── SKILL.md
 │       │   └── references/edge-case-matrix.md
-│       └── ship-release/
+│       ├── ship-release/
+│       │   ├── SKILL.md
+│       │   └── references/release-gate-checklist.md
+│       └── change-spec/                        # Planned v0.2.0 auto-included companion skill
 │           ├── SKILL.md
-│           └── references/release-gate-checklist.md      # Planned v0.2.0
+│           └── references/impact-propagation-checklist.md
 ├── examples/
 │   ├── overrides/                      # Canonical community stack override presets
 │   │   ├── README.md
@@ -54,7 +57,9 @@ specflow/
 │   │   └── go-rest-api/
 │   └── reference-output/               # Golden GATE: PASS example artifacts
 │       ├── 01-discovery.md
-│       └── 07-security-report.md
+│       ├── 05-db-schema.md
+│       ├── 07-security-report.md
+│       └── 08-qa-checklist.md
 ├── packages/
 │   └── cli/                            # Published npm package: "@alfifauzan/specflow" (bin: "specflow")
 │       ├── catalog/                    # Auto-generated at build time (gitignored)
@@ -67,7 +72,7 @@ specflow/
 │       │   │   ├── add.ts
 │       │   │   ├── list.ts
 │       │   │   ├── doctor.ts
-│       │   │   ├── status.ts           # Planned v0.2.0
+│       │   │   ├── status.ts           # Shipped for v0.2.0 (T5.4)
 │       │   │   ├── override.ts         # Planned v0.2.0
 │       │   │   └── update.ts           # Planned v0.3.0 (diff + update)
 │       │   ├── core/
@@ -181,7 +186,9 @@ To eliminate rule drift between canonical skills, stack override presets, the pu
 * **Markdown Merger (`merger.ts`):** Replaces only content between `<!-- specflow:start -->` and `<!-- specflow:end -->`; custom sections stay untouched byte-for-byte.
 * **JSON Merger (`merger.ts`):** Strict `JSON.parse`, deduplicated union on `permissions.deny`, and `.claude/settings.specflow-suggested.json` fallback on malformed JSON.
 * **TOML Merger (`merger.ts`):** Preserves any existing top-level `sandbox_mode` setting.
-* **Planned `v0.2.0` Pipeline Inspector (`commands/status.ts`):** Pure read-only parser reading `docs/specflow/01-discovery.md` through `08-qa-checklist.md` (extracting the last `GATE: PASS` / `GATE: OPEN` marker and `[ ]` vs `[x]` counts in `04-tasks.md`).
+* **Pipeline Inspector (`commands/status.ts`):** Pure read-only parser reading `docs/specflow/01-discovery.md` through `08-qa-checklist.md` (extracting the last `GATE: PASS` / `GATE: OPEN` marker and `[ ]` vs `[x]` counts in `04-tasks.md`).
+* **Planned `v0.2.0` Single-Agent `--target` & Adapter-Aware `doctor`:** `init.ts` maps `--target claude|codex|cursor|antigravity|universal|all` cleanly (keeping `--agents` backward-compatible), while `doctor.ts` only audits Claude/Codex guardrails when those adapters are configured in the workspace.
+* **Planned `v0.2.0` Built-In Companion Skill (`change-spec`):** Auto-included alongside the 8 core stages in `sync-catalog.mjs` and `catalog.ts` (`role: 'companion'`), leaving the 8-stage pipeline status and 3D console dial (`01–08`) intact.
 * **Planned `v0.2.0` Preset Installer (`commands/override.ts`):** Loads bundled presets from `packages/cli/catalog/overrides/<stack>/`, validates `<stack>` against `^[a-z0-9-]+$` and bundled allowlist, writes to `.specflow/overrides/<skill>.md` without clobbering existing files unless `--force` is specified.
 * **Planned `v0.3.0` Lifecycle Diff/Update (`commands/update.ts`):** Computes SHA-256 content digests comparing installed `.claude/skills/` / `.agents/skills/` files against bundled `packages/cli/catalog/skills/` files to safely upgrade outdated skills without clobbering local customizations.
 

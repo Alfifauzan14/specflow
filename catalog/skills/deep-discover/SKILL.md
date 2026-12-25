@@ -25,7 +25,9 @@ Apply all five invariants throughout discovery:
 
 ### Hard Gates (Non-Negotiable — Block Completion)
 1. **Zero Code Writing:** Never create, modify, or scaffold application source code, schemas, or UI components during discovery.
-2. **Bounded Interview Cadence:** Ask **3 to 5 focused questions per round** with an opinionated senior recommended default for each question. Never dump a wall of 10+ questions at once.
+2. **Bounded Interactive Interview Cadence:** Ask **3 to 5 focused questions per round** with an opinionated senior recommended default for each question. Never dump a wall of 10+ questions at once.
+   - **Prefer Interactive Multiple-Choice Tools:** Whenever your host environment provides an interactive question tool (e.g., `ask_question`, `AskUserQuestion`), use it with 2–4 concise choices per question and list the `(Recommended)` option first so discovery feels like a crisp wizard rather than a long essay form.
+   - **Plain-Text Fallback:** When no interactive prompt tool is available, format each question with compact `A / B / C` options and mark `(Recommended)` so the user can answer quickly (e.g., `1A, 2B, 3A`).
 3. **Complete Failure & Non-Goal Coverage:** Do not write `docs/specflow/01-discovery.md` until actors/RBAC, data invariants, idempotency/concurrency, failure/offline mitigations, and at least 3 explicit v1.0 non-goals are confirmed.
 4. **Zero Unresolved Placeholders:** Every table cell and decision in `01-discovery.md` must contain a concrete locked choice—no deferred blanks or stubs.
 5. **Secret & Command Safety:** Never inspect `.env`, `.env.*`, `*.pem`, or `*.key` files, and never execute destructive shell or git commands during discovery.
