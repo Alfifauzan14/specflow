@@ -6,6 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [0.2.0] — 2026-12-25
+
+### Added
+- **Offline Pipeline Inspector (`specflow status [--json]`):** Parses `docs/specflow/01-discovery.md` through `08-qa-checklist.md` plus `CHANGELOG.md`, extracts terminal `GATE: PASS` / `GATE: OPEN` markers, counts completed vs. open `[ ]` tasks in `04-tasks.md` (with `04-tasks-and-oss-roadmap.md` fallback), and prints the exact next `/`, `$`, or `@` command.
+- **Built-In Companion Skill (`/change-spec`):** Added `catalog/skills/change-spec/SKILL.md` and `references/impact-propagation-checklist.md` as an auto-included companion skill alongside the 8 core pipeline stages (`01`–`08`) to propagate mid-project requirement changes cleanly across `01-discovery.md`–`08-qa-checklist.md`, reversible DB migrations, tasks, and tests without spec drift.
+- **Clean Single-Agent Target Flag (`specflow init --target <list>`):** Added `--target claude|codex|cursor|antigravity|windsurf|universal|all` so single-agent repositories stay clean without unused `.claude/` or `.codex/` directories, while preserving `--agents` as a backward-compatible alias.
+- **Offline Stack Overrides (`specflow override [stack]`) & Smart Stack Detection:** Bundled validated community stack presets (`flutter`, `go-rest-api`, `laravel-inertia`, `nextjs-app-router`) into `packages/cli/catalog/overrides/` via `scripts/sync-catalog.mjs`, added `specflow override [--list] [--dry-run] [--force] [--json]`, and upgraded `detector.ts` to suggest matching presets during `specflow init`.
+- **Complete Canonical Skill Reference Pack & Golden Outputs:** Added `spec-docs/references/adr-and-slice-patterns.md`, `build-slice/references/slice-execution-checklist.md`, and `ship-release/references/release-gate-checklist.md` (all canonical skills now carry `references/`), expanded `question-bank.md` and `owasp-stride.md`, and added `examples/reference-output/05-db-schema.md` and `08-qa-checklist.md` (both ending in `GATE: PASS`).
+- **Real V8 Coverage Gate (`>= 90%`):** Expanded CLI Vitest suites from 25 to **60 isolated unit & E2E tests** across 7 files achieving **95.83% line coverage** and **100% function coverage** (`npm --workspace=packages/cli run test:coverage`).
+
+### Changed
+- **Anti Paper Compliance in `/verify-qa`:** Made Live Browser Runtime Verification a non-negotiable Hard Gate for Web/UI surfaces (real user journeys, rapid interaction race conditions, non-HTTPS/LAN APIs such as `crypto.randomUUID()` on `http://192.168.x.x`, `@media print`, and `0` console/network errors).
+- **Realistic Dependency Audit & Compatibility Gate in `/security-audit`:** Separated production runtime audits (`npm audit --omit=dev`) from local-only `devDependencies` and added a mandatory engine/peer Compatibility Gate before recommending breaking major-version upgrades.
+- **Faster Interactive Discovery in `/deep-discover`:** Prioritized native interactive multiple-choice question tools (`ask_question` / `AskUserQuestion`) with `(Recommended)` defaults first and compact `1A / 1B / 1C` plain-text fallback.
+- **100% Stack-Agnostic References:** Scrubbed SpecFlow-internal repo examples from `edge-case-matrix.md`, `owasp-stride.md`, `anti-slop-ui.md`, and `layout-gate.md`.
+- **Adapter-Aware `specflow doctor`:** Updated Checks 4–6 (`CLAUDE.md`, `.claude/settings.json`, `.codex/config.toml`) so clean single-agent `--target` setups pass `doctor --strict` with zero false warnings.
+- **Web Showcase & Multi-Page Docs Polish (`apps/web`):** Added GPU scroll/text reveal motion, 50° upright 3D Patch Console with `#252A32` base and real-time floor contact shadow, polished equal-height Workflow cards, Built-in Companion strip in `SkillsGrid`, and synced all `#/docs/*` pages, `README.md`, `packages/cli/README.md`, and `docs/i18n/id.md`.
+
+### Fixed
+- Fixed Hero masked-heading descender clipping (`g` in `agent`) in `Reveal.tsx` / `Hero.tsx`.
+- Fixed 3D Patch Console silkscreen label overlap and Workflow connector dot-on-arrowhead collision.
+
+### Security
+- Enforced strict `^[a-z0-9-]+$` + bundled allowlist path-traversal blocking and atomic pre-flight conflict checks in `specflow override`.
+- Added Trojan Source hidden/bidirectional Unicode and Hard-Gate bypass validation for all stack override presets in `scripts/sync-catalog.mjs`.
+- Pinned GitHub Actions CI workflows to full immutable commit SHAs and added grouped weekly `.github/dependabot.yml`.
+
 ## [0.1.1] — 2026-12-22
 
 ### Security
@@ -51,5 +78,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Opt-in `.claude/settings.json` secret read deny rules (`Read(.env)`, `Read(.env.*)`, `Read(**/*.pem)`, `Read(**/*.key)`).
 - Static Cloudflare Pages security headers (`apps/web/public/_headers`).
 
+[0.2.0]: https://github.com/alfifauzan14/specflow/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/alfifauzan14/specflow/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/alfifauzan14/specflow/releases/tag/v0.1.0

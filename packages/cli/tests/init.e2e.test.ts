@@ -289,7 +289,7 @@ describe('SpecFlow CLI E2E workflows', () => {
       cwd: dir,
       encoding: 'utf8',
     }).trim();
-    expect(versionOut).toBe('0.1.1');
+    expect(versionOut).toBe('0.2.0');
 
     const dryRunOut = execFileSync(process.execPath, [CLI_DIST_BIN, 'init', '--yes', '--dry-run'], {
       cwd: dir,

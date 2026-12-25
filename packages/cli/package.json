@@ -1,6 +1,6 @@
 {
   "name": "@alfifauzan/specflow",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.",
   "license": "MIT",
   "author": "Alfi Fauzan (@alfifauzan14)",

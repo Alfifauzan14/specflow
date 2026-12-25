@@ -57,7 +57,7 @@ See [`docs/specflow/06-daily-maintainer-playbook.md`](./06-daily-maintainer-play
 * [x] **T5.8 Bundle Stack Overrides in Sync Engine:** Extend `scripts/sync-catalog.mjs` to validate `examples/overrides/<stack>/*.md` (strict folder/filename allowlist, zero placeholders, zero secret-read overrides) and bundle them into `packages/cli/catalog/overrides/`.
 * [x] **T5.9 Implement `specflow override <stack>` + Smart Stack Detection:** Add `packages/cli/src/commands/override.ts` (`--list`, `--dry-run`, `--force`, strict `^[a-z0-9-]+$` + allowlist path-traversal blocking) and upgrade `src/core/detector.ts` to suggest matching stack presets after `specflow init`.
 * [x] **T5.10 Expand CLI Test Suite (`>= 90%` Coverage):** Add dedicated Vitest suites for `detector.ts`, `list.ts`, `add.ts`, `status.ts`, `override.ts`, and `--target` / adapter-aware `doctor` covering happy paths, malformed files, `--dry-run`, and path-traversal rejection.
-* [ ] **T5.11 Sync Docs & Ship `v0.2.0`:** Update `#/docs/quickstart`, `#/docs/skills`, `#/docs/agents`, `#/docs/overrides`, `README.md`, `packages/cli/README.md`, `docs/i18n/id.md`, and `CHANGELOG.md`; verify `sync:check`, full build, tests, and `npm pack --dry-run`; tag and release `v0.2.0`.
+* [x] **T5.11 Sync Docs & Ship `v0.2.0`:** Update `#/docs/quickstart`, `#/docs/skills`, `#/docs/agents`, `#/docs/overrides`, `README.md`, `packages/cli/README.md`, `docs/i18n/id.md`, and `CHANGELOG.md`; verify `sync:check`, full build, tests, and `npm pack --dry-run`; tag and release `v0.2.0`.
 
 **Phase 5 Verification:** `npm run sync:check`, `npm run typecheck`, `npm run build`, `npm test` (all suites passing, `>= 90%` CLI coverage), and clean `npm --workspace=packages/cli pack --dry-run`.
 
