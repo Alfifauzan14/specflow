@@ -52,9 +52,9 @@ export interface SkillOverviewCopy {
 export const SKILL_OVERVIEW_COPY: Readonly<Record<string, SkillOverviewCopy>> = {
   'deep-discover': {
     modeLabel: 'interview',
-    oneLine: 'Multi-round interview locking actors, invariants, and non-goals.',
+    oneLine: 'Interactive multi-round interview locking actors, invariants, and non-goals.',
     explanation:
-      'Runs a structured multi-round discovery interview (3–5 focused questions per round with recommended defaults) before a single line of code is written. It surfaces actors, RBAC rules, idempotency, failure modes, and explicit v1.0 non-goals so your agent never builds on unverified assumptions.',
+      'Runs a structured multi-round discovery interview (3–5 focused questions per round, prioritizing interactive multiple-choice prompts with recommended defaults and compact A/B/C fallback) before any code is written. It surfaces actors, RBAC rules, idempotency, LAN/offline constraints, failure modes, and explicit v1.0 non-goals.',
     hardGate: 'Zero application source code may be written during discovery.',
   },
   'spec-docs': {
@@ -87,17 +87,17 @@ export const SKILL_OVERVIEW_COPY: Readonly<Record<string, SkillOverviewCopy>> = 
   },
   'security-audit': {
     modeLabel: 'context: fork',
-    oneLine: 'Isolated STRIDE-lite audit with file:line patches.',
+    oneLine: 'Isolated STRIDE-lite audit with prod-scoped deps and file:line patches.',
     explanation:
-      'Audits the repository inside an isolated context: fork session so security reviews stay completely objective. It sweeps AuthN/AuthZ/IDOR, path traversal, injection vectors, secret/.env guardrails, and supply-chain hygiene with actionable remediation diffs.',
-    hardGate: 'Runs in isolated context: fork; every finding must include exact file:line, severity, and a patch.',
+      'Audits the repository inside an isolated context: fork session so security reviews stay objective. It sweeps AuthN/AuthZ/IDOR, traversal, SSRF, injection, and secret/.env guardrails, separates production dependencies (npm audit --omit=dev) from dev-only tooling, and checks engine/peer compatibility before recommending major upgrades.',
+    hardGate: 'Isolated context: fork; prod-scoped dependency triage + Compatibility Gate + exact file:line patches.',
   },
   'verify-qa': {
-    modeLabel: '1-to-1 QA',
-    oneLine: '1-to-1 discovery edge-case traceability with test counts.',
+    modeLabel: 'live QA gate',
+    oneLine: '1-to-1 discovery traceability + live browser runtime verification.',
     explanation:
-      'Verifies the built codebase against every user journey, failure mode, and non-functional budget locked in 01-discovery.md and 02-prd.md. It executes real sync-checks, builds, and tests directly and records exact pass/fail counts with zero hand-waving.',
-    hardGate: '1-to-1 traceability for every discovery edge case backed by real executed command output.',
+      'Verifies the built codebase against every user journey, failure mode, and non-functional budget locked in 01-discovery.md and 02-prd.md. Beyond builds and unit tests, it enforces an Anti Paper Compliance Live Browser Hard Gate on Web/UI apps covering real clicks, rapid interactions, LAN/non-HTTPS APIs, and @media print layouts.',
+    hardGate: 'Live browser runtime verification required for Web/UI surfaces—no paper-compliance GATE: PASS.',
   },
   'ship-release': {
     modeLabel: 'manual only',
@@ -144,13 +144,13 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'offline-cli',
     question: 'Does the CLI make network calls or collect telemetry?',
     answer:
-      'Zero runtime network calls and zero telemetry. All 8 canonical skills and nested references/ banks are bundled inside the npm package at build time.',
+      'Zero runtime network calls and zero telemetry. All 8 core pipeline skills, the built-in change-spec companion, nested references/, and 4 stack override presets are bundled inside the npm package at build time.',
   },
   {
     id: 'overrides-and-doctor',
     question: 'How do .specflow/overrides/ and doctor --strict work?',
     answer:
-      'Place optional .specflow/overrides/<skill>.md files to tune Purpose Gates per repo while keeping Hard Gates locked. Run npx @alfifauzan/specflow doctor --strict in CI to enforce all 8 hygiene checks.',
+      'Run npx @alfifauzan/specflow override <stack> (or add .specflow/overrides/<skill>.md) to tune Purpose Gates while keeping Hard Gates locked. Run npx @alfifauzan/specflow doctor --strict in CI—Checks 4–6 are adapter-aware so single-agent --target setups pass cleanly.',
   },
   {
     id: 'license-contribute',

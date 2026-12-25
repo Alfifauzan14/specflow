@@ -6,7 +6,7 @@
 
 <p>
   <strong>Lock the spec before the agent writes code.</strong><br />
-  An open-source, 8-skill engineering pipeline and offline CLI writing versioned Markdown specs to <code>docs/specflow/</code> — synced natively across Claude Code (<code>/</code>), OpenAI Codex CLI (<code>$</code>), Cursor, and Antigravity (<code>@</code>).
+  An open-source, 8-skill engineering pipeline (+ built-in <code>/change-spec</code> companion) and offline CLI writing versioned Markdown specs to <code>docs/specflow/</code> — synced natively across Claude Code (<code>/</code>), OpenAI Codex CLI (<code>$</code>), Cursor, and Antigravity (<code>@</code>).
 </p>
 
 <p>
@@ -40,15 +40,15 @@
 
 ## Why SpecFlow?
 
-AI coding agents write code fast, but unstructured prompting breaks down as soon as context compacts, sessions switch tools, or edge cases surface mid-build. SpecFlow replaces chat-only instructions with **version-controlled specifications and verifiable stage gates**:
+AI coding agents write code fast, but unstructured prompting breaks down as soon as context compacts, sessions switch tools, requirements change mid-sprint, or runtime browser bugs slip past unit tests. SpecFlow replaces chat-only instructions with **version-controlled specifications and verifiable stage gates**:
 
 | Ad-Hoc Prompting | SpecFlow Pipeline |
 | :--- | :--- |
 | Agents code immediately on unverified assumptions | `/deep-discover` locks actors, RBAC, data invariants, failure modes, and non-goals before any code |
-| Architectural decisions disappear after chat compaction | Specs persist in git under `docs/specflow/01`–`08` and stay diffable in PRs |
-| `.claude/` and `.agents/` instructions drift out of sync | One canonical catalog (`catalog/skills/`) + `CLAUDE.md` importing `@AGENTS.md` |
-| Broad multi-file edits skip tests and failure states | `/build-slice` ships strictly **1 unchecked slice** at a time with passing tests before ticking |
-| Agents inspect `.env` secrets or push unverified builds | Opt-in secret deny rules, isolated `context: fork` security audit, and manual-only `ship-release` |
+| Mid-sprint requirement changes leave stale specs behind | Built-in `/change-spec` propagates requirement deltas across `01`–`08`, reversible migrations, and tests |
+| `.claude/` and `.agents/` instructions clutter and drift | Single-agent `--target` installs cleanly, or `CLAUDE.md` imports `@AGENTS.md` from one catalog |
+| Unit tests pass while live browser runtime breaks | `/verify-qa` enforces a Live Browser Runtime Hard Gate (LAN/non-HTTPS APIs, `@media print`, race conditions) |
+| Agents inspect `.env` secrets or push unverified builds | Opt-in secret deny rules, `context: fork` prod-scoped `security-audit`, and manual-only `ship-release` |
 
 ---
 
@@ -59,18 +59,23 @@ AI coding agents write code fast, but unstructured prompting breaks down as soon
 ### 1. Initialize SpecFlow in your repository
 
 ```bash
+# Interactive setup wizard
 npx @alfifauzan/specflow init
+
+# Or clean single-agent setup (zero unused .claude/ or .codex/ folders)
+npx @alfifauzan/specflow init --yes --target antigravity
 ```
 
-*(Preview planned changes without writing to disk via `npx @alfifauzan/specflow init --dry-run`, or accept recommended defaults non-interactively via `npx @alfifauzan/specflow init --yes`.)*
+*(Preview planned changes without writing to disk via `--dry-run`, or configure all agents non-interactively via `npx @alfifauzan/specflow init --yes`.)*
 
-### 2. Verify hygiene and security guardrails
+### 2. Inspect pipeline progress & verify guardrails
 
 ```bash
+npx @alfifauzan/specflow status
 npx @alfifauzan/specflow doctor --strict
 ```
 
-To run this automatically on every pull request, see the [GitHub Actions CI Guide](https://github.com/alfifauzan14/specflow/blob/main/docs/ci-integration.md).
+To run `doctor --strict` automatically on every pull request, see the [GitHub Actions CI Guide](https://github.com/alfifauzan14/specflow/blob/main/docs/ci-integration.md).
 
 ### 3. Start Stage 01 Discovery in your coding agent
 
@@ -86,28 +91,29 @@ Each stage saves its locked artifact to `docs/specflow/`, prints `GATE: PASS` (o
 
 ## The 8-Skill Pipeline
 
-Every canonical skill keeps its `SKILL.md` slim (`65–88` lines, strictly `< 500`) using Progressive Disclosure into dedicated `references/` checklists (8/8 complete), embeds explicit negative triggers (`"Do not use for..."`), and ends in a deterministic `GATE: PASS` or `GATE: OPEN` verdict.
+Every canonical skill keeps its `SKILL.md` slim (`< 100` lines, strictly `< 500`) using Progressive Disclosure into stack-agnostic `references/` checklists, embeds explicit negative triggers (`"Do not use for..."`), and ends in a deterministic `GATE: PASS` or `GATE: OPEN` verdict.
 
 | Stage | Skill | Output Artifact | Reference Pack | Key Hard Gate |
 | :--- | :--- | :--- | :--- | :--- |
-| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | `question-bank.md` | Multi-round interview; zero application code written |
+| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | `question-bank.md` | Interactive multiple-choice interview; zero application code written |
 | **02** | `spec-docs` | `02-prd.md`, `03-architecture.md`, `04-tasks.md`, `AGENTS.md` | `adr-and-slice-patterns.md` | Mandatory ADR trade-off table & testable Acceptance Criteria |
 | **03** | `db-schema` | `docs/specflow/05-db-schema.md` | `schema-hard-gates.md` | Normalized DDL, `CHECK` constraints, integer minor-unit money (never `FLOAT`) |
 | **04** | `ui-system` | `docs/specflow/06-ui-system.md` | `anti-slop-ui.md`, `layout-gate.md` | Flat WCAG AA+ tokens, anti-slop bans, `1440px` / `820px` / `390px` layout gate |
 | **05** | `build-slice` | `src/` + tests + updated `04-tasks.md` | `slice-execution-checklist.md` | Strictly 1 unchecked vertical slice; build & unit tests pass before ticking |
-| **06** | `security-audit` | `docs/specflow/07-security-report.md` | `owasp-stride.md` | Isolated `context: fork` STRIDE-lite audit with `file:line` & concrete patches |
-| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | `edge-case-matrix.md` | 1-to-1 discovery edge-case traceability with real executed pass/fail counts |
+| **06** | `security-audit` | `docs/specflow/07-security-report.md` | `owasp-stride.md` | Isolated `context: fork`; prod-scoped `npm audit --omit=dev` + Compatibility Gate + `file:line` patches |
+| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | `edge-case-matrix.md` | 1-to-1 discovery traceability + Anti Paper Compliance Live Browser Runtime Hard Gate |
 | **08** | `ship-release` | `CHANGELOG.md` + release checklist | `release-gate-checklist.md` | `disable-model-invocation: true`; blocks on Critical/High issues; never auto-push |
+| **`+`** | `change-spec` *(Built-in Companion)* | Synced `docs/specflow/01`–`08` + Change Log + tasks | `impact-propagation-checklist.md` | Auto-included by `init`; audits & syncs mid-project requirement changes, reversible migrations & tests |
 
 ---
 
 ## Supported Agents
 
-| Agent / Editor | Native Trigger | Skill Directory | Rules & Security Guardrails |
+| Agent / Editor | Native Trigger | `--target` Value | Skill Directory & Guardrails |
 | :--- | :--- | :--- | :--- |
-| **Claude Code** | `/<skill>` | `.claude/skills/<name>/` | `CLAUDE.md` (`@AGENTS.md`) + `.claude/settings.json` secret deny rules |
-| **OpenAI Codex CLI** | `$<skill>` | `.agents/skills/<name>/` | `AGENTS.md` + `.codex/config.toml` (`sandbox_mode = "workspace-write"`) |
-| **Cursor / Windsurf / Antigravity** | `@<skill>` | `.agents/skills/<name>/` | Universal root `AGENTS.md` + `.agents/skills/` |
+| **Claude Code** | `/<skill>` | `claude` | `.claude/skills/` + `CLAUDE.md` (`@AGENTS.md`) + `.claude/settings.json` secret deny rules |
+| **OpenAI Codex CLI** | `$<skill>` | `codex` | `.agents/skills/` + `AGENTS.md` + `.codex/config.toml` (`sandbox_mode = "workspace-write"`) |
+| **Cursor / Windsurf / Antigravity** | `@<skill>` | `cursor`, `antigravity`, `universal` | Clean `.agents/skills/` + root `AGENTS.md` (zero `.claude/` or `.codex/` clutter) |
 
 ---
 
@@ -115,24 +121,26 @@ Every canonical skill keeps its `SKILL.md` slim (`65–88` lines, strictly `< 50
 
 | Command | Flags | Purpose | Exit Codes |
 | :--- | :--- | :--- | :--- |
-| `npx @alfifauzan/specflow init` | `--yes`, `--agents <list>`, `--no-guardrails`, `--dry-run` | Initialize skills, non-destructive `AGENTS.md`/`CLAUDE.md` rules, and opt-in guardrails | `0` OK, `1` Error, `2` Cancelled |
-| `npx @alfifauzan/specflow add <skill>` | `--force` | Install or update one allowlisted skill into configured agent directories | `0` OK, `1` Invalid ID / IO error |
-| `npx @alfifauzan/specflow list` | `--installed`, `--json` | Inspect all 8 skills, installation state, native triggers, and special flags | `0` OK |
-| `npx @alfifauzan/specflow doctor` | `--strict`, `--json` | Run 8 deterministic hygiene, guardrail, and spec-quality audits | `0` Pass, `1` Fail (or Warn under `--strict`) |
+| `npx @alfifauzan/specflow init` | `--yes`, `--target <list>`, `--agents <list>`, `--no-guardrails`, `--dry-run` | Initialize 8 core skills + `/change-spec`, merged rules, and opt-in guardrails | `0` OK, `1` Error, `2` Cancelled |
+| `npx @alfifauzan/specflow status` | `--json` | Inspect `docs/specflow/01`–`08` Finish Gates, open tasks, and next recommended command | `0` OK |
+| `npx @alfifauzan/specflow override [stack]` | `--list`, `--dry-run`, `--force`, `--json` | Install a validated stack override preset into `.specflow/overrides/` offline | `0` OK, `1` Invalid ID / conflict |
+| `npx @alfifauzan/specflow add <skill>` | `--force` | Install or update one allowlisted skill into configured agent directories | `0` OK, `1` Invalid ID / conflict |
+| `npx @alfifauzan/specflow list` | `--installed`, `--json` | Inspect all 8 core skills + companion, installation state, triggers, and flags | `0` OK |
+| `npx @alfifauzan/specflow doctor` | `--strict`, `--json` | Run 8 deterministic, adapter-aware hygiene, guardrail, and spec-quality checks | `0` Pass, `1` Fail (or Warn under `--strict`) |
 
 ---
 
 ## Safety & Zero-Overwrite Guarantees
 
 - **Non-destructive config merging:** `CLAUDE.md` and `AGENTS.md` only update between `<!-- specflow:start -->` and `<!-- specflow:end -->` markers. Malformed `.claude/settings.json` files are never clobbered — SpecFlow leaves the original intact and writes `.claude/settings.specflow-suggested.json`.
-- **Strict secret & traversal boundaries:** Opt-in `.claude/settings.json` blocks reading `.env`, `.env.*`, `*.pem`, and `*.key`; all 8 skills forbid secret reads and destructive commands; `specflow add` validates skill IDs strictly against `^[a-z0-9-]+$` and bundled catalog paths.
-- **Isolated audits & manual releases:** `security-audit` executes in `context: fork`, `ship-release` locks `disable-model-invocation: true`, and the CLI bundles all skills at build time with **zero runtime network calls** and **zero telemetry**.
+- **Strict secret, traversal & conflict boundaries:** Opt-in `.claude/settings.json` blocks reading `.env`, `.env.*`, `*.pem`, and `*.key`; all skills forbid secret reads and destructive commands; `specflow add` and `specflow override` validate IDs strictly against `^[a-z0-9-]+$` and bundled allowlists, with atomic pre-flight conflict protection.
+- **Isolated audits & manual releases:** `security-audit` executes in `context: fork`, `ship-release` locks `disable-model-invocation: true`, and the CLI bundles all skills and stack overrides at build time with **zero runtime network calls** and **zero telemetry**.
 
 ---
 
 ## Stack Overrides & Golden Reference Outputs
 
-- **Optional Stack Presets ([`examples/overrides/`](https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md)):** `specflow init` stays framework-neutral. Copy optional presets into `.specflow/overrides/` for [Next.js App Router](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/nextjs-app-router), [Laravel + Blade/Inertia](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/laravel-inertia), [Flutter](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/flutter), or [Go REST API](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/go-rest-api).
+- **Bundled Offline Stack Presets ([`examples/overrides/`](https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md)):** `specflow init` stays framework-neutral while detecting Next.js, Laravel, Flutter, and Go repositories to suggest matching presets. Install offline with `npx @alfifauzan/specflow override --list` and `npx @alfifauzan/specflow override <stack>` for [Next.js App Router](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/nextjs-app-router), [Laravel + Blade/Inertia](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/laravel-inertia), [Flutter](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/flutter), or [Go REST API](https://github.com/alfifauzan14/specflow/tree/main/examples/overrides/go-rest-api).
 - **Golden Reference Outputs ([`examples/reference-output/`](https://github.com/alfifauzan14/specflow/tree/main/examples/reference-output)):** Inspect real end-to-end `invoice-ledger` artifacts ([`01-discovery.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/01-discovery.md), [`05-db-schema.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/05-db-schema.md), [`07-security-report.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/07-security-report.md), and [`08-qa-checklist.md`](https://github.com/alfifauzan14/specflow/blob/main/examples/reference-output/08-qa-checklist.md)) ending in `GATE: PASS`.
 
 ---
