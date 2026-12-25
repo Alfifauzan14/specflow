@@ -272,4 +272,52 @@ describe('specflow status command', () => {
     expect(parsed.stages[0]?.gate).toBe('PASS');
     expect(parsed.nextAction.skill).toBe('spec-docs');
   });
+
+  it('covers GATE: OPEN across stages 02, 03, 04, 07, 08, empty tasks file, and complete text output', async () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+    await runInit({ yes: true, cwd: dir });
+
+    writeSpecFile(dir, 'docs/specflow/01-discovery.md', '# Discovery\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'docs/specflow/02-prd.md', '# PRD\n\nGATE: OPEN (missing KPIs)\n');
+    writeSpecFile(dir, 'docs/specflow/03-architecture.md', '# Arch\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'docs/specflow/04-tasks.md', '# Tasks\n\nNo checkboxes yet.\n');
+
+    const prdOpen = buildStatusReport(dir);
+    expect(prdOpen.stages[1]?.gate).toBe('OPEN');
+    expect(prdOpen.stages[4]?.gate).toBe('PRESENT');
+    expect(prdOpen.nextAction.skill).toBe('spec-docs');
+
+    // Fix PRD -> db-schema OPEN
+    writeSpecFile(dir, 'docs/specflow/02-prd.md', '# PRD\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'docs/specflow/05-db-schema.md', '# DB\n\nGATE: OPEN (missing index)\n');
+    expect(buildStatusReport(dir).nextAction.skill).toBe('db-schema');
+
+    // Fix db-schema -> missing ui-system recommended
+    writeSpecFile(dir, 'docs/specflow/05-db-schema.md', '# DB\n\nGATE: PASS\n');
+    expect(buildStatusReport(dir).nextAction.skill).toBe('ui-system');
+
+    // ui-system OPEN
+    writeSpecFile(dir, 'docs/specflow/06-ui-system.md', '# UI\n\nGATE: OPEN (390px overflow)\n');
+    expect(buildStatusReport(dir).nextAction.skill).toBe('ui-system');
+
+    // Complete 04-tasks, 06-ui-system, 07-security-report -> 08-qa-checklist OPEN
+    writeSpecFile(dir, 'docs/specflow/06-ui-system.md', '# UI\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'docs/specflow/04-tasks.md', '# Tasks\n\n- [x] T1 Done\n');
+    writeSpecFile(dir, 'docs/specflow/07-security-report.md', '# Security\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'docs/specflow/08-qa-checklist.md', '# QA\n\nGATE: OPEN (browser gap)\n');
+    expect(buildStatusReport(dir).nextAction.skill).toBe('verify-qa');
+
+    // Fix QA -> CHANGELOG.md OPEN
+    writeSpecFile(dir, 'docs/specflow/08-qa-checklist.md', '# QA\n\nGATE: PASS\n');
+    writeSpecFile(dir, 'CHANGELOG.md', '# Changelog\n\nGATE: OPEN (tag pending)\n');
+    expect(buildStatusReport(dir).nextAction.skill).toBe('ship-release');
+
+    // Complete pipeline text rendering
+    writeSpecFile(dir, 'CHANGELOG.md', '# Changelog\n\nGATE: PASS\n');
+    logSpy.mockClear();
+    expect(await runStatus({ cwd: dir })).toBe(0);
+    const printed = logSpy.mock.calls.map((c) => String(c[0] ?? '')).join('\n');
+    expect(printed).toContain('All SpecFlow pipeline stages are complete');
+  });
 });

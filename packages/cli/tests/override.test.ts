@@ -214,4 +214,33 @@ describe('specflow override command and smart stack detection', () => {
     expect(fs.existsSync(path.join(dir, '.specflow', 'overrides', 'db-schema.md'))).toBe(true);
     expect(fs.existsSync(path.join(dir, '.specflow', 'overrides', 'build-slice.md'))).toBe(true);
   });
+
+  it('prints human-readable --list table and all --dry-run badges (UNCHANGED, WOULD SKIP, WOULD OVERWRITE)', async () => {
+    const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+
+    expect(await runOverride(undefined, { list: true, cwd: dir })).toBe(0);
+    const listText = logSpy.mock.calls.map((c) => String(c[0] ?? '')).join('\n');
+    expect(listText).toContain('SpecFlow Bundled Stack Override Presets');
+    expect(listText).toContain('nextjs-app-router');
+
+    // Install preset, modify one file, leave the other identical
+    await runOverride('nextjs-app-router', { cwd: dir });
+    const buildSlicePath = path.join(dir, '.specflow', 'overrides', 'build-slice.md');
+    fs.writeFileSync(buildSlicePath, '# Modified locally\n', 'utf8');
+
+    // Dry-run without --force -> WOULD SKIP + UNCHANGED
+    logSpy.mockClear();
+    expect(await runOverride('nextjs-app-router', { dryRun: true, cwd: dir })).toBe(0);
+    const skipOut = logSpy.mock.calls.map((c) => String(c[0] ?? '')).join('\n');
+    expect(skipOut).toContain('WOULD SKIP');
+    expect(skipOut).toContain('UNCHANGED');
+
+    // Dry-run with --force -> WOULD OVERWRITE + UNCHANGED (still leaves local file untouched)
+    logSpy.mockClear();
+    expect(await runOverride('nextjs-app-router', { dryRun: true, force: true, cwd: dir })).toBe(0);
+    const overwriteOut = logSpy.mock.calls.map((c) => String(c[0] ?? '')).join('\n');
+    expect(overwriteOut).toContain('WOULD OVERWRITE');
+    expect(fs.readFileSync(buildSlicePath, 'utf8')).toBe('# Modified locally\n');
+  });
 });
