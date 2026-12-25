@@ -46,7 +46,7 @@ export function createProgram(): Command {
   program
     .name('specflow')
     .description(
-      'Spec-driven AI coding agent skill pipeline & interactive CLI for Claude Code, OpenAI Codex CLI, Cursor, and universal AGENTS.md.',
+      'Plan your project before AI writes code — offline workflow CLI & skills for Claude Code, OpenAI Codex CLI, Cursor, and Antigravity.',
     )
     .version('0.2.0');
 

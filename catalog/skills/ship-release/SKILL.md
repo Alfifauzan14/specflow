@@ -1,12 +1,12 @@
 ---
 name: ship-release
-description: Manual-only release gate that enforces zero unresolved Critical/High security findings and passing QA, drafts CHANGELOG.md, and emits a human release checklist without auto-pushing or force-tagging. Do not use for automatic invocation during normal coding, refactoring, or unverified branches.
+description: Manual-only release check that verifies security and QA passed, drafts release notes in CHANGELOG.md, and prints a human release checklist without auto-pushing or publishing. Do not use for automatic runs during normal coding, refactoring, or unverified branches.
 disable-model-invocation: true
 ---
 
-# 08 — Ship Release (Manual Gate)
+# 08 — Ship Release (Manual Approval)
 
-Prepare a deterministic, human-approved release by auditing security and QA finish gates, verifying package artifacts, drafting `CHANGELOG.md`, and outputting an explicit manual publish checklist.
+Prepare a safe, human-approved release by verifying security and QA reports, inspecting package files, drafting `CHANGELOG.md`, and showing ready-to-copy publish commands.
 
 ## Anti-Slop Engineering Principles
 

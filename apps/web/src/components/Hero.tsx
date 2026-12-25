@@ -44,13 +44,14 @@ export function Hero({ onOpenDocs }: HeroProps) {
 
           <Reveal variant="masked-heading" immediate delayMs={40}>
             <h1 className="text-4xl font-bold tracking-[-0.025em] text-[#181C20] sm:text-6xl sm:leading-[1.12]">
-              Lock the spec before the agent writes code.
+              Plan your project before AI writes code.
             </h1>
           </Reveal>
 
           <Reveal immediate delayMs={110}>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5A626A] [text-wrap:balance] sm:text-lg">
-              8 canonical skills and an offline CLI writing versioned specs to{' '}
+              An open-source workflow and offline CLI that turns your idea into clear, step-by-step
+              specs in{' '}
               <code className="rounded bg-[#F6F7F8] px-1.5 py-0.5 font-mono text-[0.88em] font-medium text-[#181C20]">
                 docs/specflow/
               </code>{' '}
@@ -65,22 +66,22 @@ export function Hero({ onOpenDocs }: HeroProps) {
                 type="button"
                 onClick={handleCopy}
                 aria-label="Copy npx @alfifauzan/specflow init command"
-                className="tactile-btn flex min-h-[48px] items-center justify-between gap-4 rounded-lg border border-[#181C20] bg-[#181C20] px-4 font-mono text-sm text-[#FFFFFF] hover:border-[#2A8C6A] hover:bg-[#2A8C6A]"
+                className="tactile-btn flex min-h-[48px] w-full items-center justify-between gap-2.5 overflow-hidden rounded-lg border border-[#181C20] bg-[#181C20] px-3 font-mono text-xs text-[#FFFFFF] hover:border-[#2A8C6A] hover:bg-[#2A8C6A] sm:w-auto sm:gap-4 sm:px-4 sm:text-sm"
               >
-                <span className="flex items-center gap-2.5 whitespace-nowrap">
-                  <Terminal className="h-4 w-4 text-[#FFFFFF]" strokeWidth={1.5} />
-                  <span>{INIT_COMMAND}</span>
+                <span className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap sm:gap-2.5">
+                  <Terminal className="h-4 w-4 shrink-0 text-[#FFFFFF]" strokeWidth={1.5} />
+                  <span className="truncate">{INIT_COMMAND}</span>
                 </span>
-                <span className="flex items-center gap-1.5 whitespace-nowrap border-l border-[#2D333B] pl-3 text-xs text-[#FFFFFF]">
+                <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap border-l border-[#2D333B] pl-2.5 text-xs text-[#FFFFFF] sm:pl-3">
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Copied</span>
+                      <span className="hidden sm:inline">Copied</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
-                      <span>Copy</span>
+                      <span className="hidden sm:inline">Copy</span>
                     </>
                   )}
                 </span>

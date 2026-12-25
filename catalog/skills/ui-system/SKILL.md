@@ -1,11 +1,11 @@
 ---
 name: ui-system
-description: Creates a Taste-Skill Grade, accessible UI design system and screen specification in docs/specflow/06-ui-system.md enforcing material/light art direction, 3-second clarity, plain human copy, strict anti-slop bans, and responsive layout gates at 1440px, 820px, and 390px. Do not use for writing database schemas, backend APIs, or shipping full screens before visual tokens and layout gates are locked.
+description: Creates a clean, accessible visual design guide in docs/specflow/06-ui-system.md covering colors, typography, plain human copy, UI states (default, loading, empty, error), anti-clutter rules, and responsive layout checks at 1440px, 820px, and 390px. Do not use for designing database schemas, building backend APIs, or coding full screens before design rules are set.
 ---
 
-# 04 — UI System (Taste-Skill Grade)
+# 04 — UI System (Clean Design Guide)
 
-Translate `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into an authoritative visual language, copywriting discipline, component state contract, and responsive layout specification saved to `docs/specflow/06-ui-system.md`.
+Turn `docs/specflow/01-discovery.md` and `docs/specflow/02-prd.md` into a practical visual system, copywriting guide, component state contract, and responsive layout plan saved to `docs/specflow/06-ui-system.md`.
 
 ## Anti-Slop Engineering Principles
 

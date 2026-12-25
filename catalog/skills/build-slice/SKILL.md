@@ -1,11 +1,11 @@
 ---
 name: build-slice
-description: Implements strictly ONE unchecked atomic vertical slice from docs/specflow/04-tasks.md with strict typing, empty/loading/error handling, zero placeholder stubs, and passing automated tests before checking off the task. Do not use for implementing multiple phases at once, refactoring unrelated modules, or bypassing locked specs in docs/specflow/.
+description: Builds strictly ONE unchecked task from docs/specflow/04-tasks.md with strict types, proper empty/loading/error states, zero placeholder stubs, and passing automated tests before checking off the task. Do not use for building multiple phases at once, refactoring unrelated code, or ignoring saved specs in docs/specflow/.
 ---
 
 # 05 — Build Slice
 
-Deliver exactly **one** unchecked vertical slice from `docs/specflow/04-tasks.md` from implementation through passing tests and build verification with zero spec drift.
+Build and verify strictly **one** unchecked task from `docs/specflow/04-tasks.md`—from code to passing build and tests—while staying aligned with your saved specs.
 
 ## Anti-Slop Engineering Principles
 

@@ -35,13 +35,13 @@
 ## 3. Multi-Page Hash Architecture (`#/` & `#/docs/<slug>`)
 
 * **`#/` (Minimal Visual Landing Page):** Concise visual showcase (zero uppercase eyebrow clutter) linking directly to `#/docs/quickstart` from the navbar, hero CTA, skill grid, and footer, with a sleek collapsible FAQ accordion living exclusively on `#/`.
-* **`#/docs/<slug>` (`apps/web/src/pages/DocsPage.tsx`):** True multi-page client-side hash documentation with 6 focused pages (defaults `#/docs` → `#/docs/quickstart`):
-  * `#/docs/quickstart` — Quickstart & Installation
-  * `#/docs/skills` — 8-Skill Pipeline Deep Dive
-  * `#/docs/agents` — Cross-Agent Usage (`/`, `$`, `@`)
-  * `#/docs/safety` — Safety & Non-Destructive Merge Guarantees
-  * `#/docs/overrides` — Project Overrides (`.specflow/overrides/`)
-  * `#/docs/doctor` — CLI Doctor & CI Integration (`specflow doctor --strict`)
+* **`#/docs/<slug>` (`apps/web/src/pages/DocsPage.tsx`):** True multi-page client-side hash documentation with 6 plain-English pages (defaults `#/docs` → `#/docs/quickstart`):
+  * `#/docs/quickstart` — Quickstart & CLI Reference (full 6-command + global flag cards with 1-click Copy)
+  * `#/docs/skills` — How the 8 Skills Work (8 core skills + built-in `change-spec` helper)
+  * `#/docs/agents` — Using With Your AI Tool (`/`, `$`, `@`)
+  * `#/docs/safety` — Safety & Existing Configs
+  * `#/docs/overrides` — Framework Presets & Overrides (`.specflow/overrides/`)
+  * `#/docs/doctor` — Health Checks & CI (`specflow doctor --strict`)
 * **Navigation Ergonomics:** Root uses `overflow-x: clip` (never `overflow-x: hidden`) so the desktop **left** sidebar stays cleanly pinned (`lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] lg:overflow-y-auto`), while mobile (`375px–390px`) uses a sticky sub-header + right-side slide-over Menu drawer. Each doc page ends with minimal Previous / Next muted text links (`← Prev` / `Next →`).
 
 ---
@@ -99,6 +99,6 @@
 
 ### 6.3 Guardrails, Collapsible FAQ & Human-Readable Skill Modal
 
-* **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row Stripe/Linear architecture list and dark `#181C20` `npx @alfifauzan/specflow doctor --strict` command bar.
-* **Collapsible FAQ Accordion (`FaqSection.tsx`):** Clean `#FFFFFF` accordion living exclusively on `#/` with `1px solid #E5E7EB` dividers and rotating `ChevronDown` indicators (`180deg`).
-* **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 skill cards opens a human-readable overview modal (plain-English 2–3 sentence explanation, Input, Locked Output, Key Hard Gate, and 1-click Copy invocation triggers) with an optional secondary `View raw SKILL.md` toggle in the modal footer (plus a flat `References` viewer tab planned for `v0.3.0` backed by `skills.json`).
+* **Safety Guardrails (`BentoSection.tsx`):** Tactile iOS/Linear-style `role="switch"` toggle switches (`#2A8C6A` active / `#D1D5DB` inactive), defaulting all 3 to `ON` (`READY`, toggleable to `BLOCKED`), paired with a 4-row plain-English safety summary card and dark `#181C20` `npx @alfifauzan/specflow doctor --strict` command bar.
+* **Collapsible FAQ Accordion (`FaqSection.tsx`):** Clean `#FFFFFF` accordion living exclusively on `#/` with `1px solid #E5E7EB` dividers, plain-English Q&As, and rotating `ChevronDown` indicators (`180deg`).
+* **Skill Overview Modal (`SkillsGrid.tsx`):** Clicking any of the 8 core skill cards (or the built-in `change-spec` helper strip) opens a human-readable overview modal (plain-English 2–3 sentence explanation, Starts From, Creates, Key Rule, and 1-click Copy How to Run buttons) with an optional secondary `View raw SKILL.md` toggle in the modal footer (plus a flat `References` viewer tab planned for `v0.3.0` backed by `skills.json`).

@@ -139,11 +139,11 @@ function QuickstartContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        Run the interactive setup wizard inside any empty or existing git repository. SpecFlow
-        requires Node.js &gt;= 18 and makes zero runtime network calls.
+        Run the setup command inside any new or existing project folder. SpecFlow requires Node.js
+        &gt;= 18, works 100% offline, and needs no global install or account.
       </p>
 
-      <CopyBlock title="Interactive Wizard" code="npx @alfifauzan/specflow init" />
+      <CopyBlock title="Get Started in 20 Seconds" code="npx @alfifauzan/specflow init" />
 
       <div className="space-y-3 pt-2">
         <h2 className="text-lg font-semibold text-[#181C20]">Complete CLI Reference</h2>
@@ -205,13 +205,13 @@ function SkillsContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        Every canonical skill lives in{' '}
-        <code className="font-mono text-xs text-[#181C20]">catalog/skills/&lt;name&gt;/SKILL.md</code>,
-        stays slim under 180 lines via Progressive Disclosure into{' '}
-        <code className="font-mono text-xs text-[#181C20]">references/</code>, embeds Anti-Slop
-        principles (C-1 through C-5), and ends with a deterministic{' '}
+        SpecFlow breaks software development into <strong>8 clear stages</strong> (plus a built-in{' '}
+        <code className="font-mono text-xs text-[#181C20]">change-spec</code> helper for mid-project
+        changes). Each skill saves a plain Markdown file into{' '}
+        <code className="font-mono text-xs text-[#181C20]">docs/specflow/</code>, finishes with{' '}
         <code className="font-mono text-xs text-[#2A8C6A]">GATE: PASS</code> or{' '}
-        <code className="font-mono text-xs text-[#E86A4A]">GATE: OPEN</code> handoff.
+        <code className="font-mono text-xs text-[#E86A4A]">GATE: OPEN</code>, and tells you the
+        exact next command to run.
       </p>
 
       <div className="space-y-3">
@@ -223,20 +223,20 @@ function SkillsContent() {
                   <span className="font-bold text-[#2A8C6A]">{skill.stage}</span>
                   <span className="font-semibold text-[#181C20]">{skill.name}</span>
                   {skill.role === 'companion' && (
-                    <span className="text-xs font-medium text-[#2A8C6A]">built-in companion</span>
+                    <span className="text-xs font-medium text-[#2A8C6A]">built-in helper</span>
                   )}
                   {skill.context === 'fork' && (
-                    <span className="text-xs font-medium text-[#E86A4A]">context: fork</span>
+                    <span className="text-xs font-medium text-[#E86A4A]">fresh session</span>
                   )}
                   {skill.disableModelInvocation && (
                     <span className="text-xs font-medium text-[#E86A4A]">
-                      disable-model-invocation: true
+                      manual only
                     </span>
                   )}
                 </div>
                 <span className="font-mono text-xs text-[#5A626A]">
                   {skill.references.length > 0
-                    ? `${skill.references.length} ${skill.references.length === 1 ? 'reference' : 'references'}`
+                    ? `${skill.references.length} ${skill.references.length === 1 ? 'checklist' : 'checklists'}`
                     : 'standalone'}
                 </span>
               </div>
@@ -261,9 +261,10 @@ function AgentsContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        SpecFlow compiles a single canonical catalog into native agent conventions so teams mixing
-        Claude Code, OpenAI Codex CLI, Cursor, and Google Antigravity never suffer instruction
-        drift.
+        Use SpecFlow with one AI coding tool or switch between several on the same project. Every
+        tool reads the exact same specs in{' '}
+        <code className="font-mono text-xs text-[#181C20]">docs/specflow/</code> and follows the
+        same project rules.
       </p>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
@@ -275,10 +276,10 @@ function AgentsContent() {
             </div>
             <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">/deep-discover</p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-              Installs skills to <code className="font-mono text-[#181C20]">.claude/skills/</code>,
-              wires <code className="font-mono text-[#181C20]">CLAUDE.md</code> to import{' '}
-              <code className="font-mono text-[#181C20]">@AGENTS.md</code>, and adds secret read deny
-              rules in <code className="font-mono text-[#181C20]">.claude/settings.json</code>.
+              Adds skills to <code className="font-mono text-[#181C20]">.claude/skills/</code>,
+              links <code className="font-mono text-[#181C20]">CLAUDE.md</code> to{' '}
+              <code className="font-mono text-[#181C20]">@AGENTS.md</code>, and blocks reading secret
+              files in <code className="font-mono text-[#181C20]">.claude/settings.json</code>.
             </p>
           </div>
         </Reveal>
@@ -291,10 +292,9 @@ function AgentsContent() {
             </div>
             <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">$deep-discover</p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-              Installs skills to <code className="font-mono text-[#181C20]">.agents/skills/</code>,
-              merges root <code className="font-mono text-[#181C20]">AGENTS.md</code>, and configures{' '}
-              <code className="font-mono text-[#181C20]">sandbox_mode = &quot;workspace-write&quot;</code>{' '}
-              in <code className="font-mono text-[#181C20]">.codex/config.toml</code>.
+              Adds skills to <code className="font-mono text-[#181C20]">.agents/skills/</code>,
+              updates root <code className="font-mono text-[#181C20]">AGENTS.md</code>, and sets safe
+              workspace sandboxing in <code className="font-mono text-[#181C20]">.codex/config.toml</code>.
             </p>
           </div>
         </Reveal>
@@ -307,9 +307,9 @@ function AgentsContent() {
             </div>
             <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-              Reads root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
-              <code className="font-mono text-[#181C20]">.agents/skills/</code> natively with zero
-              duplicated rule files.
+              Uses root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
+              <code className="font-mono text-[#181C20]">.agents/skills/</code> cleanly with no
+              extra config folders.
             </p>
           </div>
         </Reveal>
@@ -322,30 +322,24 @@ function AgentsContent() {
             </div>
             <p className="mt-2 font-mono text-xs font-semibold text-[#2A8C6A]">@deep-discover</p>
             <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">
-              Discovers root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
-              <code className="font-mono text-[#181C20]">.agents/skills/</code> automatically across
-              agentic workflows.
+              Picks up root <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
+              <code className="font-mono text-[#181C20]">.agents/skills/</code> automatically right
+              after running <code className="font-mono text-[#181C20]">init --target antigravity</code>.
             </p>
           </div>
         </Reveal>
       </div>
 
       <CopyBlock
-        title="Clean Single-Agent Setup (--target)"
-        code={`# Install only .agents/skills/ + AGENTS.md (zero .claude/ or .codex/ clutter)
+        title="Install Only For the Tool You Use (--target)"
+        code={`# Clean setup for Antigravity, Cursor, or Windsurf only
 npx @alfifauzan/specflow init --yes --target antigravity
 
-# Install only Claude Code files (.claude/skills/, CLAUDE.md, AGENTS.md, settings.json)
+# Setup for Claude Code only (.claude/skills/, CLAUDE.md, AGENTS.md, settings.json)
 npx @alfifauzan/specflow init --yes --target claude
 
-# Combine specific targets (--agents remains supported as an alias)
+# Combine multiple tools (--agents is also supported)
 npx @alfifauzan/specflow init --yes --target cursor,claude`}
-      />
-
-      <CopyBlock
-        title="Syncing Canonical Catalog After Editing Skills"
-        code={`npm run sync:catalog
-npm run sync:check`}
       />
     </div>
   );
@@ -355,47 +349,44 @@ function SafetyContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        SpecFlow is engineered to protect existing repository configs, secrets, and release
-        branches without ever silently clobbering user files.
+        SpecFlow is safe to run in projects that already have custom AI instructions, config files,
+        and secret keys—it never silently overwrites your work.
       </p>
 
       <div className="divide-y divide-[#E5E7EB] rounded-xl border border-[#E5E7EB] bg-[#FFFFFF]">
         <div className="p-4 sm:p-5">
-          <p className="text-sm font-semibold text-[#181C20]">Deterministic Markdown Sentinels</p>
+          <p className="text-sm font-semibold text-[#181C20]">Safe Updates to Existing Rules</p>
           <p className="mt-1 text-xs leading-relaxed text-[#5A626A]">
             <code className="font-mono text-[#181C20]">AGENTS.md</code> and{' '}
-            <code className="font-mono text-[#181C20]">CLAUDE.md</code> only update content between{' '}
+            <code className="font-mono text-[#181C20]">CLAUDE.md</code> are only updated between{' '}
             <code className="font-mono text-[#181C20]">&lt;!-- specflow:start --&gt;</code> and{' '}
-            <code className="font-mono text-[#181C20]">&lt;!-- specflow:end --&gt;</code>. Custom
-            team instructions above or below stay untouched byte-for-byte.
+            <code className="font-mono text-[#181C20]">&lt;!-- specflow:end --&gt;</code>. Any team
+            rules written above or below stay untouched.
           </p>
         </div>
         <div className="p-4 sm:p-5">
-          <p className="text-sm font-semibold text-[#181C20]">Malformed JSON Recovery</p>
+          <p className="text-sm font-semibold text-[#181C20]">Protection for Broken JSON Configs</p>
           <p className="mt-1 text-xs leading-relaxed text-[#5A626A]">
-            If <code className="font-mono text-[#181C20]">.claude/settings.json</code> fails strict{' '}
-            <code className="font-mono text-[#181C20]">JSON.parse</code>, SpecFlow preserves your
-            original file untouched and emits{' '}
+            If <code className="font-mono text-[#181C20]">.claude/settings.json</code> has invalid
+            JSON syntax, SpecFlow leaves your original file untouched and saves a safe preview at{' '}
             <code className="font-mono text-[#181C20]">.claude/settings.specflow-suggested.json</code>.
           </p>
         </div>
         <div className="p-4 sm:p-5">
-          <p className="text-sm font-semibold text-[#181C20]">Strict Path-Traversal Whitelist</p>
+          <p className="text-sm font-semibold text-[#181C20]">Strict Path &amp; Conflict Protection</p>
           <p className="mt-1 text-xs leading-relaxed text-[#5A626A]">
-            Both <code className="font-mono text-[#181C20]">specflow add &lt;skill&gt;</code> and{' '}
-            <code className="font-mono text-[#181C20]">specflow override &lt;stack&gt;</code>{' '}
-            strictly validate input against <code className="font-mono text-[#181C20]">^[a-z0-9-]+$</code>{' '}
-            and bundled catalog IDs, rejecting <code className="font-mono text-[#181C20]">..</code>,{' '}
-            <code className="font-mono text-[#181C20]">/</code>, and{' '}
-            <code className="font-mono text-[#181C20]">\</code>. Override installation also runs an
-            atomic pre-flight conflict check so locally edited overrides are never partially
-            overwritten without <code className="font-mono text-[#181C20]">--force</code>.
+            Both <code className="font-mono text-[#181C20]">specflow add</code> and{' '}
+            <code className="font-mono text-[#181C20]">specflow override</code> only accept official
+            names and reject unsafe path characters (<code className="font-mono text-[#181C20]">..</code>,{' '}
+            <code className="font-mono text-[#181C20]">/</code>,{' '}
+            <code className="font-mono text-[#181C20]">\</code>). Existing local edits are never
+            overwritten unless you explicitly pass <code className="font-mono text-[#181C20]">--force</code>.
           </p>
         </div>
       </div>
 
       <CopyBlock
-        title=".claude/settings.json (Opt-In Secret Deny Rules)"
+        title=".claude/settings.json (Optional Secret File Protection)"
         code={`{
   "permissions": {
     "deny": [
@@ -409,7 +400,7 @@ function SafetyContent() {
       />
 
       <CopyBlock
-        title=".codex/config.toml (Opt-In Sandbox Guardrail)"
+        title=".codex/config.toml (Optional Workspace Sandbox)"
         code={`# SpecFlow safe Codex sandbox guardrail
 sandbox_mode = "workspace-write"`}
       />
@@ -421,53 +412,54 @@ function OverridesContent() {
   return (
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        Every SpecFlow skill separates <strong>Hard Gates</strong> (non-negotiable security, test,
-        and accuracy invariants) from <strong>Purpose Gates</strong> (domain and team style
-        preferences).
+        SpecFlow works with any language or framework out of the box. When you want skills to follow
+        specific rules for your stack (like Next.js, Laravel, Flutter, or Go) or your team&apos;s
+        conventions, add optional override files under{' '}
+        <code className="font-mono text-xs text-[#181C20]">.specflow/overrides/</code>.
       </p>
 
       <p className="text-sm leading-relaxed text-[#5A626A]">
-        To customize Purpose Gates without forking canonical skills, create an optional Markdown
-        file at{' '}
+        AI agents automatically read{' '}
         <code className="font-mono text-xs text-[#181C20]">
           .specflow/overrides/&lt;skill-name&gt;.md
-        </code>
-        . Agents load it automatically before executing that stage while Hard Gates stay locked.
+        </code>{' '}
+        before running that step, while core safety rules (like blocking secret reads and requiring
+        tests) always stay protected.
       </p>
 
       <CopyBlock
         title=".specflow/overrides/ui-system.md (Example)"
-        code={`# Repository Purpose Gate Overrides — ui-system
+        code={`# Project Custom Rules — ui-system
 
-- Canvas: Pure White (#FFFFFF) with Cool Studio Gray (#F6F7F8) stages.
-- Primary brand accent: Sage Teal (#2A8C6A); secondary hardware accent: Soft Coral (#E86A4A).
-- Static hosting target: Cloudflare Pages with strict public/_headers.`}
+- Canvas: Pure White (#FFFFFF) with light gray panels (#F6F7F8).
+- Primary brand accent: Teal (#2A8C6A); secondary accent: Coral (#E86A4A).
+- Static hosting target: Cloudflare Pages with security headers.`}
       />
 
       <CopyBlock
         title=".specflow/overrides/db-schema.md (Example)"
-        code={`# Repository Purpose Gate Overrides — db-schema
+        code={`# Project Custom Rules — db-schema
 
-- Primary key standard: UUIDv7 across all domain tables.
-- Audit retention: soft-delete customer entities with deleted_at TIMESTAMPTZ.`}
+- Primary keys: UUIDv7 across all main tables.
+- Soft-delete customer records using deleted_at TIMESTAMPTZ.`}
       />
 
       <CopyBlock
-        title="Install a Bundled Stack Preset Offline"
-        code={`# List all bundled stack override presets
+        title="Install an Official Framework Preset Offline"
+        code={`# See all built-in framework presets
 npx @alfifauzan/specflow override --list
 
-# Preview changes without touching disk
+# Preview files without writing to disk
 npx @alfifauzan/specflow override nextjs-app-router --dry-run
 
-# Apply preset safely into .specflow/overrides/
+# Add the preset to .specflow/overrides/
 npx @alfifauzan/specflow override nextjs-app-router`}
       />
 
       <div className="rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm font-semibold text-[#181C20]">
-            Bundled Stack Presets (<code className="font-mono text-xs">examples/overrides/</code>)
+            Built-In Framework Presets (<code className="font-mono text-xs">examples/overrides/</code>)
           </p>
           <a
             href="https://github.com/alfifauzan14/specflow/blob/main/examples/overrides/README.md"
@@ -479,10 +471,9 @@ npx @alfifauzan/specflow override nextjs-app-router`}
           </a>
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-[#5A626A]">
-          <code className="font-mono text-[#181C20]">specflow init</code> stays framework-neutral
-          while automatically detecting Next.js, Laravel, Flutter, and Go repositories to suggest
-          matching presets without auto-installing them. Install any preset offline with{' '}
-          <code className="font-mono text-[#181C20]">specflow override &lt;stack&gt;</code>:
+          During <code className="font-mono text-[#181C20]">specflow init</code>, SpecFlow
+          automatically detects Next.js, Laravel, Flutter, and Go projects and suggests the matching
+          preset for you to install whenever you want:
         </p>
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {STACK_PRESET_LINKS.map((preset) => (
@@ -513,21 +504,21 @@ function DoctorContent() {
     <div className="space-y-6">
       <p className="text-sm leading-relaxed text-[#5A626A]">
         Run <code className="font-mono text-xs text-[#181C20]">npx @alfifauzan/specflow doctor --strict</code>{' '}
-        locally or in GitHub Actions to enforce all 8 deterministic checks before merging pull
-        requests.
+        on your machine or inside GitHub Actions to verify your AI configs, safety rules, and saved
+        specs stay clean before merging changes.
       </p>
 
       <div className="rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
-        <p className="text-sm font-semibold text-[#181C20]">All 8 Deterministic Doctor Checks</p>
+        <p className="text-sm font-semibold text-[#181C20]">What Doctor Checks (8 Checks)</p>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-[#5A626A]">
-          <li>Valid YAML frontmatter across installed skills</li>
-          <li>Explicit negative triggers (&quot;Do not use for...&quot;) in every skill description</li>
-          <li>Strict &lt; 500 line cap on every installed <code className="font-mono text-[#181C20]">SKILL.md</code></li>
-          <li>Root <code className="font-mono text-[#181C20]">CLAUDE.md</code> imports <code className="font-mono text-[#181C20]">@AGENTS.md</code> <em>(adapter-aware: skipped cleanly on single-agent non-Claude setups)</em></li>
-          <li><code className="font-mono text-[#181C20]">.claude/settings.json</code> denies reading <code className="font-mono text-[#181C20]">.env</code>, <code className="font-mono text-[#181C20]">*.pem</code>, and <code className="font-mono text-[#181C20]">*.key</code> <em>(adapter-aware when Claude is configured)</em></li>
-          <li><code className="font-mono text-[#181C20]">.codex/config.toml</code> enforces safe <code className="font-mono text-[#181C20]">sandbox_mode</code> <em>(adapter-aware when Codex is configured)</em></li>
-          <li><code className="font-mono text-[#181C20]">ship-release</code> enforces <code className="font-mono text-[#181C20]">disable-model-invocation: true</code></li>
-          <li><code className="font-mono text-[#181C20]">docs/specflow/</code> contains zero unresolved placeholders or AI-slop buzzwords</li>
+          <li>Valid metadata headers on all installed skill files</li>
+          <li>Clear &quot;Do not use for...&quot; guardrails so skills trigger only when intended</li>
+          <li>Every installed <code className="font-mono text-[#181C20]">SKILL.md</code> stays concise under 500 lines</li>
+          <li>Root <code className="font-mono text-[#181C20]">CLAUDE.md</code> links to <code className="font-mono text-[#181C20]">@AGENTS.md</code> <em>(automatically skipped if you do not use Claude Code)</em></li>
+          <li><code className="font-mono text-[#181C20]">.claude/settings.json</code> blocks reading <code className="font-mono text-[#181C20]">.env</code>, <code className="font-mono text-[#181C20]">*.pem</code>, and <code className="font-mono text-[#181C20]">*.key</code> <em>(when Claude is configured)</em></li>
+          <li><code className="font-mono text-[#181C20]">.codex/config.toml</code> uses safe workspace sandboxing <em>(when Codex is configured)</em></li>
+          <li><code className="font-mono text-[#181C20]">ship-release</code> stays locked to manual-only invocation</li>
+          <li><code className="font-mono text-[#181C20]">docs/specflow/</code> has no unfinished <code className="font-mono text-[#181C20]">TODO</code> / <code className="font-mono text-[#181C20]">TBD</code> placeholders</li>
         </ol>
       </div>
 

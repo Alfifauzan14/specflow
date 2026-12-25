@@ -29,10 +29,10 @@ function MachineStagePlaceholder() {
     <section id="machine" className="border-b border-[#E5E7EB] bg-[#FFFFFF] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="mb-6 text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
-          Interactive 3D Patch Console
+          Interactive 3D Workflow Console
         </h2>
         <div className="flex h-[440px] items-center justify-center rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] font-mono text-xs text-[#5A626A]">
-          Loading 3D Spec Machine...
+          Loading 3D Workflow Console...
         </div>
       </div>
     </section>
@@ -50,13 +50,16 @@ export default function App() {
     const onHashChange = () => {
       const next = parseHashRoute(window.location.hash);
       setLocationState(next);
-      if (next.view === 'docs') {
-        window.scrollTo(0, 0);
-      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    if (locationState.view === 'docs') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [locationState.view, locationState.docSlug]);
 
   const navigate = useCallback((targetHash: string) => {
     const normalizedHash =

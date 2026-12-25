@@ -2,18 +2,18 @@
 
 **Product:** SpecFlow (`alfifauzan14/specflow`)  
 **Package:** `@alfifauzan/specflow` (npm, bin `specflow`)  
-**Version:** 1.1 (Baseline v0.1.x Shipped + v0.2.0 / v0.3.0 Engineering Spec)  
-**Status:** Approved for Implementation
+**Version:** 1.2 (v0.2.0 Shipped Live + v0.3.0 Roadmap Scope)  
+**Status:** Active Production Spec
 
 ---
 
 ## 1. Executive Summary & Engineering Metrics
 
-SpecFlow is an open-source, spec-driven workflow toolkit consisting of three tightly integrated surfaces:
+SpecFlow is an open-source workflow and offline CLI that helps developers and builders plan any project clearly before AI writes code. It consists of three tightly integrated surfaces:
 
-1. **Canonical 8-Skill Catalog (`catalog/skills/`)** — Agent-agnostic Markdown skills adhering to the Agent Skills open standard (`SKILL.md` with YAML frontmatter + structured `references/`).
-2. **Interactive Offline CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx @alfifauzan/specflow`) that installs, audits, inspects, and updates skills and repository overrides cleanly across Claude Code, OpenAI Codex CLI, and universal `AGENTS.md` agents.
-3. **Interactive 3D Web Showcase & Multi-Page Docs (`apps/web`)** — Static React + Vite + Tailwind CSS + Three.js site deployed on Cloudflare (`https://specflow.alfifauzan897.workers.dev`) featuring the 3D Patch Console, 4-stage animated workflow, interactive skill explorer, and 6-page technical documentation.
+1. **Canonical 8-Skill Catalog + Built-In `change-spec` Helper (`catalog/skills/`)** — Plain-English, agent-agnostic Markdown skills adhering to the Agent Skills open standard (`SKILL.md` with YAML frontmatter + structured `references/`).
+2. **Interactive Offline CLI (`packages/cli`)** — Zero-config Node.js CLI (`npx @alfifauzan/specflow`) that sets up, audits, tracks, and customizes skills and framework presets cleanly across Claude Code, OpenAI Codex CLI, Cursor, Antigravity, and universal `AGENTS.md` tools.
+3. **Interactive 3D Web Showcase & Multi-Page Docs (`apps/web`)** — Static React + Vite + Tailwind CSS + Three.js site deployed on Cloudflare (`https://specflow.alfifauzan897.workers.dev`) featuring the 3D Workflow Console, 4-step animated workflow, interactive skill explorer, and 6-page plain-English documentation (including full CLI command & flag reference).
 
 ### Core Engineering KPIs
 
@@ -69,9 +69,9 @@ Every skill in `catalog/skills/<skill-name>/SKILL.md` MUST satisfy these univers
 
 | Milestone | Command | Synopsis | Specification & Safety Constraints |
 | :--- | :--- | :--- | :--- |
-| **`v0.2.0`** | **`status`** *(Done)* | `npx @alfifauzan/specflow status [--json]` | Inspects `docs/specflow/` offline and prints stage-by-stage completion (`01`–`08`), parsed Finish Gate (`GATE: PASS` / `GATE: OPEN` / `MISSING`), remaining unchecked tasks in `04-tasks.md`, and the exact next skill command to run. |
-| **`v0.2.0`** | **`init --target`** | `npx @alfifauzan/specflow init --target <claude\|codex\|cursor\|antigravity\|universal\|all>` | Clean single-agent or multi-agent installation without cluttering the repo root with unused `.claude/` or `.codex/` folders (preserves `--agents` as a backward-compatible alias). Pairs with adapter-aware `specflow doctor --strict` so single-agent setups pass cleanly with zero false warnings. |
-| **`v0.2.0`** | **`override`** | `npx @alfifauzan/specflow override <stack> [--list] [--dry-run] [--force]` | Copies validated bundled stack override presets (`nextjs-app-router`, `laravel-inertia`, `flutter`, `go-rest-api`, etc.) into `.specflow/overrides/` using strict `^[a-z0-9-]+$` + bundled allowlist checks. Never overwrites existing user overrides unless `--force` is passed. `detector.ts` suggests matching presets during `init`. |
+| **`v0.2.0`** | **`status`** *(Shipped)* | `npx @alfifauzan/specflow status [--json]` | Inspects `docs/specflow/` offline and prints stage-by-stage completion (`01`–`08`), parsed Finish Gate (`GATE: PASS` / `GATE: OPEN` / `MISSING`), remaining unchecked tasks in `04-tasks.md`, and the exact next skill command to run. |
+| **`v0.2.0`** | **`init --target`** *(Shipped)* | `npx @alfifauzan/specflow init --target <claude\|codex\|cursor\|antigravity\|windsurf\|universal\|all>` | Clean single-agent or multi-agent installation without cluttering the repo root with unused `.claude/` or `.codex/` folders (preserves `--agents` as a backward-compatible alias). Pairs with adapter-aware `specflow doctor --strict` so single-agent setups pass cleanly with zero false warnings. |
+| **`v0.2.0`** | **`override`** *(Shipped)* | `npx @alfifauzan/specflow override <stack> [--list] [--dry-run] [--force] [--json]` | Copies validated bundled stack override presets (`nextjs-app-router`, `laravel-inertia`, `flutter`, `go-rest-api`, etc.) into `.specflow/overrides/` using strict `^[a-z0-9-]+$` + bundled allowlist checks. Never overwrites existing user overrides unless `--force` is passed. `detector.ts` suggests matching presets during `init`. |
 | **`v0.3.0`** | **`diff`** | `npx @alfifauzan/specflow diff [--json]` | Compares installed skills (`.claude/skills/`, `.agents/skills/`) against bundled canonical skills and classifies each as `CURRENT`, `OUTDATED`, `MISSING`, or `MODIFIED`. |
 | **`v0.3.0`** | **`update`** | `npx @alfifauzan/specflow update [--dry-run] [--force]` | Safely upgrades `OUTDATED` installed skills (plus `references/`) from the bundled catalog while preserving `MODIFIED` local skills unless `--force` is passed and leaving `.specflow/overrides/` untouched. |
 | **`v0.3.0`** | **`doctor` (Checks 9–10)** | `npx @alfifauzan/specflow doctor [--strict] [--json]` | Adds Check 9 (validates `.specflow/overrides/*.md` filenames against valid skill IDs and scans for unresolved placeholders or unsafe secret-read directives) and Check 10 (verifies required `references/` files exist for installed skills). |

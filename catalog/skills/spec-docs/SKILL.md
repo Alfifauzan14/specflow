@@ -1,11 +1,11 @@
 ---
 name: spec-docs
-description: Converts docs/specflow/01-discovery.md into formal product requirements (02-prd.md), technical architecture with mandatory Architecture Decision Record trade-offs (03-architecture.md), atomic vertical-slice tasks with testable acceptance criteria (04-tasks.md), and root AGENTS.md. Do not use for running discovery interviews, writing application source code, or bypassing 01-discovery.md.
+description: Turns your discovery answers in docs/specflow/01-discovery.md into clear project blueprints: product requirements (02-prd.md), technical architecture with key trade-offs (03-architecture.md), a step-by-step task list (04-tasks.md), and shared project rules (AGENTS.md). Do not use for running discovery interviews, writing application source code, or skipping 01-discovery.md.
 ---
 
 # 02 — Spec Docs
 
-Compile locked discovery answers from `docs/specflow/01-discovery.md` into traceable, execution-ready specifications and repository-level agent rules.
+Turn your approved answers in `docs/specflow/01-discovery.md` into clear, ready-to-build project specs and shared AI agent rules.
 
 ## Anti-Slop Engineering Principles
 

@@ -11,21 +11,21 @@ export interface GuardrailSwitch {
 export const GUARDRAIL_SWITCHES: readonly GuardrailSwitch[] = [
   {
     id: 'secretDeny',
-    label: 'Secret Read Deny Rules',
+    label: 'Block Reading Secret Files',
     configTarget: '.claude/settings.json',
-    rule: 'Blocks .env, .env.*, *.pem, and *.key reads.',
+    rule: 'Stops AI agents from reading .env, .env.*, *.pem, and *.key files.',
   },
   {
     id: 'forkedAudit',
-    label: 'Isolated Security Context',
+    label: 'Independent Security Review',
     configTarget: 'security-audit/SKILL.md',
-    rule: 'Runs STRIDE review inside context: fork.',
+    rule: 'Checks security in a fresh session (context: fork) for unbiased results.',
   },
   {
     id: 'manualRelease',
-    label: 'Human Release Lock',
+    label: 'Manual Release Approval',
     configTarget: 'ship-release/SKILL.md',
-    rule: 'Enforces disable-model-invocation: true.',
+    rule: 'Requires your explicit command before preparing a release (manual only).',
   },
 ] as const;
 
@@ -38,8 +38,8 @@ export const ARTIFACT_MARQUEE = [
   '06-ui-system.md',
   '07-security-report.md',
   '08-qa-checklist.md',
-  'Zero Network CLI',
-  'Sentinel Safe Merge',
+  '100% Offline CLI',
+  'Safe Config Merge',
 ] as const;
 
 export interface SkillOverviewCopy {
@@ -51,67 +51,67 @@ export interface SkillOverviewCopy {
 
 export const SKILL_OVERVIEW_COPY: Readonly<Record<string, SkillOverviewCopy>> = {
   'deep-discover': {
-    modeLabel: 'interview',
-    oneLine: 'Interactive multi-round interview locking actors, invariants, and non-goals.',
+    modeLabel: 'planning',
+    oneLine: 'Asks quick questions to clarify your app idea, users, and edge cases.',
     explanation:
-      'Runs a structured multi-round discovery interview (3–5 focused questions per round, prioritizing interactive multiple-choice prompts with recommended defaults and compact A/B/C fallback) before any code is written. It surfaces actors, RBAC rules, idempotency, LAN/offline constraints, failure modes, and explicit v1.0 non-goals.',
-    hardGate: 'Zero application source code may be written during discovery.',
+      'Guides you through short multiple-choice rounds (3–5 questions at a time with helpful defaults) before any code is written. It clarifies who uses the app, permissions, edge cases, network or offline limits, and what to leave out of v1.',
+    hardGate: 'No source code may be written during planning—only your discovery brief.',
   },
   'spec-docs': {
-    modeLabel: 'specs + ADR',
-    oneLine: 'Generates PRD, ADR trade-offs, slice tasks, and AGENTS.md.',
+    modeLabel: 'blueprints',
+    oneLine: 'Turns your answers into clear requirements, architecture, tasks, and AI rules.',
     explanation:
-      'Compiles locked answers from 01-discovery.md into formal product requirements, a technical architecture document with mandatory Architecture Decision Record trade-offs, and an ordered vertical-slice task checklist. It also safely merges repository rules into root AGENTS.md using sentinel markers.',
-    hardGate: 'Requires 01-discovery.md, an ADR trade-off table, and testable Acceptance Criteria per task.',
+      'Converts 01-discovery.md into organized project files: a product spec (PRD), technical architecture with key trade-offs, a step-by-step task checklist, and shared rules in AGENTS.md so every AI tool follows the same plan.',
+    hardGate: 'Requires 01-discovery.md first, clear technical trade-offs, and testable task checklists.',
   },
   'db-schema': {
-    modeLabel: 'data model',
-    oneLine: 'Normalized DDL, integer-cent money, indexes, and migrations.',
+    modeLabel: 'database',
+    oneLine: 'Plans clean database tables, relationships, indexes, and safe migrations.',
     explanation:
-      'Designs a normalized, database-enforced schema specification covering primary and foreign keys, CHECK constraints, query-aligned composite indexes, and reversible expand-and-contract migrations. It eliminates silent data corruption and rounding bugs before any ORM or migration runs.',
-    hardGate: 'Monetary fields must use BIGINT minor units + ISO currency codes—never FLOAT or DOUBLE.',
+      'Designs your database structure before coding starts—including table relationships, validation rules, query indexes, duplicate-request protection, and reversible migrations. Skips cleanly if your project does not need a database.',
+    hardGate: 'Money fields must use exact integer minor units (like cents)—never floating-point numbers.',
   },
   'ui-system': {
-    modeLabel: 'design tokens',
-    oneLine: 'Flat design tokens, states, and 3-viewport layout gates.',
+    modeLabel: 'design',
+    oneLine: 'Sets colors, typography, UI states, and desktop/mobile layout rules.',
     explanation:
-      'Defines the visual art direction, WCAG 2.1 AA+ color tokens, typography scale, four component states (Default, Loading, Empty, Error), and plain human copy standards. It prevents generic AI visual clutter and enforces responsive verification across desktop, tablet, and mobile screens.',
-    hardGate: 'Bans unrequested gradients, neon glow, and pill spam; enforces 1440px, 820px, and 390px checks.',
+      'Creates a clean visual guide covering readable colors, typography, plain human copy, and all four UI states (default, loading, empty, error). Prevents generic AI clutter and checks desktop, tablet, and phone layouts.',
+    hardGate: 'Bans cluttered AI styling and verifies responsive layouts across 1440px, 820px, and 390px screens.',
   },
   'build-slice': {
-    modeLabel: '1 slice / run',
-    oneLine: 'Ships strictly one unchecked task with passing tests.',
+    modeLabel: '1 task / run',
+    oneLine: 'Builds one small task from your checklist and verifies it with tests.',
     explanation:
-      'Executes exactly one unchecked vertical slice from 04-tasks.md end-to-end while reading all locked specs first. It enforces strict TypeScript typing, explicit empty/loading/error handling, and clean diffs without touching unrelated modules.',
-    hardGate: 'Strictly one unchecked slice per run; build and unit tests must pass before ticking the box.',
+      'Picks the next unchecked task from 04-tasks.md, reads your saved specs first, and builds that single feature end-to-end with proper loading, empty, and error handling—without touching unrelated files.',
+    hardGate: 'Strictly one task per run; the build and automated tests must pass before checking it off.',
   },
   'security-audit': {
-    modeLabel: 'context: fork',
-    oneLine: 'Isolated STRIDE-lite audit with prod-scoped deps and file:line patches.',
+    modeLabel: 'fresh session',
+    oneLine: 'Reviews your code and configs for security risks and gives exact fixes.',
     explanation:
-      'Audits the repository inside an isolated context: fork session so security reviews stay objective. It sweeps AuthN/AuthZ/IDOR, traversal, SSRF, injection, and secret/.env guardrails, separates production dependencies (npm audit --omit=dev) from dev-only tooling, and checks engine/peer compatibility before recommending major upgrades.',
-    hardGate: 'Isolated context: fork; prod-scoped dependency triage + Compatibility Gate + exact file:line patches.',
+      'Runs in a separate, clean session (context: fork) so security checks stay objective. It checks login/permissions, unsafe inputs, leaked secrets, and production dependencies (separating dev tools from real app risks), with exact file and line fixes.',
+    hardGate: 'Runs in an isolated session, audits production dependencies, and gives exact file:line fixes.',
   },
   'verify-qa': {
-    modeLabel: 'live QA gate',
-    oneLine: '1-to-1 discovery traceability + live browser runtime verification.',
+    modeLabel: 'real QA',
+    oneLine: 'Tests every planned user flow and verifies web apps in a live browser.',
     explanation:
-      'Verifies the built codebase against every user journey, failure mode, and non-functional budget locked in 01-discovery.md and 02-prd.md. Beyond builds and unit tests, it enforces an Anti Paper Compliance Live Browser Hard Gate on Web/UI apps covering real clicks, rapid interactions, LAN/non-HTTPS APIs, and @media print layouts.',
-    hardGate: 'Live browser runtime verification required for Web/UI surfaces—no paper-compliance GATE: PASS.',
+      'Checks your built project against every user flow and edge case saved in 01-discovery.md. Beyond running builds and unit tests, it tests web apps in a real browser to catch broken clicks, print layouts, local-network bugs, and console errors.',
+    hardGate: 'Web and UI apps must pass live browser checks—reading code alone is never enough.',
   },
   'ship-release': {
     modeLabel: 'manual only',
-    oneLine: 'Manual release gate drafting CHANGELOG.md without auto-push.',
+    oneLine: 'Checks release readiness, drafts CHANGELOG.md, and waits for your approval.',
     explanation:
-      'Acts as a strict manual release checklist that confirms upstream security and QA gates passed, verifies npm tarball contents, and drafts Keep a Changelog release notes. It hands exact copy-ready tag and publish commands to the human maintainer.',
-    hardGate: 'disable-model-invocation: true; blocks release on Critical/High issues and never auto-pushes.',
+      'Runs a final release check to confirm security and QA passed, inspects package files, and writes clear release notes in CHANGELOG.md. It prints ready-to-copy commands so you stay in control of when to tag, push, or publish.',
+    hardGate: 'Can only be run manually; blocks release on serious bugs and never auto-pushes code.',
   },
   'change-spec': {
-    modeLabel: 'auto-included',
-    oneLine: 'Propagates mid-project requirement changes cleanly across docs/specflow/01–08, migrations, and tests.',
+    modeLabel: 'included',
+    oneLine: 'Updates your specs, tasks, and tests cleanly when requirements change mid-project.',
     explanation:
-      'Handles mid-sprint requirement changes without letting locked specs drift behind code. Before editing routes, schemas, or tests, it audits every file in docs/specflow/, updates affected specs with a dated Change Log entry, plans reversible migrations, and schedules follow-up vertical slices.',
-    hardGate: 'Must audit and synchronize all impacted specs (01–08), plan reversible DB migrations, and log the change before closing.',
+      'When a client or team changes a feature halfway through a project, this built-in helper finds every affected file in docs/specflow/, updates the plan, records why it changed, plans safe database migrations, and schedules follow-up tasks and tests.',
+    hardGate: 'Updates every affected spec (01–08), plans safe migrations, and logs the change before finishing.',
   },
 };
 
@@ -124,39 +124,39 @@ export interface FaqItem {
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: 'why-specflow',
-    question: 'Why SpecFlow instead of direct prompting?',
+    question: 'Why use SpecFlow instead of just chatting with AI?',
     answer:
-      'SpecFlow writes versioned Markdown specs into docs/specflow/ before coding begins so decisions survive session compaction and stay identical across Claude Code, Codex CLI, Cursor, and Antigravity.',
+      'Chat history gets long, compressed, or lost when you switch tools. SpecFlow saves your plan as plain Markdown files inside docs/specflow/ before coding begins, so Claude Code, Codex CLI, Cursor, and Antigravity all follow the exact same blueprint.',
   },
   {
     id: 'existing-configs',
-    question: 'Will init overwrite my existing CLAUDE.md or AGENTS.md?',
+    question: 'Will SpecFlow overwrite my existing CLAUDE.md or AGENTS.md?',
     answer:
-      'Never. Updates are strictly scoped between <!-- specflow:start --> and <!-- specflow:end --> markers. Custom rules above or below stay untouched byte-for-byte.',
+      'No. SpecFlow only writes inside <!-- specflow:start --> and <!-- specflow:end --> markers. Everything else you already wrote stays untouched.',
   },
   {
     id: 'malformed-json',
-    question: 'What happens if .claude/settings.json has invalid JSON?',
+    question: 'What happens if my .claude/settings.json has a syntax error?',
     answer:
-      'SpecFlow aborts safely without modifying your broken file and writes a clean .claude/settings.specflow-suggested.json preview for manual review.',
+      'SpecFlow never overwrites a broken settings file. It leaves your original file untouched and saves a clean preview at .claude/settings.specflow-suggested.json for you to review.',
   },
   {
     id: 'offline-cli',
-    question: 'Does the CLI make network calls or collect telemetry?',
+    question: 'Does the CLI send data online or collect telemetry?',
     answer:
-      'Zero runtime network calls and zero telemetry. All 8 core pipeline skills, the built-in change-spec companion, nested references/, and 4 stack override presets are bundled inside the npm package at build time.',
+      'No—zero network calls and zero tracking. All 8 skills, the built-in change-spec helper, checklists, and 4 framework presets are bundled directly inside the npm package.',
   },
   {
     id: 'overrides-and-doctor',
-    question: 'How do .specflow/overrides/ and doctor --strict work?',
+    question: 'Can I customize SpecFlow for Next.js, Laravel, Flutter, or Go?',
     answer:
-      'Run npx @alfifauzan/specflow override <stack> (or add .specflow/overrides/<skill>.md) to tune Purpose Gates while keeping Hard Gates locked. Run npx @alfifauzan/specflow doctor --strict in CI—Checks 4–6 are adapter-aware so single-agent --target setups pass cleanly.',
+      'Yes. Run npx @alfifauzan/specflow override <stack> (or add your own Markdown rules in .specflow/overrides/) to adapt SpecFlow to your stack while keeping safety rules active. You can also run npx @alfifauzan/specflow doctor --strict in CI to keep configs healthy.',
   },
   {
     id: 'license-contribute',
-    question: 'Is SpecFlow MIT-licensed for commercial teams?',
+    question: 'Is SpecFlow free to use for commercial or client projects?',
     answer:
-      'Yes. SpecFlow is MIT-licensed with zero backend server, no accounts, and no bundled proxy—every skill runs directly on your own coding agent subscription.',
+      'Yes. SpecFlow is 100% open-source under the MIT License with no account, server, or extra subscription—it runs directly on top of the AI coding tool you already use.',
   },
 ] as const;
 

@@ -1,11 +1,11 @@
 ---
 name: deep-discover
-description: Conducts a structured, multi-round root-cause discovery interview to lock actors, RBAC, data invariants, idempotency, concurrency, offline/failure modes, and explicit non-goals in docs/specflow/01-discovery.md. Do not use for writing application source code, refactoring modules, or drafting PRD, schema, or UI specs directly.
+description: Guides you through short multiple-choice planning rounds to clarify your project idea, users, permissions, edge cases, failure scenarios, and v1 boundaries in docs/specflow/01-discovery.md before any coding starts. Do not use for writing application source code, refactoring modules, or drafting PRD, database, or UI specs directly.
 ---
 
 # 01 — Deep Discover
 
-Transform any raw product idea or feature prompt into a rigorous, ambiguity-free discovery specification saved to `docs/specflow/01-discovery.md`.
+Turn any raw project or feature idea into a clear, agreed discovery brief saved to `docs/specflow/01-discovery.md` before writing code.
 
 ## Anti-Slop Engineering Principles
 

@@ -1,12 +1,12 @@
 ---
 name: security-audit
-description: Performs an isolated STRIDE-lite security audit of the codebase, configurations, and data schemas with production-scoped dependency triage and upgrade compatibility checks, recording severity-ranked findings with exact file:line references and concrete patches in docs/specflow/07-security-report.md. Do not use for implementing new product features, styling UI components, or auto-pushing fixes without maintainer review.
+description: Runs an independent security review of your codebase, configs, and database design in a fresh session—checking auth, unsafe inputs, secrets, production dependencies, and upgrade compatibility—and saves ranked findings with exact file:line fixes in docs/specflow/07-security-report.md. Do not use for building new product features, styling UI components, or auto-pushing fixes without human review.
 context: fork
 ---
 
-# 06 — Security Audit (Isolated Fork)
+# 06 — Security Audit (Isolated Session)
 
-Execute an objective, isolated (`context: fork`) STRIDE-lite security audit of the repository and write an evidence-backed report to `docs/specflow/07-security-report.md`.
+Run an independent (`context: fork`) security review of the project and save an evidence-backed report with exact fixes to `docs/specflow/07-security-report.md`.
 
 ## Anti-Slop Engineering Principles
 

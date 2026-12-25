@@ -9,14 +9,14 @@
 
 ## Apa Itu SpecFlow?
 
-**SpecFlow** adalah pipeline rekayasa perangkat lunak berbasis spesifikasi (*spec-driven*) yang berisi **8 skill inti + 1 built-in companion (`/change-spec`)** dan **CLI offline** (`@alfifauzan/specflow`).
+**SpecFlow** adalah alur kerja (*workflow*) open-source dan **CLI offline** (`@alfifauzan/specflow`) yang membantu Anda **merencanakan proyek dengan jelas sebelum AI mulai menulis kode**.
 
-Alih-alih membiarkan AI coding agent langsung menulis kode secara acak (*vibe coding*), SpecFlow memandu agent mengunci dokumen spesifikasi berversi di dalam `docs/specflow/` terlebih dahulu — lalu mengeksekusi pembangunan secara terukur, satu *vertical slice* per langkah, lengkap dengan audit keamanan terisolasi dan QA browser nyata berbasis bukti.
+Alih-alih langsung meminta AI coding menebak-nebak dari chat panjang, SpecFlow memandu AI menyusun dokumen spesifikasi berurutan di dalam folder `docs/specflow/` — mulai dari perencanaan fitur, struktur database, desain tampilan, pengerjaan satu tugas per langkah, audit keamanan, pengujian browser nyata, sampai checklist rilis.
 
-Mendukung secara natif:
-- **Claude Code** (trigger `/`, `--target claude`)
-- **OpenAI Codex CLI** (trigger `$`, `--target codex`)
-- **Cursor, Windsurf, Google Antigravity, dan agen `AGENTS.md` universal** (trigger `@`, `--target antigravity` / `cursor` / `universal`)
+Bisa dipakai langsung di:
+- **Claude Code** (awalan `/`, `--target claude`)
+- **OpenAI Codex CLI** (awalan `$`, `--target codex`)
+- **Cursor, Windsurf, Google Antigravity, dan agen `AGENTS.md` lainnya** (awalan `@`, `--target antigravity` / `cursor` / `universal`)
 
 ---
 
@@ -58,19 +58,19 @@ Setiap skill akan menyimpan artefak terkunci di `docs/specflow/`, menampilkan st
 
 ---
 
-## Pipeline 8 Skill + Built-In Companion
+## Alur 8 Skill + Helper Bawaan
 
-| Tahap | Skill | Artefak Output | Hard Gate Utama |
+| Tahap | Skill | File yang Dibuat | Penjelasan Singkat |
 | :--- | :--- | :--- | :--- |
-| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | Wawancara pilihan ganda interaktif; dilarang menulis kode aplikasi |
-| **02** | `spec-docs` | `02-prd.md`, `03-architecture.md`, `04-tasks.md`, `AGENTS.md` | Wajib memuat tabel trade-off ADR & kriteria penerimaan yang bisa diuji |
-| **03** | `db-schema` | `docs/specflow/05-db-schema.md` | DDL ternormalisasi, `CHECK` constraint, mata uang integer minor-unit (bukan `FLOAT`) |
-| **04** | `ui-system` | `docs/specflow/06-ui-system.md` | Token warna flat WCAG AA+, larangan anti-slop, cek responsif `1440px` / `820px` / `390px` |
-| **05** | `build-slice` | `src/` + tests + update `04-tasks.md` | Ketat 1 tugas belum tercentang per eksekusi; build & unit test wajib lulus sebelum dicentang |
-| **06** | `security-audit` | `docs/specflow/07-security-report.md` | Audit STRIDE-lite terisolasi (`context: fork`), `npm audit --omit=dev` (prod vs dev) & Compatibility Gate |
-| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | Traceability 1-ke-1 + Anti Paper Compliance Live Browser Hard Gate (LAN/non-HTTPS, `@media print`, race condition) |
-| **08** | `ship-release` | `CHANGELOG.md` + checklist rilis | `disable-model-invocation: true` (manual saja); blokir jika ada temuan Critical/High; tidak pernah auto-push |
-| **`+`** | `change-spec` *(Built-in Companion)* | Sinkronisasi `docs/specflow/01`–`08` + Change Log + task | Otomatis ikut terpasang di `init`; menyinkronkan perubahan kebutuhan di tengah proyek beserta migrasi DB & test |
+| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | Mengajukan pertanyaan pilihan ganda singkat untuk memperjelas ide, pengguna, skenario gagal, dan batas fitur v1 (belum menulis kode) |
+| **02** | `spec-docs` | `02-prd.md`, `03-architecture.md`, `04-tasks.md`, `AGENTS.md` | Mengubah jawaban discovery menjadi spesifikasi fitur, arsitektur, daftar tugas bertahap, dan aturan proyek untuk AI |
+| **03** | `db-schema` | `docs/specflow/05-db-schema.md` | Merancang tabel database, relasi, validasi, kolom uang angka bulat (bukan desimal/float), dan migrasi aman |
+| **04** | `ui-system` | `docs/specflow/06-ui-system.md` | Menetapkan warna, ukuran teks, kondisi UI (normal/loading/kosong/error), dan kerapihan layar desktop/tablet/HP |
+| **05** | `build-slice` | `src/` + tests + update `04-tasks.md` | Mengerjakan tepat 1 tugas belum selesai per sesi; mencentang tugas hanya jika build dan tes otomatis lulus |
+| **06** | `security-audit` | `docs/specflow/07-security-report.md` | Memeriksa celah keamanan di sesi terpisah (`context: fork`), cek dependensi produksi, dan beri saran perbaikan per baris |
+| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | Menguji semua alur pengguna yang direncanakan dan memeriksa aplikasi web langsung di browser nyata |
+| **08** | `ship-release` | `CHANGELOG.md` + checklist rilis | Pemeriksaan rilis manual saja (`disable-model-invocation: true`), menyusun catatan rilis tanpa pernah auto-push |
+| **`+`** | `change-spec` *(Helper Bawaan)* | Update `docs/specflow/01`–`08` + daftar tugas | Otomatis ikut terpasang saat `init`; merapikan semua dokumen, migrasi database, dan tes bila kebutuhan berubah di tengah jalan |
 
 ---
 

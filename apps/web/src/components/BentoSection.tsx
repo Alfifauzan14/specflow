@@ -30,26 +30,26 @@ import { Reveal } from './Reveal';
 const ARCHITECTURE_ROWS = [
   {
     id: 'merge',
-    title: 'Non-destructive merge',
-    description: 'Preserves custom rules in AGENTS.md and CLAUDE.md via HTML sentinels.',
+    title: 'Safe config updates',
+    description: 'Adds SpecFlow rules to AGENTS.md and CLAUDE.md without deleting your custom notes.',
     icon: GitMerge,
   },
   {
     id: 'json-safety',
-    title: 'Malformed JSON safety',
-    description: 'Never clobbers broken settings.json; writes a suggested preview instead.',
+    title: 'Never breaks JSON configs',
+    description: 'If settings.json has invalid syntax, leaves it untouched and writes a safe preview file.',
     icon: ShieldAlert,
   },
   {
     id: 'path-shield',
-    title: 'Path-traversal shield',
-    description: 'Whitelists specflow add strictly against canonical ^[a-z0-9-]+$ IDs.',
+    title: 'Safe file path checks',
+    description: 'Only accepts official skill and stack preset names—blocks unsafe path characters.',
     icon: Lock,
   },
   {
     id: 'doctor-audits',
-    title: '8 automated CI audits',
-    description: 'Verifies frontmatter, sandboxes, and zero placeholders in docs/specflow/.',
+    title: '8 automatic health checks',
+    description: 'Checks configs, safety settings, and incomplete notes in docs/specflow/ before you ship.',
     icon: CheckCircle2,
   },
 ] as const;
@@ -142,7 +142,7 @@ export function BentoSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal variant="masked-heading" className="mb-6">
           <h2 className="text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
-            Safe defaults, zero config drift.
+            Safe by default, built for real projects.
           </h2>
         </Reveal>
 
@@ -154,7 +154,7 @@ export function BentoSection() {
                 <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
                     <Sliders className="h-4 w-4 text-[#E86A4A]" strokeWidth={1.5} />
-                    <span>Human-in-the-Loop Approval Gate</span>
+                    <span>Built-In Safety Guardrails</span>
                   </div>
                   <span
                     key={allGuardsActive ? 'ready' : 'blocked'}
@@ -216,8 +216,8 @@ export function BentoSection() {
                   />
                   <p className="text-xs font-medium text-[#181C20]">
                     {allGuardsActive
-                      ? 'READY — All 3 guardrails armed for safe spec-driven runs.'
-                      : 'BLOCKED — Re-enable all guardrails before releasing.'}
+                      ? 'READY — All 3 safety guardrails are active.'
+                      : 'BLOCKED — Turn all safety guardrails back on before shipping.'}
                   </p>
                 </div>
                 {!allGuardsActive && (
@@ -242,7 +242,7 @@ export function BentoSection() {
                 <div className="flex items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#181C20]">
                     <Terminal className="h-4 w-4 text-[#2A8C6A]" strokeWidth={1.5} />
-                    <span>Zero-Drift Single Source of Truth</span>
+                    <span>Works Safely With Any Repo</span>
                   </div>
                   <span className="font-mono text-xs text-[#5A626A]">Offline CLI</span>
                 </div>

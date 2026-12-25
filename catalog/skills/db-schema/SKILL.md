@@ -1,11 +1,11 @@
 ---
 name: db-schema
-description: Designs a normalized, constraint-enforced database schema specification in docs/specflow/05-db-schema.md covering tables, foreign keys, CHECK constraints, integer minor-unit money columns, idempotency keys, query-aligned composite indexes, and reversible migrations. Do not use for styling UI layouts, executing ad-hoc production SQL, or bypassing 02-prd.md.
+description: Plans a clean, reliable database design in docs/specflow/05-db-schema.md covering tables, relationships, validation constraints, exact integer money fields, duplicate-request keys, query indexes, and reversible migrations. Do not use for styling UI layouts, running ad-hoc production SQL, or skipping 02-prd.md.
 ---
 
 # 03 — DB Schema
 
-Translate `docs/specflow/02-prd.md` and `docs/specflow/03-architecture.md` into a normalized, production-hardened database specification saved to `docs/specflow/05-db-schema.md`.
+Turn `docs/specflow/02-prd.md` and `docs/specflow/03-architecture.md` into a clean, safe database plan saved to `docs/specflow/05-db-schema.md`.
 
 ## Anti-Slop Engineering Principles
 

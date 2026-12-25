@@ -1,11 +1,11 @@
 ---
 name: verify-qa
-description: Performs 1-to-1 QA traceability mapping every user journey, edge case, and non-functional requirement from docs/specflow/01-discovery.md and 02-prd.md to executed automated tests and live browser runtime verification, recording real pass/fail counts in docs/specflow/08-qa-checklist.md. Do not use for implementing new features, altering locked specs, or publishing releases directly.
+description: Verifies every user flow, edge case, and requirement from docs/specflow/01-discovery.md and 02-prd.md using real automated tests and live browser runtime checks, saving clear pass/fail results in docs/specflow/08-qa-checklist.md. Do not use for building new features, changing saved specs, or publishing releases directly.
 ---
 
 # 07 — Verify QA
 
-Verify the implemented repository against every locked journey, edge case, and non-functional budget using real runtime evidence (Anti Paper Compliance), writing reproducible results to `docs/specflow/08-qa-checklist.md`.
+Verify the built project against every planned user flow, edge case, and quality target using real test runs and live browser checks, saving clear evidence to `docs/specflow/08-qa-checklist.md`.
 
 ## Anti-Slop Engineering Principles
 

@@ -5,8 +5,8 @@
 <h1>SpecFlow</h1>
 
 <p>
-  <strong>Lock the spec before the agent writes code.</strong><br />
-  An open-source, 8-skill engineering pipeline (+ built-in <code>/change-spec</code> companion) and offline CLI writing versioned Markdown specs to <code>docs/specflow/</code> — synced natively across Claude Code (<code>/</code>), OpenAI Codex CLI (<code>$</code>), Cursor, and Antigravity (<code>@</code>).
+  <strong>Plan your project before AI writes code.</strong><br />
+  An open-source workflow and offline CLI that turns any idea into clear, step-by-step project specs in <code>docs/specflow/</code> — ready for Claude Code (<code>/</code>), OpenAI Codex CLI (<code>$</code>), Cursor, and Antigravity (<code>@</code>).
 </p>
 
 <p>
@@ -31,24 +31,24 @@
 </div>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/alfifauzan14/specflow/main/docs/assets/pipeline-overview.svg" alt="SpecFlow 8-skill spec-driven engineering pipeline diagram" width="100%" />
+  <img src="https://raw.githubusercontent.com/alfifauzan14/specflow/main/docs/assets/pipeline-overview.svg" alt="SpecFlow 8-skill spec-driven workflow overview diagram" width="100%" />
   <br />
-  <sub>One canonical skill catalog compiles cleanly to Claude Code, OpenAI Codex CLI, Cursor, and Antigravity with deterministic <code>GATE: PASS</code> handoffs.</sub>
+  <sub>One shared workflow that guides Claude Code, OpenAI Codex CLI, Cursor, and Antigravity step by step—from idea to verified release.</sub>
 </p>
 
 ---
 
 ## Why SpecFlow?
 
-AI coding agents write code fast, but unstructured prompting breaks down as soon as context compacts, sessions switch tools, requirements change mid-sprint, or runtime browser bugs slip past unit tests. SpecFlow replaces chat-only instructions with **version-controlled specifications and verifiable stage gates**:
+AI coding tools write code quickly, but chatting without a plan breaks down fast: context gets forgotten, switching tools creates messy configs, mid-project changes leave outdated docs behind, and real browser bugs slip past unit tests. SpecFlow fixes this by saving your plan as **plain Markdown files in `docs/specflow/`** and checking every step along the way:
 
-| Ad-Hoc Prompting | SpecFlow Pipeline |
+| Unstructured AI Chat | With SpecFlow |
 | :--- | :--- |
-| Agents code immediately on unverified assumptions | `/deep-discover` locks actors, RBAC, data invariants, failure modes, and non-goals before any code |
-| Mid-sprint requirement changes leave stale specs behind | Built-in `/change-spec` propagates requirement deltas across `01`–`08`, reversible migrations, and tests |
-| `.claude/` and `.agents/` instructions clutter and drift | Single-agent `--target` installs cleanly, or `CLAUDE.md` imports `@AGENTS.md` from one catalog |
-| Unit tests pass while live browser runtime breaks | `/verify-qa` enforces a Live Browser Runtime Hard Gate (LAN/non-HTTPS APIs, `@media print`, race conditions) |
-| Agents inspect `.env` secrets or push unverified builds | Opt-in secret deny rules, `context: fork` prod-scoped `security-audit`, and manual-only `ship-release` |
+| AI starts coding right away on guesswork | `/deep-discover` asks quick multiple-choice questions to clarify users, rules, edge cases, and v1 limits first |
+| Mid-project changes break docs and tests | Built-in `/change-spec` updates specs `01`–`08`, database migrations, and tests together |
+| Switching AI tools creates messy duplicate configs | Pick only your tool with `--target`, or share one `AGENTS.md` file across all tools |
+| Unit tests pass while the real app breaks in the browser | `/verify-qa` tests web apps in a live browser (clicks, print layouts, local network, console errors) |
+| AI reads `.env` secrets or pushes unverified code | Optional secret-file blocks, fresh-session security review, and manual-only release approval |
 
 ---
 
@@ -91,19 +91,19 @@ Each stage saves its locked artifact to `docs/specflow/`, prints `GATE: PASS` (o
 
 ## The 8-Skill Pipeline
 
-Every canonical skill keeps its `SKILL.md` slim (`< 100` lines, strictly `< 500`) using Progressive Disclosure into stack-agnostic `references/` checklists, embeds explicit negative triggers (`"Do not use for..."`), and ends in a deterministic `GATE: PASS` or `GATE: OPEN` verdict.
+SpecFlow splits software development into **8 clear steps** (plus a built-in `change-spec` helper for mid-project changes). Each step saves its output to `docs/specflow/`, finishes with a clear `GATE: PASS` or `GATE: OPEN` check, and tells you the exact next command to run.
 
-| Stage | Skill | Output Artifact | Reference Pack | Key Hard Gate |
-| :--- | :--- | :--- | :--- | :--- |
-| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | `question-bank.md` | Interactive multiple-choice interview; zero application code written |
-| **02** | `spec-docs` | `02-prd.md`, `03-architecture.md`, `04-tasks.md`, `AGENTS.md` | `adr-and-slice-patterns.md` | Mandatory ADR trade-off table & testable Acceptance Criteria |
-| **03** | `db-schema` | `docs/specflow/05-db-schema.md` | `schema-hard-gates.md` | Normalized DDL, `CHECK` constraints, integer minor-unit money (never `FLOAT`) |
-| **04** | `ui-system` | `docs/specflow/06-ui-system.md` | `anti-slop-ui.md`, `layout-gate.md` | Flat WCAG AA+ tokens, anti-slop bans, `1440px` / `820px` / `390px` layout gate |
-| **05** | `build-slice` | `src/` + tests + updated `04-tasks.md` | `slice-execution-checklist.md` | Strictly 1 unchecked vertical slice; build & unit tests pass before ticking |
-| **06** | `security-audit` | `docs/specflow/07-security-report.md` | `owasp-stride.md` | Isolated `context: fork`; prod-scoped `npm audit --omit=dev` + Compatibility Gate + `file:line` patches |
-| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | `edge-case-matrix.md` | 1-to-1 discovery traceability + Anti Paper Compliance Live Browser Runtime Hard Gate |
-| **08** | `ship-release` | `CHANGELOG.md` + release checklist | `release-gate-checklist.md` | `disable-model-invocation: true`; blocks on Critical/High issues; never auto-push |
-| **`+`** | `change-spec` *(Built-in Companion)* | Synced `docs/specflow/01`–`08` + Change Log + tasks | `impact-propagation-checklist.md` | Auto-included by `init`; audits & syncs mid-project requirement changes, reversible migrations & tests |
+| Step | Skill | Creates | What It Does |
+| :--- | :--- | :--- | :--- |
+| **01** | `deep-discover` | `docs/specflow/01-discovery.md` | Asks short multiple-choice questions to clarify your app idea, users, edge cases, and v1 boundaries (no code written) |
+| **02** | `spec-docs` | `02-prd.md`, `03-architecture.md`, `04-tasks.md`, `AGENTS.md` | Turns your answers into clear requirements, architecture trade-offs, a task checklist, and shared AI rules |
+| **03** | `db-schema` | `docs/specflow/05-db-schema.md` | Plans clean database tables, relationships, validation rules, exact integer money fields, and safe migrations |
+| **04** | `ui-system` | `docs/specflow/06-ui-system.md` | Sets accessible colors, typography, UI states (default/loading/empty/error), and desktop/tablet/mobile layouts |
+| **05** | `build-slice` | `src/` + tests + updated `04-tasks.md` | Builds strictly 1 unchecked task at a time and checks it off only after build and automated tests pass |
+| **06** | `security-audit` | `docs/specflow/07-security-report.md` | Reviews security in a fresh session (`context: fork`), audits production dependencies, and gives exact `file:line` fixes |
+| **07** | `verify-qa` | `docs/specflow/08-qa-checklist.md` | Tests every planned user flow and verifies web apps in a live browser to catch real runtime bugs |
+| **08** | `ship-release` | `CHANGELOG.md` + release checklist | Manual-only release check (`disable-model-invocation: true`) that drafts release notes and never auto-pushes |
+| **`+`** | `change-spec` *(Built-in Helper)* | Updated `docs/specflow/01`–`08` + tasks | Included automatically by `init`; updates all affected specs, migrations, and tests when requirements change mid-project |
 
 ---
 
@@ -152,9 +152,9 @@ npx @alfifauzan/specflow override nextjs-app-router --dry-run
 
 ## Safety & Zero-Overwrite Guarantees
 
-- **Non-destructive config merging:** `CLAUDE.md` and `AGENTS.md` only update between `<!-- specflow:start -->` and `<!-- specflow:end -->` markers. Malformed `.claude/settings.json` files are never clobbered — SpecFlow leaves the original intact and writes `.claude/settings.specflow-suggested.json`.
-- **Strict secret, traversal & conflict boundaries:** Opt-in `.claude/settings.json` blocks reading `.env`, `.env.*`, `*.pem`, and `*.key`; all skills forbid secret reads and destructive commands; `specflow add` and `specflow override` validate IDs strictly against `^[a-z0-9-]+$` and bundled allowlists, with atomic pre-flight conflict protection.
-- **Isolated audits & manual releases:** `security-audit` executes in `context: fork`, `ship-release` locks `disable-model-invocation: true`, and the CLI bundles all skills and stack overrides at build time with **zero runtime network calls** and **zero telemetry**.
+- **Safe updates to existing rules:** `CLAUDE.md` and `AGENTS.md` only update between `<!-- specflow:start -->` and `<!-- specflow:end -->` markers. If `.claude/settings.json` has broken JSON, SpecFlow leaves it untouched and writes a preview file at `.claude/settings.specflow-suggested.json`.
+- **Built-in secret & path protection:** Optional rules block reading `.env`, `.env.*`, `*.pem`, and `*.key`; all skills forbid reading secrets or running destructive git commands; `specflow add` and `specflow override` accept only official names and protect local edits unless `--force` is passed.
+- **Independent checks & manual shipping:** `security-audit` runs in a clean session (`context: fork`), `ship-release` requires manual invocation, and the CLI works **100% offline with zero telemetry**.
 
 ---
 

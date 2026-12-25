@@ -59,12 +59,12 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
           <div>
             <Reveal variant="masked-heading">
               <h2 className="text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
-                8 canonical skills
+                8 step-by-step skills
               </h2>
             </Reveal>
             <Reveal delayMs={60}>
               <p className="mt-1 text-sm text-[#5A626A]">
-                Click any card to read how the stage works and how to invoke it.
+                Click any card to see what it does, what files it creates, and how to run it.
               </p>
             </Reveal>
           </div>
@@ -175,7 +175,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
                     </span>
                     <span className="text-[#5A626A]">·</span>
                     <span className="text-[11px] font-medium text-[#2A8C6A]">
-                      Built-in Companion · {copy?.modeLabel ?? 'auto-included'}
+                      Built-in Helper · Included automatically
                     </span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#5A626A]">{summary}</p>
@@ -271,7 +271,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
                   <div className="divide-y divide-[#E5E7EB] rounded-xl border border-[#E5E7EB] bg-[#F6F7F8]">
                     <div className="grid grid-cols-1 gap-1 p-3.5 sm:grid-cols-12 sm:gap-4">
                       <span className="font-mono text-xs font-semibold text-[#5A626A] sm:col-span-3">
-                        Input
+                        Starts From
                       </span>
                       <span className="min-w-0 break-words font-mono text-xs text-[#181C20] sm:col-span-9">
                         {selectedSkill.primaryInput}
@@ -280,7 +280,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
 
                     <div className="grid grid-cols-1 gap-1 p-3.5 sm:grid-cols-12 sm:gap-4">
                       <span className="font-mono text-xs font-semibold text-[#5A626A] sm:col-span-3">
-                        Locked Output
+                        Creates
                       </span>
                       <span className="min-w-0 break-words font-mono text-xs font-medium text-[#2A8C6A] sm:col-span-9">
                         {selectedSkill.outputArtifact}
@@ -289,7 +289,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
 
                     <div className="grid grid-cols-1 gap-1 p-3.5 sm:grid-cols-12 sm:gap-4">
                       <span className="font-mono text-xs font-semibold text-[#5A626A] sm:col-span-3">
-                        Key Hard Gate
+                        Key Rule
                       </span>
                       <span className="min-w-0 text-xs leading-relaxed text-[#181C20] sm:col-span-9">
                         {selectedCopy?.hardGate ?? 'Must pass verification before GATE: PASS.'}
@@ -298,7 +298,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
 
                     <div className="grid grid-cols-1 gap-2.5 p-3.5 sm:grid-cols-12 sm:items-center sm:gap-4">
                       <span className="font-mono text-xs font-semibold text-[#5A626A] sm:col-span-3">
-                        How to Invoke
+                        How to Run
                       </span>
                       <div className="flex flex-wrap gap-2 sm:col-span-9">
                         {(

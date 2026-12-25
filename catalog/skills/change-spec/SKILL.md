@@ -1,11 +1,11 @@
 ---
 name: change-spec
-description: Propagates mid-project requirement changes safely across docs/specflow/01-discovery.md through 08-qa-checklist.md, reversible database migrations, tasks, and tests so locked specifications never drift from code. Do not use for initial greenfield discovery (use deep-discover), routine single-slice coding (use build-slice), or publishing releases directly.
+description: Updates all affected project specs (docs/specflow/01-discovery.md through 08-qa-checklist.md), reversible database migrations, tasks, and tests cleanly whenever requirements change mid-project. Do not use for starting a brand-new discovery (use deep-discover), normal single-task coding (use build-slice), or publishing releases directly.
 ---
 
-# Companion — Change Spec (Anti Spec Drift)
+# Helper — Change Spec (Handle Mid-Project Changes)
 
-Safely absorb mid-project requirement changes (feature removals, scope adjustments, auth/flow revisions, or data-model updates) without letting `docs/specflow/` drift behind the codebase.
+Safely update your project plan when requirements change mid-build (removing features, changing user flows, or updating data rules) so your specs in `docs/specflow/` stay in sync with your code.
 
 ## Anti-Slop Engineering Principles
 

@@ -20,7 +20,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <div>
               <p className="text-base font-semibold text-[#181C20]">SpecFlow</p>
               <p className="mt-0.5 text-sm text-[#5A626A]">
-                Spec-driven AI coding agent skill pipeline &amp; CLI.
+                Plan your project clearly before AI writes code.
               </p>
             </div>
           </div>

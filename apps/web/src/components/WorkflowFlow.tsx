@@ -129,7 +129,7 @@ export function WorkflowFlow() {
           <div className="flex items-center justify-between gap-3 lg:block">
             <Reveal variant="masked-heading">
               <h2 className="text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
-                Four stages, zero drift.
+                Four clear steps, from idea to release.
               </h2>
             </Reveal>
 
@@ -313,7 +313,7 @@ export function WorkflowFlow() {
                 <div className="surface-card flex min-w-0 w-full flex-1 flex-col overflow-hidden rounded-xl border border-[#181C20] bg-[#FFFFFF] p-5">
                   <div>
                     <p className="font-mono text-[11px] font-semibold text-[#2A8C6A]">
-                      Locked Artifact
+                      Saved Output
                     </p>
                     <p className="mt-1 text-base font-semibold text-[#181C20]">
                       {currentStep.outputTitle}

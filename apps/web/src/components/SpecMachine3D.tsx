@@ -1004,13 +1004,13 @@ export default function SpecMachine3D() {
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <Reveal variant="masked-heading">
             <h2 className="text-2xl font-bold tracking-tight text-[#181C20] sm:text-3xl">
-              Interactive 3D Patch Console
+              Interactive 3D Workflow Console
             </h2>
           </Reveal>
           <Reveal delayMs={70}>
             <p className="font-mono text-xs text-[#5A626A]">
-              Keys <span className="text-[#181C20]">1–4</span> · Dial{' '}
-              <span className="text-[#181C20]">Space</span> · Click cable
+              Keys <span className="text-[#181C20]">1–4</span> for agents ·{' '}
+              <span className="text-[#181C20]">Space</span> for steps · Click cable for safety mode
             </p>
           </Reveal>
         </div>

@@ -49,16 +49,16 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'init',
     usage: 'npx @alfifauzan/specflow init [options]',
     summary:
-      'Install all 8 core skills + built-in change-spec companion, merge AGENTS.md / CLAUDE.md between sentinel markers, and configure opt-in security guardrails.',
+      'Set up all 8 step-by-step skills + the built-in change-spec helper, safely add SpecFlow rules to AGENTS.md / CLAUDE.md, and configure optional safety guardrails.',
     flags: [
       {
         flag: '-y, --yes',
-        description: 'Run non-interactively using recommended defaults.',
+        description: 'Run automatically using recommended defaults (no prompts).',
       },
       {
         flag: '-t, --target <list>',
         description:
-          'Comma-separated targets: claude, codex, cursor, antigravity, windsurf, universal, all.',
+          'Choose specific AI tools (comma-separated): claude, codex, cursor, antigravity, windsurf, universal, all.',
       },
       {
         flag: '--agents <list>',
@@ -67,11 +67,11 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
       },
       {
         flag: '--no-guardrails',
-        description: 'Skip generating .claude/settings.json and .codex/config.toml.',
+        description: 'Skip creating .claude/settings.json and .codex/config.toml.',
       },
       {
         flag: '--dry-run',
-        description: 'Preview planned file creations and merges without writing to disk.',
+        description: 'Preview which files would be created or updated without touching disk.',
       },
     ],
     example: 'npx @alfifauzan/specflow init --yes --target antigravity',
@@ -81,11 +81,11 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'add <skill-name>',
     usage: 'npx @alfifauzan/specflow add <skill-name> [options]',
     summary:
-      'Install or update one allowlisted skill (deep-discover, spec-docs, db-schema, ui-system, build-slice, security-audit, verify-qa, ship-release, change-spec) into configured agent directories.',
+      'Install or update one specific skill (deep-discover, spec-docs, db-schema, ui-system, build-slice, security-audit, verify-qa, ship-release, or change-spec) into your configured AI tool folders.',
     flags: [
       {
         flag: '-f, --force',
-        description: 'Overwrite locally modified skill files without prompting.',
+        description: 'Overwrite locally edited skill files without asking.',
       },
     ],
     example: 'npx @alfifauzan/specflow add security-audit --force',
@@ -95,11 +95,11 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'list',
     usage: 'npx @alfifauzan/specflow list [options]',
     summary:
-      'Display all 8 core stages + built-in change-spec companion, native triggers (/, $, @), output artifacts, and installation status.',
+      'Show all 8 workflow skills + the built-in change-spec helper, how to trigger each one (/, $, @), what files they create, and whether they are installed.',
     flags: [
       {
         flag: '--installed',
-        description: 'Show only skills currently installed in this workspace.',
+        description: 'Show only skills currently installed in this project.',
       },
       {
         flag: '--json',
@@ -113,15 +113,15 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'doctor',
     usage: 'npx @alfifauzan/specflow doctor [options]',
     summary:
-      'Run 8 deterministic, adapter-aware checks covering YAML frontmatter, < 500 line caps, @AGENTS.md imports, secret-read guardrails, and docs/specflow/ hygiene.',
+      'Run 8 automatic health checks covering skill metadata, file length limits, @AGENTS.md imports, secret-protection rules, and incomplete notes in docs/specflow/.',
     flags: [
       {
         flag: '--strict',
-        description: 'Treat warnings as failures (exit code 1 — recommended in CI).',
+        description: 'Treat warnings as failures (exit code 1 — recommended for CI).',
       },
       {
         flag: '--json',
-        description: 'Output structured audit results as JSON.',
+        description: 'Output check results as structured JSON.',
       },
     ],
     example: 'npx @alfifauzan/specflow doctor --strict',
@@ -131,11 +131,11 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'status',
     usage: 'npx @alfifauzan/specflow status [options]',
     summary:
-      'Inspect docs/specflow/01-08 and CHANGELOG.md offline, parse GATE: PASS / GATE: OPEN verdicts, count open task checkboxes, and suggest the next skill command.',
+      'Check docs/specflow/01-08 and CHANGELOG.md offline, show which steps passed or remain open, count remaining tasks, and suggest the next command to run.',
     flags: [
       {
         flag: '--json',
-        description: 'Output pipeline progress and next-command recommendation as JSON.',
+        description: 'Output project progress and next-step recommendation as JSON.',
       },
     ],
     example: 'npx @alfifauzan/specflow status --json',
@@ -145,11 +145,11 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
     name: 'override [stack]',
     usage: 'npx @alfifauzan/specflow override [stack] [options]',
     summary:
-      'Install a validated stack override preset (nextjs-app-router, laravel-inertia, flutter, go-rest-api) into .specflow/overrides/ offline with atomic conflict checks.',
+      'Add an official framework preset (nextjs-app-router, laravel-inertia, flutter, go-rest-api) into .specflow/overrides/ offline without overwriting existing files.',
     flags: [
       {
         flag: '-l, --list',
-        description: 'List all bundled stack override presets.',
+        description: 'List all built-in framework presets.',
       },
       {
         flag: '--dry-run',
@@ -161,7 +161,7 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
       },
       {
         flag: '--json',
-        description: 'Output bundled preset metadata as JSON (used with --list).',
+        description: 'Output preset details as JSON (used with --list).',
       },
     ],
     example: 'npx @alfifauzan/specflow override nextjs-app-router --dry-run',
@@ -172,39 +172,39 @@ export const CLI_COMMANDS: readonly CliCommandSpec[] = [
 export const DOC_PAGES: readonly DocPageMeta[] = [
   {
     slug: 'quickstart',
-    title: 'Quickstart & Installation',
+    title: 'Quickstart & CLI Reference',
     shortTitle: 'Quickstart',
-    summary: 'Initialize SpecFlow in any git repository in under 20 seconds with zero global installs.',
+    summary: 'Set up SpecFlow in any project in under 20 seconds and see every CLI command and flag.',
   },
   {
     slug: 'skills',
-    title: '8-Skill Pipeline Deep Dive',
-    shortTitle: '8-Skill Pipeline',
-    summary: 'Explore every canonical stage, input/output contract, Hard Gate, and finish gate.',
+    title: 'How the 8 Skills Work',
+    shortTitle: '8-Skill Workflow',
+    summary: 'See what each step does, what files it creates, and how your project moves from idea to release.',
   },
   {
     slug: 'agents',
-    title: 'Cross-Agent Usage',
-    shortTitle: 'Cross-Agent Usage',
-    summary: 'Invoke identical canonical skills across Claude Code (/), Codex CLI ($), Cursor, and Antigravity (@).',
+    title: 'Using With Your AI Tool',
+    shortTitle: 'AI Tools',
+    summary: 'Run the exact same workflow across Claude Code (/), Codex CLI ($), Cursor, and Antigravity (@).',
   },
   {
     slug: 'safety',
-    title: 'Safety & Non-Destructive Merging',
-    shortTitle: 'Safety & Merging',
-    summary: 'How sentinel blocks, JSON union merges, malformed-config fallbacks, and traversal whitelists protect your repo.',
+    title: 'Safety & Existing Configs',
+    shortTitle: 'Safety Rules',
+    summary: 'How SpecFlow protects your secret files, keeps your existing configs intact, and avoids accidental releases.',
   },
   {
     slug: 'overrides',
-    title: 'Project Overrides (.specflow/overrides/)',
-    shortTitle: 'Overrides',
-    summary: 'Tune Purpose Gates per repository without forking canonical skills or relaxing Hard Gates.',
+    title: 'Framework Presets & Overrides',
+    shortTitle: 'Presets & Overrides',
+    summary: 'Customize SpecFlow for Next.js, Laravel, Flutter, Go, or your own team rules without modifying core skills.',
   },
   {
     slug: 'doctor',
-    title: 'CLI Doctor & CI Integration',
+    title: 'Health Checks & CI',
     shortTitle: 'Doctor & CI',
-    summary: 'Run all 8 deterministic SpecFlow audits locally and in GitHub Actions with --strict.',
+    summary: 'Run all 8 automatic SpecFlow checks locally or in GitHub Actions before merging pull requests.',
   },
 ] as const;
 

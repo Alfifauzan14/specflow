@@ -45,7 +45,7 @@ specflow/
 │       ├── ship-release/
 │       │   ├── SKILL.md
 │       │   └── references/release-gate-checklist.md
-│       └── change-spec/                        # Planned v0.2.0 auto-included companion skill
+│       └── change-spec/                        # Built-in helper skill (shipped v0.2.0)
 │           ├── SKILL.md
 │           └── references/impact-propagation-checklist.md
 ├── examples/
@@ -64,7 +64,7 @@ specflow/
 │   └── cli/                            # Published npm package: "@alfifauzan/specflow" (bin: "specflow")
 │       ├── catalog/                    # Auto-generated at build time (gitignored)
 │       │   ├── skills/                 # Bundled canonical skills + references/
-│       │   └── overrides/              # Planned v0.2.0 bundled stack presets
+│       │   └── overrides/              # Bundled stack presets (shipped v0.2.0)
 │       ├── src/
 │       │   ├── index.ts                # Commander entry point
 │       │   ├── commands/
@@ -72,8 +72,8 @@ specflow/
 │       │   │   ├── add.ts
 │       │   │   ├── list.ts
 │       │   │   ├── doctor.ts
-│       │   │   ├── status.ts           # Shipped for v0.2.0 (T5.4)
-│       │   │   ├── override.ts         # Planned v0.2.0
+│       │   │   ├── status.ts           # Shipped in v0.2.0 (T5.4)
+│       │   │   ├── override.ts         # Shipped in v0.2.0 (T5.9)
 │       │   │   └── update.ts           # Planned v0.3.0 (diff + update)
 │       │   ├── core/
 │       │   │   ├── detector.ts         # Stack & existing agent config detection
