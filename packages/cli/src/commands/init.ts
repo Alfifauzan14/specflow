@@ -167,6 +167,9 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
       [
         `Directory: ${rootDir}`,
         `Stack:     ${detection.stacks.join(', ')}`,
+        ...(detection.suggestedOverrides.length > 0
+          ? [`Presets:   ${detection.suggestedOverrides.join(', ')}`]
+          : []),
         `Existing:  ${existingItems.length > 0 ? existingItems.join(', ') : 'None detected'}`,
         ...(dryRun ? ['Mode:      Dry Run (no files will be written)'] : []),
       ].join('\n'),
@@ -319,6 +322,12 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
   console.log(`\n${pc.bold('Next Step — Start Stage 01 Discovery:')}`);
   for (const line of buildNextCommands(selectedAgents)) {
     console.log(`  ${pc.cyan(line)}`);
+  }
+  if (detection.suggestedOverrides.length > 0) {
+    console.log(`\n${pc.bold('Detected Stack Override Preset(s):')}`);
+    for (const preset of detection.suggestedOverrides) {
+      console.log(`  ${pc.cyan(`npx @alfifauzan/specflow override ${preset}`)}`);
+    }
   }
   console.log(`  ${pc.dim('Run "npx @alfifauzan/specflow doctor" at any time to verify hygiene and guardrails.')}\n`);
 

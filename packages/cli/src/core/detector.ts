@@ -7,6 +7,11 @@ interface PackageJsonShape {
   devDependencies?: Record<string, unknown>;
 }
 
+interface ComposerJsonShape {
+  require?: Record<string, unknown>;
+  'require-dev'?: Record<string, unknown>;
+}
+
 function fileExists(filePath: string): boolean {
   try {
     return fs.existsSync(filePath);
@@ -19,13 +24,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function detectNodeFrameworks(packageJsonPath: string): string[] {
-  const detected: string[] = ['Node.js'];
+function detectNodeFrameworks(packageJsonPath: string): {
+  stacks: string[];
+  suggestedOverrides: string[];
+} {
+  const stacks: string[] = ['Node.js'];
+  const suggestedOverrides: string[] = [];
   try {
     const raw = fs.readFileSync(packageJsonPath, 'utf8');
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)) {
-      return detected;
+      return { stacks, suggestedOverrides };
     }
 
     const pkg = parsed as PackageJsonShape;
@@ -35,30 +44,80 @@ function detectNodeFrameworks(packageJsonPath: string): string[] {
     ]);
 
     if (allDeps.has('typescript')) {
-      detected.push('TypeScript');
+      stacks.push('TypeScript');
+    }
+    if (allDeps.has('next')) {
+      stacks.push('Next.js');
+      suggestedOverrides.push('nextjs-app-router');
     }
     if (allDeps.has('react')) {
-      detected.push('React');
+      stacks.push('React');
     }
     if (allDeps.has('vite')) {
-      detected.push('Vite');
+      stacks.push('Vite');
     }
     if (allDeps.has('vue')) {
-      detected.push('Vue');
+      stacks.push('Vue');
     }
   } catch {
     // Gracefully fall back to generic Node.js if package.json is malformed
   }
-  return detected;
+  return { stacks, suggestedOverrides };
+}
+
+function detectPhpFrameworks(
+  rootDir: string,
+  composerJsonPath: string,
+): { stacks: string[]; suggestedOverrides: string[] } {
+  const stacks: string[] = ['PHP'];
+  const suggestedOverrides: string[] = [];
+  let isLaravel = fileExists(path.join(rootDir, 'artisan'));
+
+  if (!isLaravel) {
+    try {
+      const raw = fs.readFileSync(composerJsonPath, 'utf8');
+      const parsed: unknown = JSON.parse(raw);
+      if (isRecord(parsed)) {
+        const composer = parsed as ComposerJsonShape;
+        const deps = new Set<string>([
+          ...(isRecord(composer.require) ? Object.keys(composer.require) : []),
+          ...(isRecord(composer['require-dev']) ? Object.keys(composer['require-dev']) : []),
+        ]);
+        if (deps.has('laravel/framework')) {
+          isLaravel = true;
+        }
+      }
+    } catch {
+      // Gracefully fall back to generic PHP if composer.json is malformed
+    }
+  }
+
+  if (isLaravel) {
+    stacks.push('Laravel');
+    suggestedOverrides.push('laravel-inertia');
+  }
+  return { stacks, suggestedOverrides };
+}
+
+function isFlutterProject(pubspecPath: string): boolean {
+  try {
+    const raw = fs.readFileSync(pubspecPath, 'utf8');
+    return /^\s*flutter\s*:/m.test(raw) || /\bsdk\s*:\s*flutter\b/i.test(raw);
+  } catch {
+    return false;
+  }
 }
 
 export function detectProject(rootDir: string): ProjectDetection {
   const resolvedRoot = path.resolve(rootDir);
   const stacks: string[] = [];
+  const suggestedOverrides: string[] = [];
 
   const packageJsonPath = path.join(resolvedRoot, 'package.json');
   if (fileExists(packageJsonPath)) {
-    stacks.push(...detectNodeFrameworks(packageJsonPath));
+    const nodeResult = detectNodeFrameworks(packageJsonPath);
+    stacks.push(...nodeResult.stacks);
+    suggestedOverrides.push(...nodeResult.suggestedOverrides);
   }
   if (
     fileExists(path.join(resolvedRoot, 'pyproject.toml')) ||
@@ -68,6 +127,7 @@ export function detectProject(rootDir: string): ProjectDetection {
   }
   if (fileExists(path.join(resolvedRoot, 'go.mod'))) {
     stacks.push('Go');
+    suggestedOverrides.push('go-rest-api');
   }
   if (fileExists(path.join(resolvedRoot, 'Cargo.toml'))) {
     stacks.push('Rust');
@@ -82,8 +142,16 @@ export function detectProject(rootDir: string): ProjectDetection {
   if (fileExists(path.join(resolvedRoot, 'Gemfile'))) {
     stacks.push('Ruby');
   }
-  if (fileExists(path.join(resolvedRoot, 'composer.json'))) {
-    stacks.push('PHP');
+  const composerJsonPath = path.join(resolvedRoot, 'composer.json');
+  if (fileExists(composerJsonPath)) {
+    const phpResult = detectPhpFrameworks(resolvedRoot, composerJsonPath);
+    stacks.push(...phpResult.stacks);
+    suggestedOverrides.push(...phpResult.suggestedOverrides);
+  }
+  const pubspecPath = path.join(resolvedRoot, 'pubspec.yaml');
+  if (fileExists(pubspecPath) && isFlutterProject(pubspecPath)) {
+    stacks.push('Flutter');
+    suggestedOverrides.push('flutter');
   }
 
   if (stacks.length === 0) {
@@ -93,6 +161,7 @@ export function detectProject(rootDir: string): ProjectDetection {
   return {
     rootDir: resolvedRoot,
     stacks,
+    suggestedOverrides: Array.from(new Set(suggestedOverrides)).sort(),
     isGitRepo: fileExists(path.join(resolvedRoot, '.git')),
     existing: {
       claudeMd: fileExists(path.join(resolvedRoot, 'CLAUDE.md')),

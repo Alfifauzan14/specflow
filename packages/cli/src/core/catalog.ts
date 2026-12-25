@@ -1,9 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ParsedFrontmatter, SkillEntry, SkillRole } from './types.js';
+import type {
+  OverridePresetEntry,
+  OverridePresetFile,
+  ParsedFrontmatter,
+  SkillEntry,
+  SkillRole,
+} from './types.js';
 
 export const SKILL_ID_PATTERN = /^[a-z0-9-]+$/;
+export const OVERRIDE_ID_PATTERN = /^[a-z0-9-]+$/;
 
 interface CanonicalSkillDescriptor {
   stage: string;
@@ -246,5 +253,145 @@ export function loadBundledCatalog(overrideCatalogDir?: string): SkillEntry[] {
   const catalogDir = resolveBundledCatalogDir(overrideCatalogDir);
   return CANONICAL_SKILL_DESCRIPTORS.map((descriptor) =>
     loadBundledSkill(descriptor.name, catalogDir),
+  );
+}
+
+export function resolveBundledOverridesDir(overrideDir?: string): string {
+  if (overrideDir) {
+    return path.resolve(overrideDir);
+  }
+
+  const currentFile = fileURLToPath(import.meta.url);
+  const currentDir = path.dirname(currentFile);
+
+  // dist/index.js -> ../catalog/overrides
+  // src/core/catalog.ts -> ../../catalog/overrides
+  const candidates = [
+    path.resolve(currentDir, '../catalog/overrides'),
+    path.resolve(currentDir, '../../catalog/overrides'),
+    path.resolve(currentDir, '../../../catalog/overrides'),
+  ];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
+      return candidate;
+    }
+  }
+
+  throw new Error(
+    `Bundled SpecFlow stack overrides not found. Run "npm run sync:catalog" before building or running the CLI.`,
+  );
+}
+
+export function listBundledOverrideIds(overrideDir?: string): string[] {
+  const overridesDir = resolveBundledOverridesDir(overrideDir);
+  return fs
+    .readdirSync(overridesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && OVERRIDE_ID_PATTERN.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+export function isValidOverrideId(candidate: string, overrideDir?: string): boolean {
+  if (!candidate || candidate.includes('..') || candidate.includes('/') || candidate.includes('\\')) {
+    return false;
+  }
+  if (!OVERRIDE_ID_PATTERN.test(candidate)) {
+    return false;
+  }
+  try {
+    return listBundledOverrideIds(overrideDir).includes(candidate);
+  } catch {
+    return false;
+  }
+}
+
+export function assertValidOverrideId(candidate: string, overrideDir?: string): string {
+  if (candidate.includes('..') || candidate.includes('/') || candidate.includes('\\')) {
+    throw new Error(
+      `Invalid stack override identifier "${candidate}": path traversal or separator characters are strictly forbidden.`,
+    );
+  }
+  if (!OVERRIDE_ID_PATTERN.test(candidate)) {
+    throw new Error(
+      `Invalid stack override identifier "${candidate}": stack names must match ^[a-z0-9-]+$.`,
+    );
+  }
+  const available = listBundledOverrideIds(overrideDir);
+  if (!available.includes(candidate)) {
+    throw new Error(
+      `Unknown stack override preset "${candidate}". Available stack presets: ${available.join(', ')}.`,
+    );
+  }
+  return candidate;
+}
+
+function extractOverrideSummary(readmePath: string, fallbackStack: string): string {
+  if (!fs.existsSync(readmePath)) {
+    return `Stack override preset for ${fallbackStack}`;
+  }
+  const lines = normalizeNewlines(fs.readFileSync(readmePath, 'utf8')).split('\n');
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed || trimmed.startsWith('#')) {
+      continue;
+    }
+    return trimmed.length > 96 ? `${trimmed.slice(0, 93)}...` : trimmed;
+  }
+  return `Stack override preset for ${fallbackStack}`;
+}
+
+export function loadBundledOverride(stack: string, overrideDir?: string): OverridePresetEntry {
+  const safeStack = assertValidOverrideId(stack, overrideDir);
+  const overridesDir = resolveBundledOverridesDir(overrideDir);
+  const resolvedStackDir = path.resolve(overridesDir, safeStack);
+  const safePrefix = `${path.resolve(overridesDir)}${path.sep}`;
+
+  if (!resolvedStackDir.startsWith(safePrefix)) {
+    throw new Error(`Refused to access path outside bundled overrides for "${safeStack}".`);
+  }
+
+  const entries = fs.readdirSync(resolvedStackDir, { withFileTypes: true });
+  const files: OverridePresetFile[] = [];
+
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.md') || entry.name === 'README.md') {
+      continue;
+    }
+    const skillName = entry.name.slice(0, -3);
+    if (!isValidSkillId(skillName)) {
+      continue;
+    }
+
+    const sourcePath = path.resolve(resolvedStackDir, entry.name);
+    if (!sourcePath.startsWith(`${resolvedStackDir}${path.sep}`)) {
+      throw new Error(`Refused to read override file outside preset directory: ${entry.name}`);
+    }
+
+    files.push({
+      fileName: entry.name,
+      skillName,
+      sourcePath,
+      content: normalizeNewlines(fs.readFileSync(sourcePath, 'utf8')),
+    });
+  }
+
+  files.sort((a, b) => a.fileName.localeCompare(b.fileName));
+  if (files.length === 0) {
+    throw new Error(`Bundled stack override preset "${safeStack}" contains no valid skill overrides.`);
+  }
+
+  return {
+    stack: safeStack,
+    dirPath: resolvedStackDir,
+    summary: extractOverrideSummary(path.join(resolvedStackDir, 'README.md'), safeStack),
+    files,
+  };
+}
+
+export function loadBundledOverrides(overrideDir?: string): OverridePresetEntry[] {
+  const overridesDir = resolveBundledOverridesDir(overrideDir);
+  return listBundledOverrideIds(overridesDir).map((stack) =>
+    loadBundledOverride(stack, overridesDir),
   );
 }

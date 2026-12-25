@@ -39,9 +39,24 @@ export interface SkillEntry {
   };
 }
 
+export interface OverridePresetFile {
+  fileName: string;
+  skillName: string;
+  sourcePath: string;
+  content: string;
+}
+
+export interface OverridePresetEntry {
+  stack: string;
+  dirPath: string;
+  summary: string;
+  files: OverridePresetFile[];
+}
+
 export interface ProjectDetection {
   rootDir: string;
   stacks: string[];
+  suggestedOverrides: string[];
   isGitRepo: boolean;
   existing: {
     claudeMd: boolean;

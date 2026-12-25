@@ -5,6 +5,7 @@ import { runAdd } from './commands/add.js';
 import { runList } from './commands/list.js';
 import { runDoctor } from './commands/doctor.js';
 import { runStatus } from './commands/status.js';
+import { runOverride } from './commands/override.js';
 
 interface RawInitFlags {
   yes?: boolean;
@@ -29,6 +30,13 @@ interface RawDoctorFlags {
 }
 
 interface RawStatusFlags {
+  json?: boolean;
+}
+
+interface RawOverrideFlags {
+  list?: boolean;
+  dryRun?: boolean;
+  force?: boolean;
   json?: boolean;
 }
 
@@ -109,6 +117,23 @@ export function createProgram(): Command {
     .option('--json', 'Output structured JSON')
     .action(async (flags: RawStatusFlags) => {
       const code = await runStatus({
+        json: flags.json,
+      });
+      process.exitCode = code;
+    });
+
+  program
+    .command('override [stack]')
+    .description('Install a validated stack override preset into .specflow/overrides/ offline')
+    .option('-l, --list', 'List all bundled stack override presets')
+    .option('--dry-run', 'Preview planned .specflow/overrides/ changes without writing to disk')
+    .option('-f, --force', 'Overwrite locally modified override files in .specflow/overrides/')
+    .option('--json', 'Output structured JSON (with --list)')
+    .action(async (stack: string | undefined, flags: RawOverrideFlags) => {
+      const code = await runOverride(stack, {
+        list: flags.list,
+        dryRun: flags.dryRun,
+        force: flags.force,
         json: flags.json,
       });
       process.exitCode = code;
