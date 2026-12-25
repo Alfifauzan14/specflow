@@ -1,6 +1,7 @@
 export interface SkillRecord {
   stage: string;
   name: string;
+  role: 'core' | 'companion';
   title: string;
   description: string;
   primaryInput: string;

@@ -98,16 +98,33 @@ describe('SpecFlow CLI E2E workflows', () => {
       ),
     ).toBe(true);
     expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'ship-release', 'SKILL.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dir, '.claude', 'skills', 'change-spec', 'SKILL.md'))).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(
+          dir,
+          '.claude',
+          'skills',
+          'change-spec',
+          'references',
+          'impact-propagation-checklist.md',
+        ),
+      ),
+    ).toBe(true);
+    expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'change-spec', 'SKILL.md'))).toBe(true);
     expect(fs.existsSync(path.join(dir, 'AGENTS.md'))).toBe(true);
     expect(fs.existsSync(path.join(dir, 'CLAUDE.md'))).toBe(true);
     expect(fs.existsSync(path.join(dir, '.claude', 'settings.json'))).toBe(true);
     expect(fs.existsSync(path.join(dir, '.codex', 'config.toml'))).toBe(true);
 
     const listed = collectSkillList(dir);
-    expect(listed).toHaveLength(8);
+    expect(listed).toHaveLength(9);
+    expect(listed.filter((item) => item.role === 'core')).toHaveLength(8);
     expect(listed.every((item) => item.installed)).toBe(true);
     expect(listed.find((item) => item.name === 'security-audit')?.flags).toContain('context: fork');
     expect(listed.find((item) => item.name === 'ship-release')?.flags).toContain('manual-only');
+    expect(listed.find((item) => item.name === 'change-spec')?.role).toBe('companion');
+    expect(listed.find((item) => item.name === 'change-spec')?.flags).toContain('companion');
 
     const doctorExit = await runDoctor({ strict: true, cwd: dir });
     expect(doctorExit).toBe(0);
@@ -197,6 +214,23 @@ describe('SpecFlow CLI E2E workflows', () => {
     const forced = await runAdd('db-schema', { force: true, cwd: dir });
     expect(forced).toBe(0);
     expect(fs.readFileSync(installedPath, 'utf8')).not.toContain('# Local custom note');
+
+    // Built-in companion skill change-spec can also be added individually with its reference
+    const addedCompanion = await runAdd('change-spec', { cwd: dir });
+    expect(addedCompanion).toBe(0);
+    expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'change-spec', 'SKILL.md'))).toBe(true);
+    expect(
+      fs.existsSync(
+        path.join(
+          dir,
+          '.agents',
+          'skills',
+          'change-spec',
+          'references',
+          'impact-propagation-checklist.md',
+        ),
+      ),
+    ).toBe(true);
   });
 
   it('rejects invalid --agents values cleanly with exit code 1', async () => {
@@ -230,7 +264,10 @@ describe('SpecFlow CLI E2E workflows', () => {
       cwd: dir,
       encoding: 'utf8',
     });
-    const parsedList = JSON.parse(listJsonOut) as Array<{ name: string }>;
-    expect(parsedList).toHaveLength(8);
+    const parsedList = JSON.parse(listJsonOut) as Array<{ name: string; role: string }>;
+    expect(parsedList).toHaveLength(9);
+    expect(parsedList.some((item) => item.name === 'change-spec' && item.role === 'companion')).toBe(
+      true,
+    );
   });
 });

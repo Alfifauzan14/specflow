@@ -106,6 +106,13 @@ export const SKILL_OVERVIEW_COPY: Readonly<Record<string, SkillOverviewCopy>> = 
       'Acts as a strict manual release checklist that confirms upstream security and QA gates passed, verifies npm tarball contents, and drafts Keep a Changelog release notes. It hands exact copy-ready tag and publish commands to the human maintainer.',
     hardGate: 'disable-model-invocation: true; blocks release on Critical/High issues and never auto-pushes.',
   },
+  'change-spec': {
+    modeLabel: 'auto-included',
+    oneLine: 'Propagates mid-project requirement changes cleanly across docs/specflow/01–08, migrations, and tests.',
+    explanation:
+      'Handles mid-sprint requirement changes without letting locked specs drift behind code. Before editing routes, schemas, or tests, it audits every file in docs/specflow/, updates affected specs with a dated Change Log entry, plans reversible migrations, and schedules follow-up vertical slices.',
+    hardGate: 'Must audit and synchronize all impacted specs (01–08), plan reversible DB migrations, and log the change before closing.',
+  },
 };
 
 export interface FaqItem {

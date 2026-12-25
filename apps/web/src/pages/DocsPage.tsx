@@ -133,6 +133,9 @@ function SkillsContent() {
                 <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
                   <span className="font-bold text-[#2A8C6A]">{skill.stage}</span>
                   <span className="font-semibold text-[#181C20]">{skill.name}</span>
+                  {skill.role === 'companion' && (
+                    <span className="text-xs font-medium text-[#2A8C6A]">built-in companion</span>
+                  )}
                   {skill.context === 'fork' && (
                     <span className="text-xs font-medium text-[#E86A4A]">context: fork</span>
                   )}

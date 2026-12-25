@@ -7,6 +7,8 @@ import { AntigravityLogo, ClaudeLogo, CodexLogo, CursorLogo } from './BrandLogos
 import { Reveal } from './Reveal';
 
 const SKILLS: readonly SkillRecord[] = rawSkillsData as SkillRecord[];
+const CORE_SKILLS: readonly SkillRecord[] = SKILLS.filter((skill) => skill.role !== 'companion');
+const COMPANION_SKILLS: readonly SkillRecord[] = SKILLS.filter((skill) => skill.role === 'companion');
 
 interface SkillsGridProps {
   onOpenDocs: () => void;
@@ -82,7 +84,7 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-          {SKILLS.map((skill, idx) => {
+          {CORE_SKILLS.map((skill, idx) => {
             const copy = SKILL_OVERVIEW_COPY[skill.name];
             const inlineMeta =
               copy?.modeLabel ??
@@ -148,6 +150,56 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
             );
           })}
         </div>
+
+        {/* Built-In Companion Skill Strip (Auto-Included by specflow init) */}
+        {COMPANION_SKILLS.map((skill) => {
+          const copy = SKILL_OVERVIEW_COPY[skill.name];
+          const summary = copy?.oneLine ?? skill.description;
+
+          return (
+            <Reveal key={skill.name} delayMs={120}>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedSkill(skill);
+                  setShowRawMarkdown(false);
+                  setCopiedTrigger(null);
+                }}
+                className="surface-card tactile-btn group mt-4 flex w-full flex-col gap-3 rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 text-left hover:border-[#2A8C6A] sm:flex-row sm:items-center sm:justify-between sm:p-5"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs">
+                    <span className="font-bold text-[#2A8C6A]">{skill.stage}</span>
+                    <span className="font-semibold text-[#181C20] group-hover:text-[#2A8C6A]">
+                      {skill.name}
+                    </span>
+                    <span className="text-[#5A626A]">·</span>
+                    <span className="text-[11px] font-medium text-[#2A8C6A]">
+                      Built-in Companion · {copy?.modeLabel ?? 'auto-included'}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5A626A]">{summary}</p>
+                </div>
+
+                <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#E5E7EB] pt-3 sm:border-t-0 sm:pt-0">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#181C20] group-hover:text-[#2A8C6A]">
+                    <FileCode2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Overview</span>
+                  </span>
+                  <span
+                    className="flex items-center gap-1.5 text-[#5A626A]"
+                    aria-label="Supported in Claude, Codex, Cursor, and Antigravity"
+                  >
+                    <ClaudeLogo className="h-3.5 w-3.5" />
+                    <CodexLogo className="h-3.5 w-3.5 text-[#181C20]" />
+                    <CursorLogo className="h-3.5 w-3.5 text-[#181C20]" />
+                    <AntigravityLogo className="h-3.5 w-3.5 text-[#181C20]" />
+                  </span>
+                </div>
+              </button>
+            </Reveal>
+          );
+        })}
       </div>
 
       {/* Human-Readable Skill Overview Modal (Default) with Optional Raw SKILL.md Toggle */}
@@ -167,7 +219,11 @@ export function SkillsGrid({ onOpenDocs }: SkillsGridProps) {
             <div className="flex items-start justify-between gap-4 border-b border-[#E5E7EB] bg-[#F6F7F8] px-5 py-4">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#5A626A]">
-                  <span className="font-bold text-[#2A8C6A]">Stage {selectedSkill.stage}</span>
+                  <span className="font-bold text-[#2A8C6A]">
+                    {selectedSkill.role === 'companion'
+                      ? 'Built-in Companion'
+                      : `Stage ${selectedSkill.stage}`}
+                  </span>
                   <span>·</span>
                   <span>{selectedSkill.title}</span>
                   {selectedSkill.context === 'fork' && (

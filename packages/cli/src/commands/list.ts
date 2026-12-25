@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import pc from 'picocolors';
 import { loadBundledCatalog } from '../core/catalog.js';
+import type { SkillRole } from '../core/types.js';
 import { getClaudeSkillsDir } from '../adapters/claude.js';
 import { getAgentsSkillsDir } from '../adapters/codex.js';
 
@@ -14,6 +15,7 @@ export interface ListCommandOptions {
 export interface ListedSkillRow {
   stage: string;
   name: string;
+  role: SkillRole;
   installed: boolean;
   installedIn: string[];
   triggers: {
@@ -41,6 +43,9 @@ export function collectSkillList(rootDir: string): ListedSkillRow[] {
     }
 
     const flags: string[] = [];
+    if (skill.role === 'companion') {
+      flags.push('companion');
+    }
     if (skill.context === 'fork') {
       flags.push('context: fork');
     }
@@ -51,6 +56,7 @@ export function collectSkillList(rootDir: string): ListedSkillRow[] {
     return {
       stage: skill.stage,
       name: skill.name,
+      role: skill.role,
       installed: installedIn.length > 0,
       installedIn,
       triggers: skill.triggers,

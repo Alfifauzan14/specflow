@@ -17,9 +17,12 @@ export interface ParsedFrontmatter {
   normalized: string;
 }
 
+export type SkillRole = 'core' | 'companion';
+
 export interface SkillEntry {
   stage: string;
   name: string;
+  role: SkillRole;
   description: string;
   outputArtifact: string;
   context: string | null;

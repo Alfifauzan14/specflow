@@ -1,13 +1,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ParsedFrontmatter, SkillEntry } from './types.js';
+import type { ParsedFrontmatter, SkillEntry, SkillRole } from './types.js';
 
 export const SKILL_ID_PATTERN = /^[a-z0-9-]+$/;
 
 interface CanonicalSkillDescriptor {
   stage: string;
   name: string;
+  role: SkillRole;
   outputArtifact: string;
 }
 
@@ -15,42 +16,56 @@ export const CANONICAL_SKILL_DESCRIPTORS: readonly CanonicalSkillDescriptor[] = 
   {
     stage: '01',
     name: 'deep-discover',
+    role: 'core',
     outputArtifact: 'docs/specflow/01-discovery.md',
   },
   {
     stage: '02',
     name: 'spec-docs',
+    role: 'core',
     outputArtifact: '02-prd.md, 03-architecture.md, 04-tasks.md, AGENTS.md',
   },
   {
     stage: '03',
     name: 'db-schema',
+    role: 'core',
     outputArtifact: 'docs/specflow/05-db-schema.md',
   },
   {
     stage: '04',
     name: 'ui-system',
+    role: 'core',
     outputArtifact: 'docs/specflow/06-ui-system.md',
   },
   {
     stage: '05',
     name: 'build-slice',
+    role: 'core',
     outputArtifact: 'Source code + tests + updated 04-tasks.md',
   },
   {
     stage: '06',
     name: 'security-audit',
+    role: 'core',
     outputArtifact: 'docs/specflow/07-security-report.md',
   },
   {
     stage: '07',
     name: 'verify-qa',
+    role: 'core',
     outputArtifact: 'docs/specflow/08-qa-checklist.md',
   },
   {
     stage: '08',
     name: 'ship-release',
+    role: 'core',
     outputArtifact: 'CHANGELOG.md + release checklist',
+  },
+  {
+    stage: '+',
+    name: 'change-spec',
+    role: 'companion',
+    outputArtifact: 'Synced docs/specflow/01-08 + tasks',
   },
 ] as const;
 
@@ -209,6 +224,7 @@ export function loadBundledSkill(skillName: string, overrideCatalogDir?: string)
   return {
     stage: descriptor.stage,
     name: descriptor.name,
+    role: descriptor.role,
     description: parsed.fields.description ?? '',
     outputArtifact: descriptor.outputArtifact,
     context: parsed.fields.context ?? null,

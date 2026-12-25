@@ -150,7 +150,10 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
       message: 'Which canonical SpecFlow skills should be installed?',
       options: catalog.map((skill) => ({
         value: skill.name,
-        label: `${skill.stage} ${skill.name}`,
+        label:
+          skill.role === 'companion'
+            ? `+ ${skill.name} (built-in companion)`
+            : `${skill.stage} ${skill.name}`,
         hint: skill.outputArtifact,
       })),
       initialValues: catalog.map((skill) => skill.name),

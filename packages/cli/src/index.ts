@@ -71,7 +71,9 @@ export function createProgram(): Command {
 
   program
     .command('list')
-    .description('Display all 8 canonical SpecFlow skills, triggers, outputs, and installation status')
+    .description(
+      'Display canonical SpecFlow skills (8 core stages + built-in companion), triggers, outputs, and installation status',
+    )
     .option('--installed', 'Show only skills installed in the current workspace')
     .option('--json', 'Output structured JSON')
     .action(async (flags: RawListFlags) => {

@@ -16,6 +16,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '01',
     name: 'deep-discover',
+    role: 'core',
     title: 'Deep Discover',
     primaryInput: 'Raw user idea / prompt',
     outputArtifact: 'docs/specflow/01-discovery.md',
@@ -26,6 +27,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '02',
     name: 'spec-docs',
+    role: 'core',
     title: 'Spec Docs',
     primaryInput: 'docs/specflow/01-discovery.md',
     outputArtifact: '02-prd.md, 03-architecture.md, 04-tasks.md, AGENTS.md',
@@ -36,6 +38,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '03',
     name: 'db-schema',
+    role: 'core',
     title: 'DB Schema',
     primaryInput: '02-prd.md, 03-architecture.md',
     outputArtifact: 'docs/specflow/05-db-schema.md',
@@ -46,6 +49,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '04',
     name: 'ui-system',
+    role: 'core',
     title: 'UI System',
     primaryInput: '02-prd.md, 01-discovery.md',
     outputArtifact: 'docs/specflow/06-ui-system.md',
@@ -56,6 +60,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '05',
     name: 'build-slice',
+    role: 'core',
     title: 'Build Slice',
     primaryInput: '04-tasks.md + locked specs',
     outputArtifact: 'Source code + tests + updated 04-tasks.md',
@@ -66,6 +71,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '06',
     name: 'security-audit',
+    role: 'core',
     title: 'Security Audit',
     primaryInput: 'Codebase + 05-db-schema.md',
     outputArtifact: 'docs/specflow/07-security-report.md',
@@ -76,6 +82,7 @@ const CANONICAL_SKILLS = [
   {
     stage: '07',
     name: 'verify-qa',
+    role: 'core',
     title: 'Verify QA',
     primaryInput: 'Codebase + 01-discovery.md + 02-prd.md',
     outputArtifact: 'docs/specflow/08-qa-checklist.md',
@@ -86,12 +93,24 @@ const CANONICAL_SKILLS = [
   {
     stage: '08',
     name: 'ship-release',
+    role: 'core',
     title: 'Ship Release',
     primaryInput: '07-security-report.md, 08-qa-checklist.md',
     outputArtifact: 'CHANGELOG.md + release checklist',
     requiresContextFork: false,
     requiresManualOnly: true,
     requiredReferences: ['references/release-gate-checklist.md'],
+  },
+  {
+    stage: '+',
+    name: 'change-spec',
+    role: 'companion',
+    title: 'Change Spec',
+    primaryInput: 'Requirement change + docs/specflow/',
+    outputArtifact: 'Synced docs/specflow/01-08 + tasks',
+    requiresContextFork: false,
+    requiresManualOnly: false,
+    requiredReferences: ['references/impact-propagation-checklist.md'],
   },
 ];
 
@@ -320,6 +339,7 @@ function validateAndCollectSkills() {
     skills.push({
       stage: spec.stage,
       name: spec.name,
+      role: spec.role,
       title: spec.title,
       description: fields.description ?? '',
       primaryInput: spec.primaryInput,
@@ -368,8 +388,10 @@ function main() {
       process.exit(1);
     }
 
+    const coreCount = skills.filter((s) => s.role === 'core').length;
+    const companionCount = skills.filter((s) => s.role === 'companion').length;
     console.log(
-      `OK: Validated ${skills.length} canonical skills (with references & zero placeholders) and confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
+      `OK: Validated ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion, with references & zero placeholders) and confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
     );
     process.exit(0);
   }
@@ -382,7 +404,11 @@ function main() {
   fs.mkdirSync(path.dirname(WEB_SKILLS_JSON), { recursive: true });
   fs.writeFileSync(WEB_SKILLS_JSON, serializedSkillsJson, 'utf8');
 
-  console.log(`Synced ${skills.length} canonical skills (including references/):`);
+  const coreCount = skills.filter((s) => s.role === 'core').length;
+  const companionCount = skills.filter((s) => s.role === 'companion').length;
+  console.log(
+    `Synced ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion, including references/):`,
+  );
   console.log(`  - ${path.relative(ROOT_DIR, CLI_CATALOG_SKILLS_DIR)}`);
   console.log(`  - ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)}`);
 }
