@@ -139,14 +139,82 @@ Every canonical skill keeps its `SKILL.md` slim (`< 100` lines, strictly `< 500`
 
 ## CLI Reference
 
+Global flags: `-V, --version` (print CLI version) and `-h, --help` (show help for the CLI or any subcommand via `npx @alfifauzan/specflow <command> --help`).
+
 | Command | Flags | Purpose | Exit Codes |
 | :--- | :--- | :--- | :--- |
-| `npx @alfifauzan/specflow init` | `--yes`, `--target <list>`, `--agents <list>`, `--no-guardrails`, `--dry-run` | Initialize 8 core skills + `/change-spec`, merged rules, and opt-in guardrails | `0` OK, `1` Error, `2` Cancelled |
-| `npx @alfifauzan/specflow status` | `--json` | Inspect `docs/specflow/01`–`08` Finish Gates, open tasks, and next recommended command | `0` OK |
-| `npx @alfifauzan/specflow override [stack]` | `--list`, `--dry-run`, `--force`, `--json` | Install a validated stack override preset into `.specflow/overrides/` offline | `0` OK, `1` Invalid ID / conflict |
-| `npx @alfifauzan/specflow add <skill>` | `--force` | Install or update one allowlisted skill into configured agent directories | `0` OK, `1` Invalid ID / conflict |
+| `npx @alfifauzan/specflow init` | `-y, --yes`, `-t, --target <list>`, `--agents <list>`, `--no-guardrails`, `--dry-run` | Initialize 8 core skills + `/change-spec`, merged rules, and opt-in guardrails | `0` OK, `1` Error, `2` Cancelled |
+| `npx @alfifauzan/specflow add <skill>` | `-f, --force` | Install or update one allowlisted skill into configured agent directories | `0` OK, `1` Invalid ID / conflict |
 | `npx @alfifauzan/specflow list` | `--installed`, `--json` | Inspect all 8 core skills + companion, installation state, triggers, and flags | `0` OK |
 | `npx @alfifauzan/specflow doctor` | `--strict`, `--json` | Run 8 deterministic, adapter-aware hygiene, guardrail, and spec-quality checks | `0` Pass, `1` Fail (or Warn under `--strict`) |
+| `npx @alfifauzan/specflow status` | `--json` | Inspect `docs/specflow/01`–`08` Finish Gates, open tasks, and next recommended command | `0` OK |
+| `npx @alfifauzan/specflow override [stack]` | `-l, --list`, `--dry-run`, `-f, --force`, `--json` | Install a validated stack override preset into `.specflow/overrides/` offline | `0` OK, `1` Invalid ID / conflict |
+
+<details>
+<summary><strong>Detailed flag reference &amp; examples for every command</strong></summary>
+
+#### 1. `init` — Initialize SpecFlow in a repository
+- `-y, --yes`: Run non-interactively using recommended defaults.
+- `-t, --target <list>`: Comma-separated target agents (`claude`, `codex`, `cursor`, `antigravity`, `windsurf`, `universal`, `all`).
+- `--agents <list>`: Legacy agent list (`claude`, `codex`, `universal`). Cannot be combined with `--target`.
+- `--no-guardrails`: Skip generating `.claude/settings.json` and `.codex/config.toml`.
+- `--dry-run`: Print planned file creations and merges without writing to disk.
+
+```bash
+npx @alfifauzan/specflow init
+npx @alfifauzan/specflow init --yes --target antigravity
+npx @alfifauzan/specflow init --yes --target claude,codex --dry-run
+```
+
+#### 2. `add <skill-name>` — Install or update one canonical skill
+Valid `<skill-name>` values: `deep-discover`, `spec-docs`, `db-schema`, `ui-system`, `build-slice`, `security-audit`, `verify-qa`, `ship-release`, `change-spec`.
+- `-f, --force`: Overwrite locally modified skill files without prompting.
+
+```bash
+npx @alfifauzan/specflow add security-audit
+npx @alfifauzan/specflow add verify-qa --force
+```
+
+#### 3. `list` — Display skill catalog and workspace installation state
+- `--installed`: Show only skills installed in the current workspace.
+- `--json`: Output structured JSON for scripts and automation.
+
+```bash
+npx @alfifauzan/specflow list
+npx @alfifauzan/specflow list --installed --json
+```
+
+#### 4. `doctor` — Audit workspace configuration and spec hygiene
+- `--strict`: Treat warnings as failures (exit code `1` — recommended in CI).
+- `--json`: Output audit check results as structured JSON.
+
+```bash
+npx @alfifauzan/specflow doctor
+npx @alfifauzan/specflow doctor --strict
+```
+
+#### 5. `status` — Inspect pipeline Finish Gates and next recommended command
+- `--json`: Output `docs/specflow/01`–`08` gate states, `[x]`/`[ ]` task counts, and next recommended command as JSON.
+
+```bash
+npx @alfifauzan/specflow status
+npx @alfifauzan/specflow status --json
+```
+
+#### 6. `override [stack]` — Install a bundled stack preset into `.specflow/overrides/`
+Bundled `<stack>` presets: `nextjs-app-router`, `laravel-inertia`, `flutter`, `go-rest-api`.
+- `-l, --list`: List all bundled stack override presets.
+- `--dry-run`: Preview planned `.specflow/overrides/` changes without writing to disk.
+- `-f, --force`: Overwrite locally modified override files in `.specflow/overrides/`.
+- `--json`: Output structured JSON (used with `--list`).
+
+```bash
+npx @alfifauzan/specflow override --list
+npx @alfifauzan/specflow override nextjs-app-router
+npx @alfifauzan/specflow override laravel-inertia --dry-run
+```
+
+</details>
 
 <details>
 <summary><strong>All 8 deterministic <code>specflow doctor</code> checks</strong></summary>

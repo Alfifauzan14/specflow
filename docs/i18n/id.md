@@ -74,6 +74,78 @@ Setiap skill akan menyimpan artefak terkunci di `docs/specflow/`, menampilkan st
 
 ---
 
+## Referensi Perintah CLI Lengkap
+
+Flag global: `-V, --version` (menampilkan versi CLI) dan `-h, --help` (menampilkan bantuan CLI atau detail opsi per perintah lewat `npx @alfifauzan/specflow <perintah> --help`).
+
+| Perintah | Flag | Fungsi | Exit Code |
+| :--- | :--- | :--- | :--- |
+| `npx @alfifauzan/specflow init` | `-y, --yes`, `-t, --target <list>`, `--agents <list>`, `--no-guardrails`, `--dry-run` | Pasang 8 core skill + `/change-spec`, merge aturan `AGENTS.md`/`CLAUDE.md`, dan guardrails keamanan | `0` OK, `1` Error, `2` Batal |
+| `npx @alfifauzan/specflow add <skill>` | `-f, --force` | Pasang atau perbarui 1 skill kanonik ke folder agen yang terkonfigurasi | `0` OK, `1` ID tidak valid / konflik |
+| `npx @alfifauzan/specflow list` | `--installed`, `--json` | Tampilkan katalog 8 core skill + companion, trigger agen, output, dan status instalasi | `0` OK |
+| `npx @alfifauzan/specflow doctor` | `--strict`, `--json` | Jalankan 8 pemeriksaan deterministik (frontmatter, batas baris, guardrails, kualitas spec) | `0` Pass, `1` Fail (atau Warn di `--strict`) |
+| `npx @alfifauzan/specflow status` | `--json` | Cek artefak `docs/specflow/01`–`08`, status `GATE: PASS/OPEN`, hitung task, & saran langkah berikut | `0` OK |
+| `npx @alfifauzan/specflow override [stack]` | `-l, --list`, `--dry-run`, `-f, --force`, `--json` | Pasang preset aturan tambahan per framework ke `.specflow/overrides/` secara offline | `0` OK, `1` ID tidak valid / konflik |
+
+### Penjelasan Detail & Contoh Pemakaian
+
+1. **`init` — Pasang SpecFlow ke proyek**
+   - `-y, --yes`: Jalankan otomatis tanpa wizard interaktif (memakai default rekomendasi).
+   - `-t, --target <list>`: Pilih target agen secara spesifik (pisah koma): `claude`, `codex`, `cursor`, `antigravity`, `windsurf`, `universal`, `all`.
+   - `--agents <list>`: Flag lama (`claude`, `codex`, `universal`), tidak bisa digabung dengan `--target`.
+   - `--no-guardrails`: Lewati pembuatan `.claude/settings.json` dan `.codex/config.toml`.
+   - `--dry-run`: Pratinjau rencana perubahan file tanpa menulis ke disk.
+   ```bash
+   npx @alfifauzan/specflow init
+   npx @alfifauzan/specflow init --yes --target antigravity
+   npx @alfifauzan/specflow init --yes --target claude,codex --dry-run
+   ```
+
+2. **`add <skill-name>` — Pasang/update 1 skill spesifik**
+   - Skill valid: `deep-discover`, `spec-docs`, `db-schema`, `ui-system`, `build-slice`, `security-audit`, `verify-qa`, `ship-release`, `change-spec`.
+   - `-f, --force`: Timpa file skill lokal yang sudah dimodifikasi tanpa bertanya.
+   ```bash
+   npx @alfifauzan/specflow add security-audit
+   npx @alfifauzan/specflow add verify-qa --force
+   ```
+
+3. **`list` — Lihat katalog skill & status instalasi**
+   - `--installed`: Hanya tampilkan skill yang sudah terpasang di workspace ini.
+   - `--json`: Keluaran JSON terstruktur untuk script/otomasi.
+   ```bash
+   npx @alfifauzan/specflow list
+   npx @alfifauzan/specflow list --installed --json
+   ```
+
+4. **`doctor` — Audit kesehatan & keamanan konfigurasi (8 Checks)**
+   - `--strict`: Anggap semua `WARN` sebagai `FAIL` (exit code `1` — cocok untuk CI).
+   - `--json`: Keluaran hasil audit dalam format JSON.
+   ```bash
+   npx @alfifauzan/specflow doctor
+   npx @alfifauzan/specflow doctor --strict
+   ```
+
+5. **`status` — Cek progres pipeline & langkah berikutnya**
+   - `--json`: Keluaran status gate `01`–`08`, jumlah task `[x]`/`[ ]`, dan perintah rekomendasi dalam JSON.
+   ```bash
+   npx @alfifauzan/specflow status
+   npx @alfifauzan/specflow status --json
+   ```
+
+6. **`override [stack]` — Pasang preset aturan tambahan per framework (offline)**
+   - Preset tersedia: `nextjs-app-router`, `laravel-inertia`, `flutter`, `go-rest-api`.
+   - `-l, --list`: Menampilkan seluruh preset stack yang dibundel.
+   - `--dry-run`: Pratinjau perubahan `.specflow/overrides/` tanpa menulis ke disk.
+   - `-f, --force`: Timpa file override lokal yang sudah dimodifikasi.
+   - `--json`: Keluaran JSON (dipakai bersama `--list`).
+   ```bash
+   npx @alfifauzan/specflow override --list
+   npx @alfifauzan/specflow override nextjs-app-router
+   npx @alfifauzan/specflow override laravel-inertia --dry-run
+   ```
+
+---
+
 ## Guardrails Keamanan & Non-Destructive Merge
 
 SpecFlow dirancang aman secara bawaan untuk repositori yang sudah berjalan:

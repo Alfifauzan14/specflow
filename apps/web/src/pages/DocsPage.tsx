@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Copy, Menu, Terminal, X } from 'lucide-react';
 import rawSkillsData from '../data/skills.json';
-import { DOC_PAGES, STACK_PRESET_LINKS, isValidDocSlug, type DocSlug } from '../data/docs';
+import {
+  CLI_COMMANDS,
+  CLI_GLOBAL_FLAGS,
+  DOC_PAGES,
+  STACK_PRESET_LINKS,
+  isValidDocSlug,
+  type CliCommandSpec,
+  type DocSlug,
+} from '../data/docs';
 import type { SkillRecord } from '../types/skill';
 import { AntigravityLogo, ClaudeLogo, CodexLogo, CursorLogo } from '../components/BrandLogos';
 import { Reveal } from '../components/Reveal';
@@ -60,6 +68,73 @@ function CopyBlock({ title, code }: CopyBlockProps) {
   );
 }
 
+function CommandCard({ command }: { command: CliCommandSpec }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyExample = async () => {
+    try {
+      await navigator.clipboard.writeText(command.example);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="surface-card w-full min-w-0 rounded-xl border border-[#E5E7EB] bg-[#FFFFFF] p-4 hover:border-[#2A8C6A] sm:p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-mono text-sm font-semibold text-[#181C20]">{command.name}</h3>
+        <span className="font-mono text-[11px] text-[#5A626A]">{command.exitCodes}</span>
+      </div>
+
+      <p className="mt-1.5 font-mono text-xs text-[#2A8C6A] break-words">{command.usage}</p>
+      <p className="mt-2 text-xs leading-relaxed text-[#5A626A]">{command.summary}</p>
+
+      <div className="mt-3.5 overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#F6F7F8]">
+        <div className="divide-y divide-[#E5E7EB]">
+          {command.flags.map((item) => (
+            <div
+              key={item.flag}
+              className="flex flex-col gap-1 px-3 py-2.5 sm:flex-row sm:items-baseline sm:gap-4"
+            >
+              <code className="shrink-0 font-mono text-xs font-medium text-[#181C20] sm:w-44">
+                {item.flag}
+              </code>
+              <span className="min-w-0 flex-1 text-xs leading-relaxed text-[#5A626A]">
+                {item.description}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-col gap-2 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <code className="block min-w-0 break-words font-mono text-xs leading-relaxed text-[#181C20]">
+          {command.example}
+        </code>
+        <button
+          type="button"
+          onClick={handleCopyExample}
+          className="tactile-btn inline-flex min-h-[34px] shrink-0 items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-md border border-[#E5E7EB] bg-[#F6F7F8] px-2.5 font-mono text-xs font-medium text-[#181C20] hover:border-[#2A8C6A] hover:text-[#2A8C6A] sm:self-auto"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 text-[#2A8C6A]" strokeWidth={1.5} />
+              <span>Copied</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Copy</span>
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function QuickstartContent() {
   return (
     <div className="space-y-6">
@@ -70,36 +145,43 @@ function QuickstartContent() {
 
       <CopyBlock title="Interactive Wizard" code="npx @alfifauzan/specflow init" />
 
-      <h2 className="pt-2 text-lg font-semibold text-[#181C20]">Common CLI Flags &amp; Subcommands</h2>
-      <p className="text-sm leading-relaxed text-[#5A626A]">
-        Preview planned file changes before touching disk, select specific agent adapters, add a
-        single skill, or inspect installed status as JSON:
-      </p>
+      <div className="space-y-3 pt-2">
+        <h2 className="text-lg font-semibold text-[#181C20]">Complete CLI Reference</h2>
+        <p className="text-sm leading-relaxed text-[#5A626A]">
+          Every command supports <code className="font-mono text-xs text-[#181C20]">npx @alfifauzan/specflow &lt;command&gt;</code>{' '}
+          (or <code className="font-mono text-xs text-[#181C20]">specflow &lt;command&gt;</code>{' '}
+          when installed globally).
+        </p>
 
-      <CopyBlock
-        title="CLI Reference"
-        code={`# Non-interactive setup (8 core skills + built-in /change-spec + safe guardrails)
-npx @alfifauzan/specflow init --yes
+        <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F6F7F8]">
+          <div className="border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-2.5">
+            <p className="text-xs font-semibold text-[#181C20]">Global Flags</p>
+          </div>
+          <div className="divide-y divide-[#E5E7EB]">
+            {CLI_GLOBAL_FLAGS.map((item) => (
+              <div
+                key={item.flag}
+                className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4"
+              >
+                <code className="shrink-0 font-mono text-xs font-medium text-[#181C20] sm:w-44">
+                  {item.flag}
+                </code>
+                <span className="min-w-0 flex-1 text-xs leading-relaxed text-[#5A626A]">
+                  {item.description}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
-# Clean single-agent setup without unused .claude/ or .codex/ folders
-npx @alfifauzan/specflow init --yes --target antigravity
-
-# Print planned file diffs without creating or modifying files
-npx @alfifauzan/specflow init --dry-run
-
-# Inspect docs/specflow/01-08 Finish Gates, open tasks, and next command
-npx @alfifauzan/specflow status --json
-
-# List or install bundled stack override presets offline
-npx @alfifauzan/specflow override --list
-npx @alfifauzan/specflow override nextjs-app-router
-
-# Install or update one canonical skill (strict ^[a-z0-9-]+$ allowlist)
-npx @alfifauzan/specflow add security-audit --force
-
-# Inspect installed status, native triggers, and flags
-npx @alfifauzan/specflow list --json`}
-      />
+        <div className="space-y-3 pt-1">
+          {CLI_COMMANDS.map((command, idx) => (
+            <Reveal key={command.name} delayMs={Math.min(idx * 55, 275)}>
+              <CommandCard command={command} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
 
       <div className="rounded-xl border border-[#E5E7EB] bg-[#F6F7F8] p-4 sm:p-5">
         <p className="text-sm font-semibold text-[#181C20]">Exit Code Contract</p>
@@ -108,7 +190,7 @@ npx @alfifauzan/specflow list --json`}
             <span className="font-semibold text-[#2A8C6A]">0</span> — Operation succeeded cleanly
           </li>
           <li>
-            <span className="font-semibold text-[#E86A4A]">1</span> — Invalid input, path-traversal attempt, IO error, or failed doctor check
+            <span className="font-semibold text-[#E86A4A]">1</span> — Invalid input, path-traversal attempt, conflict, IO error, or failed doctor check
           </li>
           <li>
             <span className="font-semibold text-[#181C20]">2</span> — Interactive wizard cancelled by user (zero files modified)
