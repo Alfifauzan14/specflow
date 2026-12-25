@@ -237,8 +237,10 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
   }
 
   // 4. CLAUDE.md imports @AGENTS.md
+  const hasInstalledSkills = installedSkills.length > 0;
   const claudeMdPath = path.join(resolvedRoot, 'CLAUDE.md');
   const claudeDirExists = fs.existsSync(path.join(resolvedRoot, '.claude'));
+  const claudeConfigured = fs.existsSync(claudeMdPath) || claudeDirExists;
   if (fs.existsSync(claudeMdPath)) {
     const claudeContent = fs.readFileSync(claudeMdPath, 'utf8');
     if (hasAgentsMdImport(claudeContent)) {
@@ -263,6 +265,13 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
       status: 'FAIL',
       details: '.claude/ directory exists but root CLAUDE.md is missing.',
     });
+  } else if (hasInstalledSkills) {
+    checks.push({
+      id: 'claude-md-import',
+      label: 'CLAUDE.md imports @AGENTS.md',
+      status: 'PASS',
+      details: 'Not applicable (Claude Code adapter not configured in this workspace).',
+    });
   } else {
     checks.push({
       id: 'claude-md-import',
@@ -275,12 +284,28 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
   // 5. .claude/settings.json secret deny rules
   const claudeSettingsPath = path.join(resolvedRoot, '.claude', 'settings.json');
   if (!fs.existsSync(claudeSettingsPath)) {
-    checks.push({
-      id: 'claude-secret-deny',
-      label: '.claude/settings.json secret deny rules',
-      status: 'WARN',
-      details: '.claude/settings.json not found; secret read deny guardrails are not active.',
-    });
+    if (claudeConfigured) {
+      checks.push({
+        id: 'claude-secret-deny',
+        label: '.claude/settings.json secret deny rules',
+        status: 'WARN',
+        details: '.claude/settings.json not found; secret read deny guardrails are not active.',
+      });
+    } else if (hasInstalledSkills) {
+      checks.push({
+        id: 'claude-secret-deny',
+        label: '.claude/settings.json secret deny rules',
+        status: 'PASS',
+        details: 'Not applicable (Claude Code adapter not configured in this workspace).',
+      });
+    } else {
+      checks.push({
+        id: 'claude-secret-deny',
+        label: '.claude/settings.json secret deny rules',
+        status: 'WARN',
+        details: '.claude/settings.json not found; secret read deny guardrails are not active.',
+      });
+    }
   } else {
     try {
       const parsed: unknown = JSON.parse(fs.readFileSync(claudeSettingsPath, 'utf8'));
@@ -324,14 +349,31 @@ export function evaluateDoctorChecks(rootDir: string): DoctorCheckResult[] {
   }
 
   // 6. .codex/config.toml sandbox mode
+  const codexDirExists = fs.existsSync(path.join(resolvedRoot, '.codex'));
   const codexConfigPath = path.join(resolvedRoot, '.codex', 'config.toml');
   if (!fs.existsSync(codexConfigPath)) {
-    checks.push({
-      id: 'codex-sandbox',
-      label: '.codex/config.toml sandbox mode',
-      status: 'WARN',
-      details: '.codex/config.toml not found; Codex workspace-write sandbox is not configured.',
-    });
+    if (codexDirExists) {
+      checks.push({
+        id: 'codex-sandbox',
+        label: '.codex/config.toml sandbox mode',
+        status: 'WARN',
+        details: '.codex/config.toml not found; Codex workspace-write sandbox is not configured.',
+      });
+    } else if (hasInstalledSkills) {
+      checks.push({
+        id: 'codex-sandbox',
+        label: '.codex/config.toml sandbox mode',
+        status: 'PASS',
+        details: 'Not applicable (OpenAI Codex CLI adapter not configured in this workspace).',
+      });
+    } else {
+      checks.push({
+        id: 'codex-sandbox',
+        label: '.codex/config.toml sandbox mode',
+        status: 'WARN',
+        details: '.codex/config.toml not found; Codex workspace-write sandbox is not configured.',
+      });
+    }
   } else {
     const tomlContent = fs.readFileSync(codexConfigPath, 'utf8');
     const sandboxMode = findTopLevelCodexSandboxMode(tomlContent);

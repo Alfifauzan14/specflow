@@ -28,8 +28,8 @@
 
 ### Week 2 — `--target`, Stack Overrides, 90% Coverage & `v0.2.0` Release
 
-- [ ] **Day 8 — Clean `--target` Single-Agent Init & Adapter-Aware `doctor` (`T5.7`):** Add `--target <claude|codex|cursor|antigravity|universal|all>` to `init.ts` (preserving `--agents` alias), make `doctor.ts` Checks 4–6 adapter-aware under `--strict`, and add isolated Vitest tests.
-- [ ] **Day 9 — Bundle Stack Overrides in Sync Engine (`T5.8`):** Extend `scripts/sync-catalog.mjs` to validate `examples/overrides/<stack>/*.md` (strict ID allowlist, zero placeholders, zero secret-read overrides) and copy them into `packages/cli/catalog/overrides/` with `--check` enforcement.
+- [x] **Day 8 — Clean `--target` Single-Agent Init & Adapter-Aware `doctor` (`T5.7`):** Add `--target <claude|codex|cursor|antigravity|universal|all>` to `init.ts` (preserving `--agents` alias), make `doctor.ts` Checks 4–6 adapter-aware under `--strict`, and add isolated Vitest tests.
+- [x] **Day 9 — Bundle Stack Overrides in Sync Engine (`T5.8`):** Extend `scripts/sync-catalog.mjs` to validate `examples/overrides/<stack>/*.md` (strict ID allowlist, zero placeholders, zero secret-read overrides) and copy them into `packages/cli/catalog/overrides/` with `--check` enforcement.
 - [ ] **Day 10 — Build `specflow override <stack>` + Smart Detector (`T5.9`):** Implement `packages/cli/src/commands/override.ts` (`--list`, `--dry-run`, `--force`, strict path-traversal allowlist) and upgrade `src/core/detector.ts` to recommend matching stack presets during `init`.
 - [ ] **Day 11 — Expand CLI Test Suite to `>= 90%` Coverage (`T5.10`):** Add focused Vitest coverage for `detector.ts`, `list.ts`, `add.ts`, `override.ts`, `status.ts`, and `--target` / adapter-aware `doctor`, verifying every error exit code and security boundary.
 - [ ] **Day 12 — Sync Docs & Web Showcase for `v0.2.0` (`T5.11`):** Update `#/docs/quickstart`, `#/docs/skills`, `#/docs/agents`, and `#/docs/overrides` in `apps/web/src/pages/DocsPage.tsx`, plus `README.md`, `packages/cli/README.md`, and `docs/i18n/id.md` with `status`, `override`, `--target`, and `/change-spec`.

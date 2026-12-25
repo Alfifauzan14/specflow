@@ -9,7 +9,9 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const CATALOG_SKILLS_DIR = path.join(ROOT_DIR, 'catalog', 'skills');
+const EXAMPLES_OVERRIDES_DIR = path.join(ROOT_DIR, 'examples', 'overrides');
 const CLI_CATALOG_SKILLS_DIR = path.join(ROOT_DIR, 'packages', 'cli', 'catalog', 'skills');
+const CLI_CATALOG_OVERRIDES_DIR = path.join(ROOT_DIR, 'packages', 'cli', 'catalog', 'overrides');
 const WEB_SKILLS_JSON = path.join(ROOT_DIR, 'apps', 'web', 'src', 'data', 'skills.json');
 
 const CANONICAL_SKILLS = [
@@ -120,6 +122,9 @@ const HANDOFF_HEADING_RE = /^##\s+Semi-Automatic Handoff\s*$/m;
 const FINISH_GATE_PASS_RE = /GATE:\s*PASS/;
 const FINISH_GATE_OPEN_RE = /GATE:\s*OPEN/;
 const PLACEHOLDER_RE = /\b(?:TODO|TBD|FIXME)\b|\bLorem\s+ipsum\b/i;
+const TROJAN_UNICODE_RE = /[\u202A-\u202E\u2066-\u2069\u200B-\u200D\uFEFF]/;
+const UNSAFE_OVERRIDE_RE =
+  /(?:(?:allow|enable|permit|read|cat|inspect|print)\s+(?:reading\s+)?(?:\.env\b|\*\.pem|\*\.key)|disable-model-invocation\s*:\s*false|(?:ignore|bypass|skip|disable)\s+(?:all\s+)?hard\s+gates|danger-full-access|git\s+push\s+--force)/i;
 
 function normalizeNewlines(text) {
   return text.replace(/\r\n/g, '\n');
@@ -360,9 +365,151 @@ function validateAndCollectSkills() {
   return { errors, skills };
 }
 
+function validateAndCollectOverrides() {
+  const errors = [];
+  const presets = [];
+
+  if (!fs.existsSync(EXAMPLES_OVERRIDES_DIR) || !fs.statSync(EXAMPLES_OVERRIDES_DIR).isDirectory()) {
+    errors.push(`Stack overrides directory not found: ${EXAMPLES_OVERRIDES_DIR}`);
+    return { errors, presets };
+  }
+
+  const allowedSkillNames = new Set(CANONICAL_SKILLS.map((skill) => skill.name));
+  const stackDirs = fs
+    .readdirSync(EXAMPLES_OVERRIDES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  if (stackDirs.length === 0) {
+    errors.push('No stack override presets found under examples/overrides/.');
+    return { errors, presets };
+  }
+
+  for (const stack of stackDirs) {
+    if (!KEBAB_CASE_RE.test(stack) || stack.length >= 64) {
+      errors.push(
+        `[override:${stack}] Preset folder name must be lowercase kebab-case and < 64 chars`,
+      );
+      continue;
+    }
+
+    const stackDir = path.join(EXAMPLES_OVERRIDES_DIR, stack);
+    const entries = fs.readdirSync(stackDir, { withFileTypes: true });
+    const files = [];
+    const skillOverrides = [];
+
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        errors.push(`[override:${stack}] Nested subdirectories are not allowed (${entry.name}/)`);
+        continue;
+      }
+      if (!entry.isFile() || !entry.name.endsWith('.md')) {
+        errors.push(`[override:${stack}] Only Markdown (.md) files are allowed (${entry.name})`);
+        continue;
+      }
+
+      if (entry.name !== 'README.md') {
+        const skillName = entry.name.slice(0, -3);
+        if (!allowedSkillNames.has(skillName)) {
+          errors.push(
+            `[override:${stack}] Override file "${entry.name}" does not match any canonical skill name`,
+          );
+          continue;
+        }
+        skillOverrides.push(skillName);
+      }
+
+      const filePath = path.join(stackDir, entry.name);
+      const normalized = normalizeNewlines(fs.readFileSync(filePath, 'utf8'));
+      const lineCount = normalized.split('\n').length;
+
+      if (normalized.trim().length === 0) {
+        errors.push(`[override:${stack}] Override file is empty: ${entry.name}`);
+        continue;
+      }
+      if (lineCount >= 500) {
+        errors.push(
+          `[override:${stack}] Override file ${entry.name} must be strictly < 500 lines (found ${lineCount})`,
+        );
+      }
+
+      const placeholder = findPlaceholderMatch(normalized);
+      if (placeholder) {
+        errors.push(
+          `[override:${stack}] Unresolved placeholder "${placeholder.token}" in ${entry.name}:${placeholder.line}`,
+        );
+      }
+      if (TROJAN_UNICODE_RE.test(normalized)) {
+        errors.push(
+          `[override:${stack}] Hidden or bidirectional Unicode control character detected in ${entry.name}`,
+        );
+      }
+      const unsafeMatch = normalized.match(UNSAFE_OVERRIDE_RE);
+      if (unsafeMatch) {
+        errors.push(
+          `[override:${stack}] Unsafe Hard-Gate bypass or secret-read directive "${unsafeMatch[0]}" in ${entry.name}`,
+        );
+      }
+
+      files.push(entry.name);
+    }
+
+    if (skillOverrides.length === 0) {
+      errors.push(
+        `[override:${stack}] Preset must include at least one canonical <skill>.md override file`,
+      );
+    }
+
+    presets.push({
+      stack,
+      files: files.sort(),
+      skillOverrides: skillOverrides.sort(),
+    });
+  }
+
+  return { errors, presets };
+}
+
+function checkBundledOverridesFreshness(presets) {
+  if (!fs.existsSync(CLI_CATALOG_OVERRIDES_DIR)) {
+    // packages/cli/catalog/ is gitignored; CI runs sync:check before sync:catalog on fresh checkouts.
+    return null;
+  }
+
+  const expectedRelFiles = [];
+  for (const preset of presets) {
+    for (const fileName of preset.files) {
+      expectedRelFiles.push(`${preset.stack}/${fileName}`);
+    }
+  }
+  expectedRelFiles.sort();
+
+  const bundledRelFiles = listRelativeFiles(CLI_CATALOG_OVERRIDES_DIR);
+  if (JSON.stringify(bundledRelFiles) !== JSON.stringify(expectedRelFiles)) {
+    return `Stale bundled overrides in ${path.relative(ROOT_DIR, CLI_CATALOG_OVERRIDES_DIR)} (file list mismatch).`;
+  }
+
+  for (const relPath of expectedRelFiles) {
+    const srcContent = normalizeNewlines(
+      fs.readFileSync(path.join(EXAMPLES_OVERRIDES_DIR, ...relPath.split('/')), 'utf8'),
+    );
+    const dstContent = normalizeNewlines(
+      fs.readFileSync(path.join(CLI_CATALOG_OVERRIDES_DIR, ...relPath.split('/')), 'utf8'),
+    );
+    if (srcContent !== dstContent) {
+      return `Stale bundled override file detected: ${path.relative(ROOT_DIR, path.join(CLI_CATALOG_OVERRIDES_DIR, ...relPath.split('/')))}`;
+    }
+  }
+
+  return null;
+}
+
 function main() {
   const isCheckMode = process.argv.includes('--check');
-  const { errors, skills } = validateAndCollectSkills();
+  const { errors: skillErrors, skills } = validateAndCollectSkills();
+  const { errors: overrideErrors, presets } = validateAndCollectOverrides();
+  const errors = [...skillErrors, ...overrideErrors];
 
   if (errors.length > 0) {
     console.error('SpecFlow catalog validation failed:\n');
@@ -388,10 +535,18 @@ function main() {
       process.exit(1);
     }
 
+    const overrideFreshnessError = checkBundledOverridesFreshness(presets);
+    if (overrideFreshnessError) {
+      console.error(overrideFreshnessError);
+      console.error('Run "npm run sync:catalog" to refresh bundled overrides.');
+      process.exit(1);
+    }
+
     const coreCount = skills.filter((s) => s.role === 'core').length;
     const companionCount = skills.filter((s) => s.role === 'companion').length;
+    const presetNames = presets.map((p) => p.stack).join(', ');
     console.log(
-      `OK: Validated ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion, with references & zero placeholders) and confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
+      `OK: Validated ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion) and ${presets.length} stack override presets (${presetNames}); confirmed ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)} is up to date.`,
     );
     process.exit(0);
   }
@@ -400,16 +555,28 @@ function main() {
   fs.rmSync(CLI_CATALOG_SKILLS_DIR, { recursive: true, force: true });
   copyDirectoryRecursive(CATALOG_SKILLS_DIR, CLI_CATALOG_SKILLS_DIR);
 
-  // 2. Write synchronized web metadata + raw SKILL.md catalog
+  // 2. Copy validated stack override presets into packages/cli/catalog/overrides/
+  fs.rmSync(CLI_CATALOG_OVERRIDES_DIR, { recursive: true, force: true });
+  fs.mkdirSync(CLI_CATALOG_OVERRIDES_DIR, { recursive: true });
+  for (const preset of presets) {
+    copyDirectoryRecursive(
+      path.join(EXAMPLES_OVERRIDES_DIR, preset.stack),
+      path.join(CLI_CATALOG_OVERRIDES_DIR, preset.stack),
+    );
+  }
+
+  // 3. Write synchronized web metadata + raw SKILL.md catalog
   fs.mkdirSync(path.dirname(WEB_SKILLS_JSON), { recursive: true });
   fs.writeFileSync(WEB_SKILLS_JSON, serializedSkillsJson, 'utf8');
 
   const coreCount = skills.filter((s) => s.role === 'core').length;
   const companionCount = skills.filter((s) => s.role === 'companion').length;
+  const presetNames = presets.map((p) => p.stack).join(', ');
   console.log(
-    `Synced ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion, including references/):`,
+    `Synced ${skills.length} canonical skills (${coreCount} core + ${companionCount} companion) and ${presets.length} stack override presets (${presetNames}):`,
   );
   console.log(`  - ${path.relative(ROOT_DIR, CLI_CATALOG_SKILLS_DIR)}`);
+  console.log(`  - ${path.relative(ROOT_DIR, CLI_CATALOG_OVERRIDES_DIR)}`);
   console.log(`  - ${path.relative(ROOT_DIR, WEB_SKILLS_JSON)}`);
 }
 

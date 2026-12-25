@@ -13,6 +13,7 @@ import { applyUniversalAdapter } from '../adapters/universal.js';
 export interface InitCommandOptions {
   yes?: boolean;
   agents?: string;
+  target?: string;
   noGuardrails?: boolean;
   dryRun?: boolean;
   cwd?: string;
@@ -40,6 +41,51 @@ export function parseAgentsFlag(raw: string): AgentTarget[] {
       );
     }
   }
+  return parsed;
+}
+
+export function parseTargetFlag(raw: string): AgentTarget[] {
+  const parts = raw
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .filter((entry) => entry.length > 0);
+
+  if (parts.length === 0) {
+    throw new Error(
+      'The --target flag requires at least one target: claude, codex, cursor, antigravity, universal, all.',
+    );
+  }
+
+  const parsed: AgentTarget[] = [];
+  const addTarget = (agent: AgentTarget) => {
+    if (!parsed.includes(agent)) {
+      parsed.push(agent);
+    }
+  };
+
+  for (const part of parts) {
+    if (part === 'all') {
+      for (const agent of ALL_AGENTS) {
+        addTarget(agent);
+      }
+    } else if (part === 'claude') {
+      addTarget('claude');
+    } else if (part === 'codex') {
+      addTarget('codex');
+    } else if (
+      part === 'cursor' ||
+      part === 'antigravity' ||
+      part === 'windsurf' ||
+      part === 'universal'
+    ) {
+      addTarget('universal');
+    } else {
+      throw new Error(
+        `Unknown target "${part}". Supported targets: claude, codex, cursor, antigravity, universal, all.`,
+      );
+    }
+  }
+
   return parsed;
 }
 
@@ -82,7 +128,19 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
   let enableGuardrails: boolean;
   let prependAgentsImport = true;
 
-  if (options.agents !== undefined) {
+  if (options.target !== undefined && options.agents !== undefined) {
+    console.error(pc.red('Cannot combine --target and --agents. Pass only one flag.'));
+    return 1;
+  }
+
+  if (options.target !== undefined) {
+    try {
+      selectedAgents = parseTargetFlag(options.target);
+    } catch (err) {
+      console.error(pc.red(err instanceof Error ? err.message : String(err)));
+      return 1;
+    }
+  } else if (options.agents !== undefined) {
     try {
       selectedAgents = parseAgentsFlag(options.agents);
     } catch (err) {
@@ -115,7 +173,7 @@ export async function runInit(options: InitCommandOptions = {}): Promise<number>
       'Workspace Detection',
     );
 
-    if (options.agents === undefined) {
+    if (options.target === undefined && options.agents === undefined) {
       const agentChoice = await p.multiselect<AgentTarget>({
         message: 'Which AI coding agents would you like to configure?',
         options: [

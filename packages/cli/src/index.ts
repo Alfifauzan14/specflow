@@ -9,6 +9,7 @@ import { runStatus } from './commands/status.js';
 interface RawInitFlags {
   yes?: boolean;
   agents?: string;
+  target?: string;
   guardrails?: boolean;
   dryRun?: boolean;
 }
@@ -45,12 +46,17 @@ export function createProgram(): Command {
     .command('init')
     .description('Initialize SpecFlow skills, merged AGENTS.md/CLAUDE.md rules, and opt-in security guardrails')
     .option('-y, --yes', 'Run non-interactively using recommended defaults')
+    .option(
+      '-t, --target <list>',
+      'Comma-separated target agents (claude,codex,cursor,antigravity,universal,all)',
+    )
     .option('--agents <list>', 'Comma-separated agent list (claude,codex,universal)')
     .option('--no-guardrails', 'Skip .claude/settings.json and .codex/config.toml guardrail configs')
     .option('--dry-run', 'Print planned file changes without writing to disk')
     .action(async (flags: RawInitFlags) => {
       const code = await runInit({
         yes: flags.yes,
+        target: flags.target,
         agents: flags.agents,
         noGuardrails: flags.guardrails === false,
         dryRun: flags.dryRun,

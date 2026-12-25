@@ -241,6 +241,44 @@ describe('SpecFlow CLI E2E workflows', () => {
     expect(code).toBe(1);
   });
 
+  it('supports clean single-agent and multi-agent --target selection and rejects invalid or conflicting flags', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    const dirAntigravity = makeTempDir();
+    expect(await runInit({ yes: true, target: 'antigravity', cwd: dirAntigravity })).toBe(0);
+    expect(fs.existsSync(path.join(dirAntigravity, '.agents', 'skills', 'change-spec', 'SKILL.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dirAntigravity, 'AGENTS.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dirAntigravity, '.claude'))).toBe(false);
+    expect(fs.existsSync(path.join(dirAntigravity, 'CLAUDE.md'))).toBe(false);
+    expect(fs.existsSync(path.join(dirAntigravity, '.codex'))).toBe(false);
+
+    const dirCursorClaude = makeTempDir();
+    expect(await runInit({ yes: true, target: 'cursor,claude', cwd: dirCursorClaude })).toBe(0);
+    expect(fs.existsSync(path.join(dirCursorClaude, '.agents', 'skills', 'deep-discover', 'SKILL.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dirCursorClaude, '.claude', 'skills', 'deep-discover', 'SKILL.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dirCursorClaude, '.codex'))).toBe(false);
+
+    const dirInvalid = makeTempDir();
+    expect(await runInit({ yes: true, target: 'invalid-agent', cwd: dirInvalid })).toBe(1);
+    expect(await runInit({ yes: true, target: 'claude', agents: 'codex', cwd: dirInvalid })).toBe(1);
+  });
+
+  it('bundles validated stack override presets into packages/cli/catalog/overrides/', () => {
+    const overridesDir = path.resolve(__dirname, '../catalog/overrides');
+    expect(fs.existsSync(overridesDir)).toBe(true);
+
+    const expectedStacks = ['flutter', 'go-rest-api', 'laravel-inertia', 'nextjs-app-router'];
+    for (const stack of expectedStacks) {
+      const stackDir = path.join(overridesDir, stack);
+      expect(fs.existsSync(stackDir)).toBe(true);
+      const mdFiles = fs
+        .readdirSync(stackDir)
+        .filter((file) => file.endsWith('.md') && file !== 'README.md');
+      expect(mdFiles.length).toBeGreaterThan(0);
+    }
+  });
+
   it('executes built CLI binary dist/index.js cleanly in an isolated temp folder', () => {
     if (!fs.existsSync(CLI_DIST_BIN)) {
       return;
@@ -258,6 +296,19 @@ describe('SpecFlow CLI E2E workflows', () => {
       encoding: 'utf8',
     });
     expect(dryRunOut).toContain('Dry-Run Summary');
+    expect(fs.readdirSync(dir)).toEqual([]);
+
+    const targetDryRunOut = execFileSync(
+      process.execPath,
+      [CLI_DIST_BIN, 'init', '--yes', '--target', 'antigravity', '--dry-run'],
+      {
+        cwd: dir,
+        encoding: 'utf8',
+      },
+    );
+    expect(targetDryRunOut).toContain('.agents/skills/deep-discover/SKILL.md');
+    expect(targetDryRunOut).not.toContain('.claude/');
+    expect(targetDryRunOut).not.toContain('.codex/');
     expect(fs.readdirSync(dir)).toEqual([]);
 
     const listJsonOut = execFileSync(process.execPath, [CLI_DIST_BIN, 'list', '--json'], {

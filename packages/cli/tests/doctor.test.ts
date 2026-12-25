@@ -192,4 +192,40 @@ describe('specflow doctor (8 audit checks including spec quality)', () => {
     const strictExit = await runDoctor({ strict: true, cwd: dir });
     expect(strictExit).toBe(1);
   });
+
+  it('passes doctor --strict on a single-agent --target antigravity workspace without .claude/ or .codex/ clutter', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const dir = makeTempDir();
+
+    const initCode = await runInit({ yes: true, target: 'antigravity', cwd: dir });
+    expect(initCode).toBe(0);
+    expect(fs.existsSync(path.join(dir, '.agents', 'skills', 'deep-discover', 'SKILL.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dir, 'AGENTS.md'))).toBe(true);
+    expect(fs.existsSync(path.join(dir, '.claude'))).toBe(false);
+    expect(fs.existsSync(path.join(dir, 'CLAUDE.md'))).toBe(false);
+    expect(fs.existsSync(path.join(dir, '.codex'))).toBe(false);
+
+    const report = buildDoctorReport(dir, true);
+    expect(report.summary).toEqual({ pass: 8, warn: 0, fail: 0 });
+    expect(report.ok).toBe(true);
+    expect(await runDoctor({ strict: true, cwd: dir })).toBe(0);
+  });
+
+  it('passes doctor --strict on --target claude with guardrails and fails --strict when --no-guardrails omits settings.json', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+
+    const dirSafe = makeTempDir();
+    expect(await runInit({ yes: true, target: 'claude', cwd: dirSafe })).toBe(0);
+    expect(fs.existsSync(path.join(dirSafe, '.codex'))).toBe(false);
+    expect(buildDoctorReport(dirSafe, true).ok).toBe(true);
+    expect(await runDoctor({ strict: true, cwd: dirSafe })).toBe(0);
+
+    const dirNoGuardrails = makeTempDir();
+    expect(
+      await runInit({ yes: true, target: 'claude', noGuardrails: true, cwd: dirNoGuardrails }),
+    ).toBe(0);
+    const report = buildDoctorReport(dirNoGuardrails, true);
+    expect(report.checks.find((c) => c.id === 'claude-secret-deny')?.status).toBe('WARN');
+    expect(await runDoctor({ strict: true, cwd: dirNoGuardrails })).toBe(1);
+  });
 });
